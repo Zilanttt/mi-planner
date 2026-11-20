@@ -565,11 +565,17 @@ async function doLogin(fd){
   }
 }
 
+function cachedUser(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return (v&&v.user)||null}catch(e){return null}}
+function startCached(u){hideLogin();ST.mode='cloud';ST.uid=u.id;ST.email=u.email||'';readLocal();render();setSync('wait')}
 async function boot(){
   if(!sb){startLocal();return}
-  let session=null;try{({data:{session}}=await sb.auth.getSession())}catch(e){}
-  if(session)await startCloud(session.user);
-  else{let lm=null;try{lm=localStorage.getItem('mp_mode')}catch(e){}if(lm==='local')startLocal();else showLogin()}
+  const cu=cachedUser();
+  if(cu)startCached(cu); // muestra al tiro lo guardado en este dispositivo
+  let session=null,timedOut=false,netErr=false;
+  try{session=await Promise.race([sb.auth.getSession().then(r=>{if(r.error&&!/expired|invalid|not found/i.test(r.error.message||''))netErr=true;return r.data.session}),new Promise(r=>setTimeout(()=>{timedOut=true;r(null)},8000))])}catch(e){netErr=true}
+  if(timedOut||(netErr&&!session)){if(cu)setSync('err','No se pudo conectar: estás viendo lo guardado en este dispositivo');else showLogin('No se pudo conectar con el servidor. Revisa tu internet e intenta de nuevo en un rato.');return}
+  if(session){if(cu&&cu.id===session.user.id){const n=await pull();if(n===-1)setSync('err','No se pudo conectar: estás viendo lo guardado en este dispositivo')}else await startCloud(session.user)}
+  else{if(cu){ST.mode='wait'}let lm=null;try{lm=localStorage.getItem('mp_mode')}catch(e){}if(lm==='local')startLocal();else showLogin(cu?'Tu sesión expiró. Vuelve a entrar.':'',cu&&cu.email)}
 }
 setInterval(()=>{if(document.visibilityState==='visible'&&ST.mode==='cloud'){retryDirty();pull()}},45000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ST.mode==='cloud'){retryDirty();pull()}});
