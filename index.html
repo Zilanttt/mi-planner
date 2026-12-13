@@ -10,7 +10,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mi Planner">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -436,7 +437,7 @@ textarea.in{resize:vertical;min-height:84px}
 <div class="app">
   <aside class="side" aria-label="Menú">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div>
+      <div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10 10 4.5 20 4c-.4 10-6 15.5-15.5 15.5z" fill="#3ecf8e"/><path d="M5 19 18.5 5.5M9 15l2.6.7M9 15l-.7-2.6M12.5 11.5l2.6.7M12.5 11.5l-.7-2.6" stroke="#0e462e" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="19" cy="16" r="1.7" fill="#e9c46a"/></svg></div>
       <div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div>
     </div>
     <nav class="nav" id="sideNav"></nav>
@@ -448,7 +449,7 @@ textarea.in{resize:vertical;min-height:84px}
   </aside>
   <main class="main">
     <div class="mobile-top">
-      <div class="brand"><div class="brand-mark" aria-hidden="true" style="width:34px;height:34px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div><h1>Mi Planner</h1></div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true" style="width:34px;height:34px"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10 10 4.5 20 4c-.4 10-6 15.5-15.5 15.5z" fill="#3ecf8e"/><path d="M5 19 18.5 5.5M9 15l2.6.7M9 15l-.7-2.6M12.5 11.5l2.6.7M12.5 11.5l-.7-2.6" stroke="#0e462e" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="19" cy="16" r="1.7" fill="#e9c46a"/></svg></div><h1>Mi Planner</h1></div>
       <div style="display:flex;align-items:center;gap:10px"><div class="sync" id="sync2" data-s="wait"><i></i></div><button class="icon-btn" data-act="openSettings" aria-label="Ajustes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div>
     </div>
     <div id="view"></div>
@@ -604,7 +605,7 @@ function hideLogin(){const l=$('#login');if(l)l.hidden=true}
 function showLogin(msg,keepEmail){
   const l=$('#login');l.hidden=false;
   l.innerHTML=`<form class="login-box" data-form="login" novalidate>
-  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div><div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div></div>
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M4.5 19.5C4.5 10 10 4.5 20 4c-.4 10-6 15.5-15.5 15.5z" fill="#3ecf8e"/><path d="M5 19 18.5 5.5M9 15l2.6.7M9 15l-.7-2.6M12.5 11.5l2.6.7M12.5 11.5l-.7-2.6" stroke="#0e462e" stroke-width="1.1" stroke-linecap="round" fill="none"/><circle cx="19" cy="16" r="1.7" fill="#e9c46a"/></svg></div><div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div></div>
   <p>Escribe tu correo y una contraseña. <b>Si es tu primera vez, tu cuenta se crea sola.</b> Después entras con lo mismo en el compu y en el celu.</p>
   <div class="field"><label for="lEmail">Correo</label><input class="in" id="lEmail" name="email" type="email" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="username" value="${esc(keepEmail||'')}"></div>
   <div class="field"><label for="lPass">Contraseña (mínimo 6 caracteres)</label><input class="in" id="lPass" name="password" type="password" autocomplete="current-password"></div>
