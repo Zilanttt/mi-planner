@@ -611,6 +611,7 @@ function showLogin(msg,keepEmail){
   <div class="field"><label for="lPass">Contraseña (mínimo 6 caracteres)</label><input class="in" id="lPass" name="password" type="password" autocomplete="current-password"></div>
   ${msg?`<div class="a-hint" style="color:var(--warn)">${esc(msg)}</div>`:''}
   <button class="btn" type="submit">Entrar</button>
+  <button class="ghost-btn" type="button" data-act="forgot" style="justify-content:center">Olvidé mi contraseña</button>
   <button class="ghost-btn" type="button" data-act="useLocal" style="justify-content:center">Usar sin cuenta (solo este dispositivo)</button></form>`;
 }
 async function doLogin(fd){
@@ -640,8 +641,19 @@ async function doLogin(fd){
 
 function cachedUser(){try{const k=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));const v=k&&JSON.parse(localStorage.getItem(k));return (v&&v.user)||null}catch(e){return null}}
 function startCached(u){hideLogin();ST.mode='cloud';ST.uid=u.id;ST.email=u.email||'';readLocal();render();setSync('wait')}
+const IS_RECOVERY=/type=recovery/.test(location.hash)||/type=recovery/.test(location.search);
+async function forgotPw(){
+  const email=String(($('#lEmail')||{}).value||'').trim().toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showLogin('Escribe tu correo arriba y vuelve a tocar "Olvidé mi contraseña".',email);return}
+  try{const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)throw error;showLogin('Si ese correo tiene cuenta, te llegó un mensaje para crear una contraseña nueva. Ábrelo en este mismo dispositivo.',email)}
+  catch(e){showLogin(/rate limit/i.test(e.message||'')?'Se pidieron muchos correos seguidos. Espera una hora e intenta de nuevo.':'No se pudo enviar el correo: '+(e.message||''),email)}
+}
+let pwShown=false;
+function newPwModal(force){if(pwShown&&!force)return;pwShown=true;openModal(`<h2>Crea tu contraseña nueva</h2><p>Mínimo 6 caracteres. Guárdala en el llavero o anótala.</p><form data-form="newPw" style="display:flex;flex-direction:column;gap:12px"><input class="in" id="npw" name="pw" type="password" autocomplete="new-password" aria-label="Contraseña nueva" placeholder="Contraseña nueva"><button class="btn" type="submit">Guardar contraseña</button></form>`)}
 async function boot(){
   if(!sb){startLocal();return}
+  sb.auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPwModal,300)});
+  if(IS_RECOVERY)setTimeout(()=>{if(ST.mode==='cloud')newPwModal()},1500);
   const cu=cachedUser();
   if(cu)startCached(cu); // muestra al tiro lo guardado en este dispositivo
   let session=null,timedOut=false,netErr=false;
@@ -1390,7 +1402,7 @@ function closeModal(){$('#modal').classList.remove('open');if(typeof A!=='undefi
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 function settingsHtml(){
-  const acct=ST.mode==='cloud'?`<p>Sesión iniciada como <b>${esc(ST.email)}</b>. Tus datos se sincronizan entre tus dispositivos.</p><button class="btn sec" type="button" data-act="signOut">Cerrar sesión</button>`
+  const acct=ST.mode==='cloud'?`<p>Sesión iniciada como <b>${esc(ST.email)}</b>. Tus datos se sincronizan entre tus dispositivos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" data-act="changePw">Cambiar contraseña</button><button class="btn sec" type="button" data-act="signOut">Cerrar sesión</button></div>`
     :sb?`<p>Estás usando Mi Planner sin cuenta: todo queda solo en este dispositivo.</p><button class="btn sec" type="button" data-act="goLogin">Entrar o crear cuenta</button>`
     :`<p>Falta configurar Supabase en <code>config.js</code>; por ahora todo queda solo en este dispositivo.</p>`;
   return`<h2>Ajustes</h2>${acct}
@@ -1569,6 +1581,8 @@ document.addEventListener('click',e=>{
   else if(a==='fReset'){F.running=false;F.mode='focus';F.left=F.preset[0]*60;fUI()}
   else if(a==='fPreset'){F.preset=v.split('-').map(Number);F.running=false;F.mode='focus';F.left=F.preset[0]*60;fUI()}
   else if(a==='useLocal')startLocal();
+  else if(a==='forgot')forgotPw();
+  else if(a==='changePw')newPwModal(true);
   else if(a==='signOut'){(async()=>{try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('mp_mode')}catch(e){}location.reload()})()}
   else if(a==='goLogin'){try{localStorage.removeItem('mp_mode')}catch(e){}closeModal();showLogin()}
   else if(a==='qNext'){const L=allQuotes();let n;do{n=Math.floor(Math.random()*L.length)}while(L.length>1&&n===qIdx%L.length);qIdx=n;render()}
@@ -1622,6 +1636,7 @@ document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
   const fd=new FormData(f),g=k=>(fd.get(k)||'').toString().trim(),kind=f.dataset.form;
   if(kind==='login'){doLogin(fd);return}
+  if(kind==='newPw'){const pw=String(fd.get('pw')||'');if(pw.length<6){toast('Mínimo 6 caracteres');return}(async()=>{const {error}=await sb.auth.updateUser({password:pw});if(error){toast('No se pudo: '+error.message);return}closeModal();history.replaceState(null,'',location.pathname+'#inicio');toast('Contraseña actualizada')})();return}
   if(kind==='mAnswer'){const raw=g('ans');if(!raw||MS.done)return;mRecord(checkAnswer(MS.p,raw),raw);return}
   if(kind==='quickGoal'){const t=g('title');if(!t)return;list('goals','items').push({id:newId(),title:t,desc:'',cat:'personal',deadline:null,progress:0});save('goals');render();return}
   if(kind==='addSkill'){const t=g('name');if(!t)return;SKL().custom.push({id:'c'+newId(),name:t,days:Math.max(1,Number(g('days'))||1),mins:'',cat:'Mía',notes:g('notes'),custom:true});save('skills');render();return}
