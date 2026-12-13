@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mi Planner</title>
-<meta name="theme-color" content="#0c0916">
+<meta name="theme-color" content="#07120d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -18,15 +18,15 @@
 <style>
 :root{
   /* layout: fixed sidebar + dashboard grid on desktop; one column + bottom tab bar on phone */
-  --bg:#0c0916;
-  --surface:#151024;
-  --surface-2:#1e1733;
-  --line:#2b2244;
-  --ink:#eeeaf8;
-  --muted:#978eb4;
-  --accent:#9d6bff;
-  --accent-soft:rgba(157,107,255,.16);
-  --sunset:#ff8a5c;
+  --bg:#07120d;
+  --surface:#0d1b14;
+  --surface-2:#13261c;
+  --line:#1f3a2c;
+  --ink:#e9f5ee;
+  --muted:#8fb09f;
+  --accent:#3ecf8e;
+  --accent-soft:rgba(62,207,142,.16);
+  --sunset:#e9c46a;
   --ok:#3fd99a; --warn:#ffb648; --bad:#ff5f7e; --sky:#5aa7ff; --pink:#ff6fb5;
   --display:'Bebas Neue','Oswald',Impact,'Arial Narrow',sans-serif;
   --body:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
@@ -45,18 +45,18 @@ h1,h2,h3{margin:0;text-wrap:balance}
 
 /* ---------- shell ---------- */
 .app{display:grid;grid-template-columns:240px 1fr;min-height:100%}
-.side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:22px;padding:24px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,#120d22,#0c0916)}
+.side{position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:22px;padding:24px 16px;border-right:1px solid var(--line);background:linear-gradient(180deg,#0a1810,#07120d)}
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px}
-.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#2b1a55,#160e2e);border:1px solid #3a2c63}
+.brand-mark{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#173d2b,#0b2017);border:1px solid #24513b}
 .brand h1{font-family:var(--display);font-size:30px;letter-spacing:.5px;line-height:1}
 .brand small{display:block;color:var(--muted);font-size:11.5px;letter-spacing:.3px}
 .nav{display:flex;flex-direction:column;gap:4px}
 .nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:var(--muted);text-decoration:none;font-weight:600;border:1px solid transparent}
 .nav a:hover{color:var(--ink);background:var(--surface)}
-.nav a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);border-color:#4a3590}
+.nav a[aria-current="page"]{color:var(--ink);background:var(--accent-soft);border-color:#2a7a55}
 .nav svg{width:19px;height:19px;flex:none}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;padding:0 8px}
-.side-quote{font-family:var(--hand);font-size:22px;line-height:1.1;color:#cdbff5}
+.side-quote{font-family:var(--hand);font-size:22px;line-height:1.1;color:#b8e6cc}
 .side-quote::after{content:"";display:block;width:34px;height:2px;margin-top:10px;background:var(--accent)}
 .sync{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
 .sync i{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
@@ -64,7 +64,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .sync[data-s="local"] i{background:var(--muted)}
 .sync[data-s="err"] i{background:var(--bad)}
 .ghost-btn{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
-.ghost-btn:hover{color:var(--ink);border-color:#463a6c}
+.ghost-btn:hover{color:var(--ink);border-color:#2d5a43}
 .main{min-width:0;padding:24px 28px 60px;display:flex;flex-direction:column;gap:20px}
 .tabbar{display:none}
 #view{display:flex;flex-direction:column;gap:20px;min-width:0}
@@ -85,7 +85,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .empty{color:var(--muted);font-size:13.5px;padding:14px;border:1px dashed var(--line);border-radius:12px;text-align:center}
 .empty a{color:var(--accent);font-weight:700;text-decoration:none}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn{background:var(--accent);color:#04130b;border:0;border-radius:11px;padding:10px 16px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn:hover{filter:brightness(1.1)}
 .btn.sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 .btn.danger{background:rgba(255,95,126,.14);color:var(--bad);border:1px solid rgba(255,95,126,.35)}
@@ -105,10 +105,10 @@ textarea.in{resize:vertical;min-height:84px}
 .chip.p-alta{background:rgba(255,95,126,.15);color:var(--bad)}
 .chip.p-media{background:rgba(255,182,72,.14);color:var(--warn)}
 .chip.late{background:rgba(255,95,126,.15);color:var(--bad)}
-.chip.today{background:var(--accent-soft);color:#c7b0ff}
+.chip.today{background:var(--accent-soft);color:#a7efc9}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{white-space:nowrap;background:none;border:0;padding:7px 14px;border-radius:9px;color:var(--muted);font-weight:700;font-size:13px}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#04130b}
 .bar{height:7px;border-radius:99px;background:var(--surface-2);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
 .pickers{display:flex;flex-wrap:wrap;gap:6px}
@@ -119,24 +119,24 @@ textarea.in{resize:vertical;min-height:84px}
 .pickers input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;border-radius:22px;overflow:hidden;min-height:230px;border:1px solid #33265a;display:flex}
+.hero{position:relative;border-radius:22px;overflow:hidden;min-height:230px;border:1px solid #23503a;display:flex}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero-in{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;padding:26px 28px;background:linear-gradient(90deg,rgba(12,9,22,.72),rgba(12,9,22,.15) 60%,rgba(12,9,22,0))}
-.hero .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#d9cbff}
+.hero-in{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;width:100%;padding:26px 28px;background:linear-gradient(90deg,rgba(7,18,13,.72),rgba(7,18,13,.15) 60%,rgba(7,18,13,0))}
+.hero .eyebrow{font-size:12.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#c6eed8}
 .hero h1{font-family:var(--display);font-size:clamp(40px,6vw,66px);line-height:.92;letter-spacing:.5px;margin-top:6px}
-.hero .motto{font-family:var(--hand);font-size:25px;color:#ffd2bd;margin-top:8px;line-height:1.1}
+.hero .motto{font-family:var(--hand);font-size:25px;color:#f3dfa2;margin-top:8px;line-height:1.1}
 .flip{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .flip-row{display:flex;gap:8px}
-.tile{position:relative;width:86px;height:96px;border-radius:12px;background:linear-gradient(180deg,#221a36 0 50%,#1a1429 50% 100%);border:1px solid #3a2e5c;display:grid;place-items:center;font-family:var(--display);font-size:72px;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.45)}
-.tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#0c0916}
+.tile{position:relative;width:86px;height:96px;border-radius:12px;background:linear-gradient(180deg,#13271c 0 50%,#0f2016 50% 100%);border:1px solid #2a4d3b;display:grid;place-items:center;font-family:var(--display);font-size:72px;line-height:1;box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#07120d}
 .tile span{transform:translateY(3px)}
-.flip-day{font-family:var(--display);font-size:20px;letter-spacing:2px;color:#cbbcf7}
+.flip-day{font-family:var(--display);font-size:20px;letter-spacing:2px;color:#b5dcc6}
 
 /* ---------- stat tiles ---------- */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .stat{display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
 .stat-top{display:flex;justify-content:space-between;align-items:center}
-.stat .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff}
+.stat .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#04130b}
 .stat .ic svg{width:19px;height:19px}
 .stat .lab{color:var(--muted);font-size:13px;font-weight:600}
 .stat .big{font-family:var(--display);font-size:40px;line-height:1;letter-spacing:.5px}
@@ -147,7 +147,7 @@ textarea.in{resize:vertical;min-height:84px}
 /* ---------- tasks ---------- */
 .tasks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .task{display:flex;align-items:flex-start;gap:10px;padding:9px 8px 9px 10px;border-radius:11px;background:var(--bg);border:1px solid var(--line)}
-.task .check{width:20px;height:20px;border-radius:6px;border:2px solid #4b3d78;background:none;flex:none;margin-top:1px;display:grid;place-items:center;padding:0}
+.task .check{width:20px;height:20px;border-radius:6px;border:2px solid #2f6a4c;background:none;flex:none;margin-top:1px;display:grid;place-items:center;padding:0}
 .task .check:hover{border-color:var(--accent)}
 .task.done .check{background:var(--accent);border-color:var(--accent)}
 .task.done .check::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
@@ -173,7 +173,7 @@ textarea.in{resize:vertical;min-height:84px}
 .tl-body small{color:var(--muted);font-size:12px}
 .tl-item.now .tl-body{border-color:var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent)}
 .tl-item.past{opacity:.5}
-.tag{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--accent);color:#fff;white-space:nowrap}
+.tag{font-size:10.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:2px 7px;border-radius:6px;background:var(--accent);color:#04130b;white-space:nowrap}
 .tag.next{background:var(--surface-2);color:var(--muted)}
 
 /* ---------- focus ---------- */
@@ -191,10 +191,10 @@ textarea.in{resize:vertical;min-height:84px}
 .hab-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:14px;color:#fff;flex:none}
 .hab-name{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .hab-name small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
-.hcheck{width:28px;height:28px;border-radius:50%;border:2px solid #4b3d78;background:none;flex:none;display:grid;place-items:center;padding:0}
+.hcheck{width:28px;height:28px;border-radius:50%;border:2px solid #2f6a4c;background:none;flex:none;display:grid;place-items:center;padding:0}
 .hcheck:hover:not(:disabled){border-color:var(--ok)}
 .hcheck.on{background:var(--ok);border-color:var(--ok)}
-.hcheck.on::after{content:"";width:6px;height:11px;border:solid #0c0916;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.hcheck.on::after{content:"";width:6px;height:11px;border:solid #07120d;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .hcheck:disabled{opacity:.25;cursor:default}
 .hcheck.sm{width:24px;height:24px}
 .hgrid{width:100%;border-collapse:separate;border-spacing:0 8px}
@@ -226,26 +226,26 @@ textarea.in{resize:vertical;min-height:84px}
 .wk-axis{position:relative}
 .wk-axis span{position:absolute;right:4px;font-size:11px;color:var(--muted);transform:translateY(-50%)}
 .wk-col{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:10px;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% var(--hour)}
-.wk-col.today{border-color:#4a3590}
+.wk-col.today{border-color:#2a7a55}
 .blk{position:absolute;left:3px;right:3px;border-radius:8px;padding:4px 6px;font-size:11.5px;line-height:1.2;overflow:hidden;text-align:left;border:0;color:#fff;border-left:3px solid rgba(255,255,255,.55)}
 .blk{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start}
 .blk b{display:block;font-size:12px}
 .blk:hover{filter:brightness(1.15)}
-.blk.opt{background-image:repeating-linear-gradient(135deg,rgba(12,9,22,.38) 0 6px,transparent 6px 12px);opacity:.78;border-left-style:dashed}
+.blk.opt{background-image:repeating-linear-gradient(135deg,rgba(7,18,13,.38) 0 6px,transparent 6px 12px);opacity:.78;border-left-style:dashed}
 .opt-tag{font-size:9.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;background:rgba(0,0,0,.3);border-radius:4px;padding:0 4px;margin-left:3px}
-.tl-item.opt .tl-bar{background-image:repeating-linear-gradient(180deg,rgba(12,9,22,.6) 0 4px,transparent 4px 8px)}
+.tl-item.opt .tl-bar{background-image:repeating-linear-gradient(180deg,rgba(7,18,13,.6) 0 4px,transparent 4px 8px)}
 .chip.opt{background:transparent;border:1px dashed var(--muted)}
 .mday{display:none}
 .daytabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .daytabs button{min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 0;font-weight:700;font-size:13px;color:var(--muted)}
-.daytabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.daytabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04130b}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .cal-h{text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
 .cal-d{min-height:92px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:3px;text-align:left;min-width:0}
 .cal-d.out{opacity:.35}
 .cal-d.sel{border-color:var(--accent)}
 .cal-d .n{font-size:12.5px;font-weight:800;color:var(--muted);width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
-.cal-d.today .n{background:var(--accent);color:#fff}
+.cal-d.today .n{background:var(--accent);color:#04130b}
 .cal-ev{font-size:11px;font-weight:700;padding:2px 5px;border-radius:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
 .cal-more{font-size:11px;color:var(--muted);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);font-weight:600}
@@ -258,19 +258,19 @@ textarea.in{resize:vertical;min-height:84px}
 .entry-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .entry-h b{font-size:13px}
 .entry p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
-.entry .good{color:#ffd2bd;font-size:13px}
+.entry .good{color:#f3dfa2;font-size:13px}
 .mood-strip{display:flex;gap:5px;align-items:flex-end;height:58px}
 .mood-strip div{flex:1;border-radius:5px 5px 2px 2px;background:var(--surface-2);min-height:4px}
 .notes{width:100%;min-height:150px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical;line-height:1.5}
 .notes:focus{outline:none;border-color:var(--accent)}
 
 /* ---------- modal / toast ---------- */
-.modal{position:fixed;inset:0;background:rgba(5,3,12,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(3,10,7,.7);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal.open{display:flex}
 .modal-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;width:min(480px,100%);max-height:90vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
 .modal-box h2{font-size:18px}
 .modal-box p{margin:0;color:var(--muted);font-size:13.5px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#241b3d;border:1px solid #4a3590;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#15301f;border:1px solid #2a7a55;border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.2s;z-index:60;max-width:calc(100% - 32px)}
 .toast.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 .toast button{background:none;border:0;color:var(--accent);font-weight:800}
 
@@ -284,7 +284,7 @@ textarea.in{resize:vertical;min-height:84px}
   .side{display:none}
   .main{padding:16px 16px calc(92px + env(safe-area-inset-bottom))}
   .g3,.g2,.cols{grid-template-columns:1fr}
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(17,12,31,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(9,22,16,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
   .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);text-decoration:none;font-size:10.5px;font-weight:700;padding:5px 0;border-radius:10px}
   .tabbar a[aria-current="page"]{color:#fff}
   .tabbar a[aria-current="page"] svg{color:var(--accent)}
@@ -317,7 +317,7 @@ textarea.in{resize:vertical;min-height:84px}
 .mobile-top{display:none;justify-content:space-between;align-items:center}
 .mobile-top .brand h1{font-size:26px}
 /* ---------- assistant ---------- */
-.fab{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#9d6bff,#ff8a5c);color:#fff;border:0;border-radius:999px;padding:14px 20px 14px 16px;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(157,107,255,.45)}
+.fab{position:fixed;right:24px;bottom:24px;z-index:45;display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#3ecf8e,#e9c46a);color:#04130b;border:0;border-radius:999px;padding:14px 20px 14px 16px;font-weight:800;font-size:15px;box-shadow:0 12px 30px rgba(62,207,142,.45)}
 .fab svg{width:22px;height:22px}
 .fab:hover{filter:brightness(1.08)}
 .mic{width:64px;height:64px;border-radius:50%;background:var(--surface-2);color:var(--ink);display:grid;place-items:center;flex:none;border:2px solid var(--line)}
@@ -326,7 +326,7 @@ textarea.in{resize:vertical;min-height:84px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,95,126,.55)}70%{box-shadow:0 0 0 16px rgba(255,95,126,0)}100%{box-shadow:0 0 0 0 rgba(255,95,126,0)}}
 .a-row{display:flex;gap:14px;align-items:center}
 .a-hint{font-size:13px;color:var(--muted)}
-.a-partial{font-size:13px;color:#c7b0ff;font-style:italic;min-height:18px}
+.a-partial{font-size:13px;color:#a7efc9;font-style:italic;min-height:18px}
 .a-list{display:flex;flex-direction:column;gap:8px}
 .a-item{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:11px;background:var(--bg);border:1px solid var(--line);cursor:pointer}
 .a-item input{margin-top:3px;accent-color:var(--accent);width:17px;height:17px;flex:none}
@@ -336,13 +336,13 @@ textarea.in{resize:vertical;min-height:84px}
 .thinking{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600}
 .thinking i{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1.2s infinite}
 @media (max-width:860px){.toast{bottom:calc(150px + env(safe-area-inset-bottom))}.fab{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));padding:15px}.fab span{display:none}}
-.login{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at top,#2a1650,#0c0916 65%)}
+.login{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:radial-gradient(ellipse at top,#12392a,#07120d 65%)}
 .login[hidden]{display:none}
 .login-box{width:min(400px,100%);background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px}
 .login-box p{margin:0;color:var(--muted);font-size:14px}
 .main{padding-top:max(24px,env(safe-area-inset-top))}
 .quote{margin:0 0 14px;padding:4px 0 4px 16px;border-left:3px solid var(--sunset)}
-.quote p{margin:0;font-family:var(--hand);font-size:27px;line-height:1.15;color:#f1e6ff;text-wrap:balance}
+.quote p{margin:0;font-family:var(--hand);font-size:27px;line-height:1.15;color:#e8fbef;text-wrap:balance}
 .quote cite{display:block;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.3px}
 .quote-card .done-list{margin-top:10px}
 .mflip{perspective:1400px}
@@ -371,6 +371,27 @@ textarea.in{resize:vertical;min-height:84px}
 .add-card summary .ic svg{width:17px;height:17px}
 .add-card summary .sub{color:var(--muted);font-size:12.5px;font-weight:600}
 @media(max-width:860px){#calGrid,#jGrid,#mGrid{grid-template-columns:1fr !important}}
+.wk-ad{display:flex;flex-direction:column;gap:3px;min-width:0}
+.wk-ad-chip{border:0;border-radius:7px;padding:4px 6px;font-size:11.5px;font-weight:700;color:#06140d;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk-card .sk-name{font-family:var(--display);font-size:44px;line-height:1;letter-spacing:.5px;margin-top:4px;overflow-wrap:anywhere}
+.sk-day{font-family:var(--display);font-size:22px;color:var(--muted)}
+.sk-day b{font-size:48px;color:var(--ink);font-weight:400}
+.sk-day small{display:block;font-family:var(--body);font-size:11px;text-transform:uppercase;letter-spacing:.6px;text-align:right}
+.sk-dots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-top:16px;max-width:520px}
+.sk-dot{aspect-ratio:1;border-radius:8px;background:var(--surface-2);border:1px solid var(--line)}
+.sk-dot.on{background:var(--accent);border-color:var(--accent)}
+.sk-dot.now{outline:2px solid var(--sunset);outline-offset:1px}
+.sk-dot.fut{opacity:.45}
+.sk-plan{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px}
+.sk-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.sk-li{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:6px 6px 6px 10px}
+.sk-li.cur{border-color:var(--accent)}
+.sk-li.fin{opacity:.6}
+.sk-i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);font-size:12px;font-weight:800;flex:none}
+.sk-li.cur .sk-i{background:var(--accent);color:#06140d}
+.sk-t{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.sk-t small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
+.sk-mini .card-h h2{font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -378,7 +399,7 @@ textarea.in{resize:vertical;min-height:84px}
 <div class="app">
   <aside class="side" aria-label="Menú">
     <div class="brand">
-      <div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#b48cff"/><path d="M12 2l4 6h-8z" fill="#e3d4ff"/><path d="M5 8l3 0 4 14-6-9z" fill="#7d4fe0"/><path d="M19 8h-3l-4 14 6-9z" fill="#9d6bff"/></svg></div>
+      <div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div>
       <div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div>
     </div>
     <nav class="nav" id="sideNav"></nav>
@@ -390,7 +411,7 @@ textarea.in{resize:vertical;min-height:84px}
   </aside>
   <main class="main">
     <div class="mobile-top">
-      <div class="brand"><div class="brand-mark" aria-hidden="true" style="width:34px;height:34px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#b48cff"/><path d="M12 2l4 6h-8z" fill="#e3d4ff"/><path d="M5 8l3 0 4 14-6-9z" fill="#7d4fe0"/><path d="M19 8h-3l-4 14 6-9z" fill="#9d6bff"/></svg></div><h1>Mi Planner</h1></div>
+      <div class="brand"><div class="brand-mark" aria-hidden="true" style="width:34px;height:34px"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div><h1>Mi Planner</h1></div>
       <div style="display:flex;align-items:center;gap:10px"><div class="sync" id="sync2" data-s="wait"><i></i></div><button class="icon-btn" data-act="openSettings" aria-label="Ajustes" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg></button></div>
     </div>
     <div id="view"></div>
@@ -422,11 +443,11 @@ const newId=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).sl
 const DAYS=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const DS=['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'];
 const MONTHS=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const CATS={uni:{n:'Universidad',c:'#9d6bff'},trabajo:{n:'Trabajo',c:'#5aa7ff'},salud:{n:'Salud y gym',c:'#2fbf85'},personal:{n:'Personal',c:'#ff6fb5'},finanzas:{n:'Finanzas',c:'#f0a030'},otro:{n:'Otro',c:'#7a7196'}};
+const CATS={uni:{n:'Universidad',c:'#3ecf8e'},trabajo:{n:'Trabajo',c:'#5aa7ff'},salud:{n:'Salud y gym',c:'#9bd94a'},personal:{n:'Personal',c:'#ff6fb5'},finanzas:{n:'Finanzas',c:'#f0a030'},otro:{n:'Otro',c:'#74927f'}};
 const cat=k=>CATS[k]||CATS.otro;
 const catOptions=sel=>Object.entries(CATS).map(([k,v])=>`<option value="${k}"${k===sel?' selected':''}>${v.n}</option>`).join('');
-const HAB_COLORS=['#9d6bff','#3fd99a','#5aa7ff','#ff6fb5','#ffb648','#ff8a5c'];
-const MOODS=[{v:1,n:'Mal',c:'#ff5f7e'},{v:2,n:'Meh',c:'#ff8a5c'},{v:3,n:'Normal',c:'#ffb648'},{v:4,n:'Bien',c:'#5aa7ff'},{v:5,n:'Top',c:'#3fd99a'}];
+const HAB_COLORS=['#3ecf8e','#3fd99a','#5aa7ff','#ff6fb5','#ffb648','#e9c46a'];
+const MOODS=[{v:1,n:'Mal',c:'#ff5f7e'},{v:2,n:'Meh',c:'#e9c46a'},{v:3,n:'Normal',c:'#ffb648'},{v:4,n:'Bien',c:'#5aa7ff'},{v:5,n:'Top',c:'#3fd99a'}];
 const QUOTES=[{"t":"La memoria es mala archivista: anota.","a":"Para pensar"},{"t":"Nadie se acuerda de cuántas veces fallaste, solo de la vez que te salió.","a":"Para pensar"},{"t":"Nada en la vida debe ser temido, solo comprendido.","a":"Marie Curie"},{"t":"Un problema bien planteado está medio resuelto.","a":"Charles Kettering"},{"t":"Confía en ti mismo: todo corazón vibra con esa cuerda de hierro.","a":"Ralph Waldo Emerson"},{"t":"Ningún viento es favorable para quien no sabe a qué puerto va.","a":"Séneca"},{"t":"Nadie tiene la vida resuelta: algunos solo lo disimulan mejor.","a":"Para pensar"},{"t":"De lo que no se puede hablar, hay que callar.","a":"Ludwig Wittgenstein"},{"t":"Yo soy yo y mi circunstancia, y si no la salvo a ella no me salvo yo.","a":"José Ortega y Gasset"},{"t":"Y sin embargo, se mueve.","a":"Galileo Galilei"},{"t":"La envidia es información: te muestra lo que quieres.","a":"Para pensar"},{"t":"La ciencia se hace con hechos como una casa con piedras, pero un montón de hechos no es ciencia.","a":"Henri Poincaré"},{"t":"Hay que tener caos dentro de sí para dar a luz una estrella danzante.","a":"Friedrich Nietzsche"},{"t":"La vida, si sabes usarla, es larga.","a":"Séneca"},{"t":"El que está en todas partes no está en ninguna.","a":"Séneca"},{"t":"No atribuyas a la maldad lo que se explica por descuido.","a":"Navaja de Hanlon"},{"t":"El scroll infinito tiene un final: tu tiempo.","a":"Para pensar"},{"t":"La esperanza es gran falsificadora de la verdad.","a":"Baltasar Gracián"},{"t":"Sin música, la vida sería un error.","a":"Friedrich Nietzsche"},{"t":"Hoy: escribe en el diario aunque sean dos líneas.","a":"Para hoy"},{"t":"Es imposible aprender lo que uno cree que ya sabe.","a":"Epicteto"},{"t":"Casi siempre perdonamos a quienes nos aburren, pero no a quienes aburrimos.","a":"La Rochefoucauld"},{"t":"Al que madruga, Dios lo ayuda.","a":"Refrán"},{"t":"Si algo te toma menos de dos minutos, hacerlo cuesta menos que recordarlo.","a":"Para pensar"},{"t":"Nombra tres cosas de hoy que darías por sentadas hasta que te faltaran.","a":"Para agradecer"},{"t":"Hacer, y hacer parecer.","a":"Baltasar Gracián"},{"t":"El trabajo se expande hasta llenar el tiempo disponible para terminarlo.","a":"Ley de Parkinson"},{"t":"Lo importante rara vez es urgente, y lo urgente rara vez es importante.","a":"Dwight D. Eisenhower"},{"t":"Al hombre se le puede quitar todo menos una cosa: elegir su actitud ante cualquier circunstancia.","a":"Viktor Frankl"},{"t":"Vísteme despacio, que tengo prisa.","a":"Refrán español"},{"t":"Hoy: ordena tu escritorio antes de partir.","a":"Para hoy"},{"t":"No pierdas más tiempo discutiendo cómo debe ser un hombre bueno. Sé uno.","a":"Marco Aurelio"},{"t":"¿Amas la vida? Entonces no malgastes el tiempo, que es de lo que está hecha.","a":"Benjamin Franklin"},{"t":"Lo que no me mata me hace más fuerte.","a":"Friedrich Nietzsche"},{"t":"La mosca que no quiere ser aplastada se pone justo sobre el matamoscas.","a":"Georg C. Lichtenberg"},{"t":"Hoy: termina el día anotando lo que harás mañana.","a":"Para hoy"},{"t":"Agradece tener algo que te preocupe: significa que te importa.","a":"Para agradecer"},{"t":"¿Qué persona hace tu semana un poco más liviana?","a":"Para agradecer"},{"t":"La perfección se alcanza no cuando no queda nada que añadir, sino cuando no queda nada que quitar.","a":"Antoine de Saint-Exupéry"},{"t":"No nos perturban las cosas, sino las opiniones que tenemos sobre ellas.","a":"Epicteto"},{"t":"Agradece a alguien hoy por algo concreto, no genérico.","a":"Para agradecer"},{"t":"Quien conoce a los demás es sabio; quien se conoce a sí mismo es iluminado.","a":"Lao Tse"},{"t":"¿Qué rincón de Concepción te gusta y no visitas hace tiempo?","a":"Para agradecer"},{"t":"Lo simple no es lo mismo que lo fácil.","a":"Para pensar"},{"t":"Nada es bueno ni malo; es el pensamiento el que lo hace así.","a":"William Shakespeare"},{"t":"Ordenar tu espacio es la forma más barata de ordenar tu cabeza.","a":"Para pensar"},{"t":"Uno nunca nota lo que ya ha hecho; solo ve lo que falta por hacer.","a":"Marie Curie"},{"t":"Tu yo de mañana hereda las decisiones de tu yo de hoy.","a":"Para pensar"},{"t":"El hombre es solo una caña, la más débil de la naturaleza, pero es una caña que piensa.","a":"Blaise Pascal"},{"t":"Despacito y buena letra: hacer las cosas bien importa más que hacerlas.","a":"Antonio Machado"},{"t":"A veces el siguiente paso correcto es descansar.","a":"Para pensar"},{"t":"No arruines lo que tienes deseando lo que no tienes.","a":"Epicuro"},{"t":"Hoy: resuelve un problema de matemática sin mirar la respuesta.","a":"Para hoy"},{"t":"Mejor una respuesta aproximada a la pregunta correcta que una exacta a la pregunta equivocada.","a":"John Tukey"},{"t":"Llega a ser el que eres.","a":"Friedrich Nietzsche"},{"t":"Hay que cultivar nuestro jardín.","a":"Voltaire"},{"t":"La gratitud no es solo la mayor de las virtudes: es la madre de todas las demás.","a":"Cicerón"},{"t":"Mide dos veces, corta una.","a":"Dicho de carpinteros"},{"t":"Lo único constante es el cambio.","a":"Heráclito"},{"t":"Si estás esperando sentirte listo, vas a esperar mucho.","a":"Para pensar"},{"t":"Lo mejor es enemigo de lo bueno.","a":"Voltaire"},{"t":"Los planes no sirven de nada; planificar lo es todo.","a":"Dwight D. Eisenhower"},{"t":"Hoy alguien te sonrió, te ayudó o te esperó. Fíjate.","a":"Para agradecer"},{"t":"¿Qué conversación de este mes te dejó pensando?","a":"Para agradecer"},{"t":"Hoy: practica francés aunque sean cinco minutos.","a":"Para hoy"},{"t":"La salud no lo es todo, pero sin ella todo lo demás es nada.","a":"Arthur Schopenhauer"},{"t":"Divide cada dificultad en tantas partes como sea posible para resolverla mejor.","a":"René Descartes"},{"t":"El talento acierta un blanco que nadie más alcanza; el genio, uno que nadie más ve.","a":"Arthur Schopenhauer"},{"t":"Más vale maña que fuerza.","a":"Refrán"},{"t":"Mar en calma no hace buenos marineros.","a":"Proverbio inglés"},{"t":"Conócete a ti mismo.","a":"Templo de Delfos"},{"t":"Nuestras virtudes no son, la mayoría de las veces, más que vicios disfrazados.","a":"La Rochefoucauld"},{"t":"No hay que multiplicar las explicaciones sin necesidad.","a":"Navaja de Ockham"},{"t":"Divide y vencerás.","a":"Máxima romana"},{"t":"Gran parte de la vida se nos va sin hacer nada, y toda ella haciendo otra cosa.","a":"Séneca"},{"t":"Lo que no comprendemos, no lo poseemos.","a":"J. W. von Goethe"},{"t":"La mayoría de los hombres lleva vidas de silenciosa desesperación.","a":"Henry David Thoreau"},{"t":"La palabra es mitad de quien la dice y mitad de quien la escucha.","a":"Michel de Montaigne"},{"t":"¿Qué sé yo?","a":"Michel de Montaigne"},{"t":"Nos acostumbramos tanto a disfrazarnos ante los demás que terminamos disfrazados ante nosotros mismos.","a":"La Rochefoucauld"},{"t":"Un libro debe ser el hacha que rompa el mar helado que llevamos dentro.","a":"Franz Kafka"},{"t":"Alguien en algún lugar está orgulloso de ti. Probablemente no te lo ha dicho.","a":"Para agradecer"},{"t":"Todo ser humano puede ser, si se lo propone, escultor de su propio cerebro.","a":"Santiago Ramón y Cajal"},{"t":"La razón es, y solo debe ser, esclava de las pasiones.","a":"David Hume"},{"t":"El corazón tiene razones que la razón no conoce.","a":"Blaise Pascal"},{"t":"No hay nada tan inútil como hacer con eficiencia lo que no debería hacerse.","a":"Peter Drucker"},{"t":"El carácter de un hombre es su destino.","a":"Heráclito"},{"t":"Es casi imposible llevar la antorcha de la verdad entre la multitud sin chamuscarle la barba a alguien.","a":"Georg C. Lichtenberg"},{"t":"Mente sana en cuerpo sano.","a":"Juvenal"},{"t":"El conocimiento no vale nada si no lo pones en práctica.","a":"Antón Chéjov"},{"t":"¿Quién te enseñó algo que todavía usas sin darte cuenta?","a":"Para agradecer"},{"t":"Si quieres progresar, acepta parecer tonto en cosas que no importan.","a":"Epicteto"},{"t":"El genio es uno por ciento inspiración y noventa y nueve por ciento transpiración.","a":"Thomas Edison"},{"t":"Lo más importante es no mentirse a uno mismo.","a":"Fiódor Dostoievski"},{"t":"No basta con estar ocupado; también lo están las hormigas. La pregunta es: ¿en qué?","a":"Henry David Thoreau"},{"t":"No hay cuestiones agotadas, sino hombres agotados en las cuestiones.","a":"Santiago Ramón y Cajal"},{"t":"Toda la desgracia de los hombres viene de no saber quedarse tranquilos en una habitación.","a":"Blaise Pascal"},{"t":"Lo que se interpone en el camino se convierte en el camino.","a":"Marco Aurelio"},{"t":"Hoy: explícale a alguien algo que aprendiste esta semana.","a":"Para hoy"},{"t":"Dadme un punto de apoyo y moveré el mundo.","a":"Arquímedes"},{"t":"¿Qué consejo le darías a alguien en tu misma situación?","a":"Para pensar"},{"t":"Hoy: di que no a una cosa que no suma.","a":"Para hoy"},{"t":"Lo esencial es invisible a los ojos.","a":"Antoine de Saint-Exupéry"},{"t":"No basta tener buen ingenio; lo principal es aplicarlo bien.","a":"René Descartes"},{"t":"Solo sé que no sé nada.","a":"Sócrates"},{"t":"Lo pasado es prólogo.","a":"William Shakespeare"},{"t":"Atreverse es perder pie por un momento. No atreverse es perderse a uno mismo.","a":"Søren Kierkegaard"},{"t":"Primero haz que funcione, después hazlo bien, después hazlo rápido.","a":"Kent Beck"},{"t":"Camarón que se duerme se lo lleva la corriente.","a":"Refrán"},{"t":"El futuro de los niños es siempre hoy. Mañana será tarde.","a":"Gabriela Mistral"},{"t":"El primer principio es no engañarte a ti mismo, y tú eres la persona más fácil de engañar.","a":"Richard Feynman"},{"t":"A nadie le ocurre nada que no esté en su naturaleza soportar.","a":"Marco Aurelio"},{"t":"Procuremos ser más padres de nuestro porvenir que hijos de nuestro pasado.","a":"Miguel de Unamuno"},{"t":"Lo que evitas suele ser exactamente lo que más necesitas hacer.","a":"Para pensar"},{"t":"Amor fati: ama lo que te toca.","a":"Locución latina"},{"t":"¿Qué creencia tuya no has revisado en años?","a":"Para pensar"},{"t":"Elige a alguien bueno y vive como si siempre te estuviera mirando.","a":"Séneca"},{"t":"Nada es tan poderoso como una idea a la que le ha llegado su tiempo.","a":"Victor Hugo"},{"t":"Aprovecha el día y confía lo menos posible en el mañana.","a":"Horacio"},{"t":"Estudiar sin dormir es como cargar el celular desenchufado.","a":"Para pensar"},{"t":"Quien ha empezado tiene hecha la mitad. Atrévete a saber.","a":"Horacio"},{"t":"Tener tiempo libre para pensar en cómo mejorar ya es un lujo.","a":"Para agradecer"},{"t":"Hoy: deja el celular en otra pieza durante tu bloque de estudio.","a":"Para hoy"},{"t":"Ubuntu: soy porque somos.","a":"Filosofía africana"},{"t":"Hecho es mejor que perfecto.","a":"Dicho de ingenieros"},{"t":"No sé si las cosas mejorarán si cambian; sé que tienen que cambiar para mejorar.","a":"Georg C. Lichtenberg"},{"t":"Tienes poder sobre tu mente, no sobre los acontecimientos. Date cuenta y encontrarás la fuerza.","a":"Marco Aurelio"},{"t":"Una vida sin examen no merece ser vivida.","a":"Sócrates"},{"t":"La gota horada la piedra, no por su fuerza, sino por su constancia.","a":"Ovidio"},{"t":"Pregunta «¿por qué?» cinco veces y llegarás a la causa raíz.","a":"Taiichi Ohno"},{"t":"Hoy: termina una cosa antes de empezar otra.","a":"Para hoy"},{"t":"El hombre está condenado a ser libre.","a":"Jean-Paul Sartre"},{"t":"Conoce a tu enemigo y conócete a ti mismo, y en cien batallas no correrás peligro.","a":"Sun Tzu"},{"t":"Elegir es renunciar.","a":"André Gide"},{"t":"La opinión de quien no ha hecho nada no pesa lo mismo.","a":"Para pensar"},{"t":"El que pregunta es tonto un minuto; el que no pregunta es tonto para siempre.","a":"Proverbio chino"},{"t":"Aprender sin pensar es inútil; pensar sin aprender es peligroso.","a":"Confucio"},{"t":"Pierde una hora en la mañana y la estarás buscando todo el día.","a":"Richard Whately"},{"t":"Apresúrate a vivir bien y piensa que cada día es por sí solo una vida.","a":"Séneca"},{"t":"El cansancio y la flojera se parecen, pero no se curan igual.","a":"Para pensar"},{"t":"La claridad es la cortesía del filósofo.","a":"José Ortega y Gasset"},{"t":"Cada 'después lo hago' es un préstamo con intereses.","a":"Para pensar"},{"t":"Piensa en alguien que te ayudó sin que se lo pidieras. ¿Se lo dijiste?","a":"Para agradecer"},{"t":"Tus sentidos funcionan. Escucha una canción como si fuera la primera vez.","a":"Para agradecer"},{"t":"Hay quien cree que todo lo que se hace con cara seria es sensato.","a":"Georg C. Lichtenberg"},{"t":"No lamentar, no reír, no detestar, sino comprender.","a":"Baruch Spinoza"},{"t":"El progreso real casi nunca se ve en el día; se ve en el mes.","a":"Para pensar"},{"t":"La optimización prematura es la raíz de todos los males.","a":"Donald Knuth"},{"t":"Invertir en conocimiento paga el mejor interés.","a":"Benjamin Franklin"},{"t":"Saber que se sabe lo que se sabe y que no se sabe lo que no se sabe: ese es el verdadero saber.","a":"Confucio"},{"t":"Experiencia es el nombre que todos le damos a nuestros errores.","a":"Oscar Wilde"},{"t":"Los límites de mi lenguaje son los límites de mi mundo.","a":"Ludwig Wittgenstein"},{"t":"¿Qué problema de hace un año hoy ya no existe?","a":"Para agradecer"},{"t":"No expliques tu filosofía. Vívela.","a":"Epicteto"},{"t":"El aburrimiento es donde nacen las buenas ideas. No lo mates tan rápido.","a":"Para pensar"},{"t":"Hacer algo mal es el primer paso para hacerlo bien.","a":"Para pensar"},{"t":"Si no tuviéramos defectos, no nos daría tanto gusto notarlos en los demás.","a":"La Rochefoucauld"},{"t":"Un libro es un espejo: si un mono se asoma, no verá reflejado a un apóstol.","a":"Georg C. Lichtenberg"},{"t":"El 80% de los efectos viene del 20% de las causas.","a":"Principio de Pareto"},{"t":"Confía en el tiempo, que suele dar dulces salidas a muchas amargas dificultades.","a":"Miguel de Cervantes"},{"t":"La vida es como andar en bicicleta: para mantener el equilibrio hay que seguir moviéndose.","a":"Albert Einstein"},{"t":"A veces, incluso vivir es un acto de valentía.","a":"Séneca"},{"t":"Saber no basta; hay que aplicar. Querer no basta; hay que hacer.","a":"J. W. von Goethe"},{"t":"El trabajo aleja de nosotros tres grandes males: el aburrimiento, el vicio y la necesidad.","a":"Voltaire"},{"t":"Parte de la curación está en querer ser curado.","a":"Séneca"},{"t":"Si no es correcto, no lo hagas; si no es verdad, no lo digas.","a":"Marco Aurelio"},{"t":"Debemos saber. Sabremos.","a":"David Hilbert"},{"t":"Primero dite qué quieres ser; luego haz lo que tengas que hacer.","a":"Epicteto"},{"t":"Ikigai: la razón por la que te levantas en la mañana.","a":"Concepto japonés"},{"t":"Quien tiene un porqué para vivir soporta casi cualquier cómo.","a":"Friedrich Nietzsche"},{"t":"Wabi-sabi: hay belleza en lo imperfecto y en lo incompleto.","a":"Estética japonesa"},{"t":"El ego quiere tener la razón; la curiosidad quiere entender.","a":"Para pensar"},{"t":"Una golondrina no hace verano, ni tampoco un solo día.","a":"Aristóteles"},{"t":"Quien lucha con monstruos debe cuidar de no convertirse en uno.","a":"Friedrich Nietzsche"},{"t":"Nada en exceso.","a":"Templo de Delfos"},{"t":"El sol de la tarde, un café, una conversación: lo chico también cuenta.","a":"Para agradecer"},{"t":"Nada impide tanto ser natural como el deseo de parecerlo.","a":"La Rochefoucauld"},{"t":"La familia que tienes es imperfecta y es la tuya.","a":"Para agradecer"},{"t":"Cuando bebas agua, recuerda la fuente.","a":"Proverbio chino"},{"t":"El todo es más que la suma de sus partes.","a":"Aristóteles"},{"t":"El mejor momento para plantar un árbol fue hace veinte años. El segundo mejor es ahora.","a":"Proverbio chino"},{"t":"La felicidad no es un ideal de la razón, sino de la imaginación.","a":"Immanuel Kant"},{"t":"Hoy: elimina una app que no te aporta.","a":"Para hoy"},{"t":"Filosofar es aprender a morir.","a":"Michel de Montaigne"},{"t":"La diligencia es madre de la buena ventura.","a":"Miguel de Cervantes"},{"t":"Cuando puedes medir aquello de lo que hablas y expresarlo en números, sabes algo de ello.","a":"Lord Kelvin"},{"t":"Escribe en tu corazón que cada día es el mejor del año.","a":"Ralph Waldo Emerson"},{"t":"De todo lo que la sabiduría aporta a la felicidad, lo más grande es la amistad.","a":"Epicuro"},{"t":"Si todo es prioridad, nada lo es.","a":"Para pensar"},{"t":"Hay que imaginarse a Sísifo feliz.","a":"Albert Camus"},{"t":"Es un mal plan el que no se puede cambiar.","a":"Publilio Siro"},{"t":"Si quieres ir rápido, ve solo. Si quieres llegar lejos, ve acompañado.","a":"Proverbio africano"},{"t":"A quien no le basta poco, nada le basta.","a":"Epicuro"},{"t":"¿Qué te dirías si fueras tu propio entrenador?","a":"Para pensar"},{"t":"Decir que no a algo es decir que sí a otra cosa.","a":"Para pensar"},{"t":"Ten paciencia con todo lo que aún no está resuelto en tu corazón.","a":"Rainer Maria Rilke"},{"t":"El 90% de todo es mediocre.","a":"Ley de Sturgeon"},{"t":"¿Qué habilidad tienes hoy que hace cinco años no tenías?","a":"Para agradecer"},{"t":"Un buen profesor puede cambiar una carrera entera. Piensa en el tuyo.","a":"Para agradecer"},{"t":"Al carro de la cultura le falta la rueda de la ciencia.","a":"Santiago Ramón y Cajal"},{"t":"La verdadera elocuencia es decir todo lo necesario, y solo lo necesario.","a":"La Rochefoucauld"},{"t":"Hoy: anota tres ideas, aunque sean malas.","a":"Para hoy"},{"t":"¿A quién le debes un mensaje que llevas días postergando?","a":"Para agradecer"},{"t":"Quien no conoce lenguas extranjeras no sabe nada de la suya.","a":"J. W. von Goethe"},{"t":"Lo que lees, escuchas y miras es tu dieta mental.","a":"Para pensar"},{"t":"Cuando una medida se vuelve un objetivo, deja de ser una buena medida.","a":"Ley de Goodhart"},{"t":"Dudar de todo o creerlo todo: dos soluciones igual de cómodas que nos ahorran pensar.","a":"Henri Poincaré"},{"t":"El sabio no dice todo lo que sabe; el necio no sabe todo lo que dice.","a":"Proverbio"},{"t":"El hombre es la medida de todas las cosas.","a":"Protágoras"},{"t":"Hay libros que alguien tardó años en escribir y tú puedes leer en una semana.","a":"Para agradecer"},{"t":"Nadie es más desgraciado que quien nunca ha tenido una adversidad: no ha podido ponerse a prueba.","a":"Séneca"},{"t":"Tus piernas te llevan a la cancha y al gimnasio. No es poca cosa.","a":"Para agradecer"},{"t":"Nadie es libre si no es dueño de sí mismo.","a":"Epicteto"},{"t":"Saber olvidar es más suerte que arte.","a":"Baltasar Gracián"},{"t":"Hoy: escribe la tarea más difícil primero y hazla antes del almuerzo.","a":"Para hoy"},{"t":"Tu reputación es lo que haces cuando nadie te pide cuentas.","a":"Para pensar"},{"t":"Nada es más peligroso que una idea cuando es la única que se tiene.","a":"Alain"},{"t":"La vida de un hombre es lo que sus pensamientos hacen de ella.","a":"Marco Aurelio"},{"t":"No por mucho madrugar amanece más temprano.","a":"Refrán"},{"t":"Vivir es constantemente decidir lo que vamos a ser.","a":"José Ortega y Gasset"},{"t":"Hoy: haz un bloque de foco de 50 minutos sin interrupciones.","a":"Para hoy"},{"t":"Hoy: duerme media hora antes de lo normal.","a":"Para hoy"},{"t":"No es que tengamos poco tiempo, es que perdemos mucho.","a":"Séneca"},{"t":"El alma se tiñe del color de sus pensamientos.","a":"Marco Aurelio"},{"t":"Mientras se aplaza, la vida pasa.","a":"Séneca"},{"t":"Nadie puede volver atrás y empezar de nuevo, pero cualquiera puede empezar hoy y hacer un nuevo final.","a":"Proverbio"},{"t":"El comienzo es la parte más importante del trabajo.","a":"Platón"},{"t":"Atrévete a usar tu propio entendimiento.","a":"Immanuel Kant"},{"t":"¿Qué cosa estás haciendo por inercia y no por decisión?","a":"Para pensar"},{"t":"Si algo puede salir mal, saldrá mal.","a":"Ley de Murphy"},{"t":"En medio del caos también hay oportunidad.","a":"Sun Tzu"},{"t":"Haz cada cosa como si fuera la última de tu vida.","a":"Marco Aurelio"},{"t":"Rara vez pensamos en lo que tenemos, pero siempre en lo que nos falta.","a":"Arthur Schopenhauer"},{"t":"Si lloras por haber perdido el sol, las lágrimas no te dejarán ver las estrellas.","a":"Rabindranath Tagore"},{"t":"La suerte está echada.","a":"Julio César"},{"t":"Escribí una carta larga porque no tuve tiempo de hacerla corta.","a":"Blaise Pascal"},{"t":"La suerte favorece solo a la mente preparada.","a":"Louis Pasteur"},{"t":"La calidad de tus preguntas define la calidad de tus respuestas.","a":"Para pensar"},{"t":"Hoy: haz una pregunta en clase, aunque te dé vergüenza.","a":"Para hoy"},{"t":"Recuerda una vez que algo salió mejor de lo que esperabas.","a":"Para agradecer"},{"t":"Fallar en público duele un día; no intentarlo duele años.","a":"Para pensar"},{"t":"Pienso, luego existo.","a":"René Descartes"},{"t":"Poder estudiar es un privilegio que mucha gente nunca tuvo.","a":"Para agradecer"},{"t":"Un amigo que te dice la verdad vale más que diez que te aplauden.","a":"Para agradecer"},{"t":"Algunos libros son para probarlos, otros para tragarlos y unos pocos para masticarlos y digerirlos.","a":"Francis Bacon"},{"t":"Hoy: revisa en qué se te fue el tiempo ayer.","a":"Para hoy"},{"t":"Todos piensan en cambiar el mundo, pero nadie piensa en cambiarse a sí mismo.","a":"León Tolstói"},{"t":"Un plan sin fecha es un deseo con buena ortografía.","a":"Para pensar"},{"t":"Bien hecho es mejor que bien dicho.","a":"Benjamin Franklin"},{"t":"No es obligatorio cambiar. Sobrevivir tampoco.","a":"W. Edwards Deming"},{"t":"Lo que no puedo crear, no lo entiendo.","a":"Richard Feynman"},{"t":"Todo lo excelso es tan difícil como raro.","a":"Baruch Spinoza"},{"t":"Una conversación difícil hoy te ahorra diez incómodas después.","a":"Para pensar"},{"t":"Cae siete veces, levántate ocho.","a":"Proverbio japonés"},{"t":"Tu cuerpo te llevó a todas partes hoy. Trátalo como a un aliado.","a":"Para agradecer"},{"t":"Las excusas también son decisiones.","a":"Para pensar"},{"t":"Lo más incomprensible del universo es que sea comprensible.","a":"Albert Einstein"},{"t":"Vivir es lo más raro del mundo; la mayoría de la gente solo existe.","a":"Oscar Wilde"},{"t":"Se necesita muy poco para una vida feliz; todo está en tu manera de pensar.","a":"Marco Aurelio"},{"t":"Per aspera ad astra: a las estrellas, por el camino difícil.","a":"Locución latina"},{"t":"¿Qué opinión tuya defenderías aunque te costara algo?","a":"Para pensar"},{"t":"En boca cerrada no entran moscas.","a":"Refrán"},{"t":"Un hábito no se decide una vez: se vota todos los días.","a":"Para pensar"},{"t":"La belleza salvará el mundo.","a":"Fiódor Dostoievski"},{"t":"La vida solo se entiende mirando hacia atrás, pero se vive mirando hacia adelante.","a":"Søren Kierkegaard"},{"t":"Un mal sistema le gana siempre a una buena persona.","a":"W. Edwards Deming"},{"t":"Tu atención es lo más caro que tienes. ¿Quién se la está llevando gratis?","a":"Para pensar"},{"t":"Agradece los errores que te enseñaron algo sin costarte demasiado.","a":"Para agradecer"},{"t":"Siempre tenemos fuerzas suficientes para soportar los males ajenos.","a":"La Rochefoucauld"},{"t":"La mejor venganza es no parecerse a quien te hizo daño.","a":"Marco Aurelio"},{"t":"No es pobre el que tiene poco, sino el que desea más.","a":"Séneca"},{"t":"La fe que no duda es fe muerta.","a":"Miguel de Unamuno"},{"t":"Las cosas no cambian; cambiamos nosotros.","a":"Henry David Thoreau"},{"t":"La angustia es el vértigo de la libertad.","a":"Søren Kierkegaard"},{"t":"Festina lente: apresúrate despacio.","a":"Locución latina"},{"t":"Las personas con quienes pasas más tiempo son tu promedio.","a":"Para pensar"},{"t":"Hay gente que daría mucho por tener el día que tú encuentras aburrido.","a":"Para agradecer"},{"t":"Lo urgente grita; lo importante espera en silencio.","a":"Para pensar"},{"t":"Si he visto más lejos es porque estoy sobre hombros de gigantes.","a":"Isaac Newton"},{"t":"Somos lo que hacemos repetidamente. (Se le atribuye a Aristóteles, pero es un resumen suyo de 1926.)","a":"Will Durant"},{"t":"Agradece a tu yo del pasado por algo que dejó hecho.","a":"Para agradecer"},{"t":"La confianza no se siente antes de actuar; aparece después.","a":"Para pensar"},{"t":"Hoy: escríbele a alguien a quien admiras.","a":"Para hoy"},{"t":"Ejercítate primero en las cosas pequeñas y luego avanza a las grandes.","a":"Epicteto"},{"t":"Lo bueno, si breve, dos veces bueno.","a":"Baltasar Gracián"},{"t":"Somos de la misma materia de la que están hechos los sueños.","a":"William Shakespeare"},{"t":"La disciplina es elegir entre lo que quieres ahora y lo que quieres más.","a":"Para pensar"},{"t":"Dormir en una cama segura ya es empezar ganando.","a":"Para agradecer"},{"t":"No hay mal que por bien no venga.","a":"Refrán"},{"t":"Memento mori: recuerda que vas a morir. Úsalo para vivir mejor, no para asustarte.","a":"Locución latina"},{"t":"Hoy: toma agua antes del café.","a":"Para hoy"},{"t":"Un error que te enseña algo es una inversión, no una pérdida.","a":"Para pensar"},{"t":"Al levantarte, piensa en el privilegio de estar vivo: respirar, pensar, disfrutar.","a":"Marco Aurelio"},{"t":"Pensar anticipado: hoy para mañana, y aun para muchos días.","a":"Baltasar Gracián"},{"t":"Hoy: prepara tu mochila la noche anterior.","a":"Para hoy"},{"t":"Leer diez páginas al día son unos quince libros al año.","a":"Para pensar"},{"t":"Hoy: escucha más de lo que hablas.","a":"Para hoy"},{"t":"Lo que mides, lo mejoras. Lo que no, lo adivinas.","a":"Para pensar"},{"t":"Hoy: celebra algo pequeño que lograste.","a":"Para hoy"},{"t":"¿Qué harías hoy si nadie fuera a enterarse de que lo hiciste?","a":"Para pensar"},{"t":"Ser amable no es ser blando.","a":"Para pensar"},{"t":"Hoy: haz ejercicio aunque sea la versión corta.","a":"Para hoy"},{"t":"Todas las familias felices se parecen; cada familia infeliz lo es a su manera.","a":"León Tolstói"},{"t":"¿Qué harías distinto si supieras que nadie te va a juzgar?","a":"Para pensar"},{"t":"Un entrenamiento terminado es una pequeña promesa cumplida contigo.","a":"Para agradecer"},{"t":"Agradece las preguntas que todavía no puedes responder: te mantienen buscando.","a":"Para agradecer"},{"t":"Ser constante es aburrido. Por eso funciona.","a":"Para pensar"},{"t":"Kaizen: mejorar un poco, todos los días.","a":"Filosofía japonesa"},{"t":"La mente no es un vaso que llenar, sino un fuego que encender.","a":"Plutarco"},{"t":"Tener razón y tener la última palabra son cosas distintas.","a":"Para pensar"},{"t":"La versión perfecta que no existe pierde siempre contra la versión imperfecta que sí.","a":"Para pensar"},{"t":"El dinero compra tiempo; el tiempo no se compra de vuelta.","a":"Para pensar"},{"t":"Nada en la vida es tan importante como crees mientras estás pensando en ello.","a":"Daniel Kahneman"},{"t":"Un viaje de mil millas comienza con un primer paso.","a":"Lao Tse"},{"t":"Ichigo ichie: cada encuentro ocurre una sola vez.","a":"Expresión japonesa"},{"t":"Quien mucho abarca, poco aprieta.","a":"Refrán"},{"t":"Sin estándar no puede haber mejora.","a":"Taiichi Ohno"},{"t":"Una hora perdida en el cuello de botella es una hora perdida en todo el sistema.","a":"Eliyahu Goldratt"},{"t":"Toda crueldad nace de la debilidad.","a":"Séneca"},{"t":"El libro de la naturaleza está escrito en lenguaje matemático.","a":"Galileo Galilei"},{"t":"Treinta minutos diarios de algo son más de 180 horas al año.","a":"Para pensar"},{"t":"Quien teme sufrir ya sufre lo que teme.","a":"Michel de Montaigne"},{"t":"Toda la vida es sueño, y los sueños, sueños son.","a":"Calderón de la Barca"},{"t":"Hoy: camina diez minutos sin audífonos.","a":"Para hoy"},{"t":"Fui a los bosques porque quería vivir deliberadamente.","a":"Henry David Thoreau"},{"t":"Quejarse cansa más que resolver.","a":"Para pensar"},{"t":"Pensar en voz alta con alguien te ahorra semanas pensando solo.","a":"Para pensar"},{"t":"Quien comete un error y no lo corrige, comete otro error.","a":"Confucio"},{"t":"Las matemáticas, como la pintura, deben ser bellas.","a":"G. H. Hardy"},{"t":"La naturaleza no hace nada en vano.","a":"Aristóteles"},{"t":"¿Qué cosa difícil superaste que en su momento parecía imposible?","a":"Para agradecer"},{"t":"Hoy: pide ayuda con algo en lo que llevas días trabado.","a":"Para hoy"},{"t":"Todo toma más tiempo de lo que esperas, incluso si tienes en cuenta la Ley de Hofstadter.","a":"Ley de Hofstadter"},{"t":"Sin datos, eres solo otra persona con una opinión.","a":"W. Edwards Deming"},{"t":"Todos los modelos están equivocados, pero algunos son útiles.","a":"George Box"},{"t":"El que lee mucho y anda mucho, ve mucho y sabe mucho.","a":"Miguel de Cervantes"},{"t":"No temo al que practicó diez mil patadas una vez, sino al que practicó una patada diez mil veces.","a":"Bruce Lee"},{"t":"Dos cosas me llenan de admiración: el cielo estrellado sobre mí y la ley moral dentro de mí.","a":"Immanuel Kant"},{"t":"La imaginación es más importante que el conocimiento.","a":"Albert Einstein"},{"t":"Hoy: lee la introducción de algo que no tenga nada que ver con tu carrera.","a":"Para hoy"},{"t":"Mientras enseñamos, aprendemos.","a":"Séneca"},{"t":"Vine, vi, vencí.","a":"Julio César"},{"t":"Somos esclavos de las leyes para poder ser libres.","a":"Cicerón"},{"t":"Puedo resistir todo, excepto la tentación.","a":"Oscar Wilde"},{"t":"Cualquiera puede llevar el timón cuando el mar está en calma.","a":"Publilio Siro"},{"t":"Nadie se baña dos veces en el mismo río.","a":"Heráclito"},{"t":"¿Qué comida, canción o lugar te hizo bien esta semana?","a":"Para agradecer"},{"t":"Sufrimos más en la imaginación que en la realidad.","a":"Séneca"},{"t":"En lo más profundo del invierno descubrí que había en mí un verano invencible.","a":"Albert Camus"},{"t":"Hara hachi bu: come hasta estar lleno en un 80%.","a":"Costumbre de Okinawa"},{"t":"La curiosidad es un músculo: si no la usas, se atrofia.","a":"Para pensar"},{"t":"La motivación te hace partir; el sistema te hace llegar.","a":"Para pensar"},{"t":"Estar ocupado no es lo mismo que avanzar.","a":"Para pensar"},{"t":"Si te cuesta empezar, haz la versión ridículamente pequeña.","a":"Para pensar"},{"t":"Poco a poco se anda lejos.","a":"Refrán"},{"t":"¿A qué le estás diciendo 'algún día' que en realidad es 'nunca'?","a":"Para pensar"},{"t":"Hoy aprendiste algo que ayer no sabías. Eso cuenta.","a":"Para agradecer"},{"t":"Agua caliente, luz, internet: hace cien años eran un lujo.","a":"Para agradecer"},{"t":"El conocimiento es poder.","a":"Francis Bacon"},{"t":"Si tienes un jardín y una biblioteca, tienes todo lo que necesitas.","a":"Cicerón"},{"t":"Agradece el día de descanso tanto como el día productivo.","a":"Para agradecer"},{"t":"Comparar tu capítulo 3 con el capítulo 20 de otro no tiene sentido.","a":"Para pensar"},{"t":"Si no lo puedes explicar simple, todavía no lo entiendes del todo.","a":"Para pensar"},{"t":"Quien se atreve a perder una hora no ha descubierto el valor de la vida.","a":"Charles Darwin"},{"t":"No hay camino real para la geometría.","a":"Euclides"}];
 const allQuotes=()=>QUOTES.concat(((S.meta.quotes||{}).custom||[]).map(x=>({t:x.t,a:x.a||'Tú',own:true,id:x.id})));
 const qKey=q=>q.t+'|'+q.a;
@@ -443,6 +464,8 @@ const ICONS={
   foco:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
   notas:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/>',
   mente:'<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>',
+  skill:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>'
 };
@@ -456,7 +479,8 @@ const DEFAULTS={
   habits:{items:[]},
   goals:{items:[]},
   journal:{items:[]},
-  meta:{name:'',notes:'',focus:{},focusGoal:120}
+  meta:{name:'',notes:'',focus:{},focusGoal:120},
+  skills:{cycleDays:14,items:[]}
 };
 const DOCS=Object.keys(DEFAULTS);
 const ALL=DOCS.concat(['secret']);
@@ -532,7 +556,7 @@ function hideLogin(){const l=$('#login');if(l)l.hidden=true}
 function showLogin(msg,keepEmail){
   const l=$('#login');l.hidden=false;
   l.innerHTML=`<form class="login-box" data-form="login" novalidate>
-  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#b48cff"/><path d="M12 2l4 6h-8z" fill="#e3d4ff"/><path d="M5 8l3 0 4 14-6-9z" fill="#7d4fe0"/><path d="M19 8h-3l-4 14 6-9z" fill="#9d6bff"/></svg></div><div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div></div>
+  <div class="brand"><div class="brand-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l4 6-4 14-4-14z" fill="#7ee2b0"/><path d="M12 2l4 6h-8z" fill="#d4f7e5"/><path d="M5 8l3 0 4 14-6-9z" fill="#23a86e"/><path d="M19 8h-3l-4 14 6-9z" fill="#3ecf8e"/></svg></div><div><h1>Mi Planner</h1><small>Planifica · Enfócate · Avanza</small></div></div>
   <p>Escribe tu correo y una contraseña. <b>Si es tu primera vez, tu cuenta se crea sola.</b> Después entras con lo mismo en el compu y en el celu.</p>
   <div class="field"><label for="lEmail">Correo</label><input class="in" id="lEmail" name="email" type="email" inputmode="email" autocapitalize="off" autocorrect="off" autocomplete="username" value="${esc(keepEmail||'')}"></div>
   <div class="field"><label for="lPass">Contraseña (mínimo 6 caracteres)</label><input class="in" id="lPass" name="password" type="password" autocomplete="current-password"></div>
@@ -638,11 +662,11 @@ function hero(){
   const name=S.meta.name?`, ${esc(S.meta.name)}`:'';
   const q=dayQuote();
   return`<section class="hero"><canvas id="heroCanvas" aria-hidden="true"></canvas><div class="hero-in">
-  <div><div class="eyebrow">${DAYS[dow(d)]} ${d.getDate()} de ${MONTHS[d.getMonth()]}</div><h1>${g}${name}</h1><div class="motto">${esc(q.t)} <span style="font-family:var(--body);font-size:13px;color:#cbbcf7">— ${esc(q.a)}</span></div></div>
+  <div><div class="eyebrow">${DAYS[dow(d)]} ${d.getDate()} de ${MONTHS[d.getMonth()]}</div><h1>${g}${name}</h1><div class="motto">${esc(q.t)} <span style="font-family:var(--body);font-size:13px;color:#b5dcc6">— ${esc(q.a)}</span></div></div>
   <div class="flip" aria-label="Hora actual"><div class="flip-row"><div class="tile"><span id="clkH" class="num">--</span></div><div class="tile"><span id="clkM" class="num">--</span></div></div><div class="flip-day" id="clkD"></div></div>
   </div></section>`;
 }
-function ringSvg(p,color){const C=2*Math.PI*15;return`<svg class="ring" viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="#2b2244" stroke-width="5"/><circle cx="19" cy="19" r="15" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 19 19)"/></svg>`}
+function ringSvg(p,color){const C=2*Math.PI*15;return`<svg class="ring" viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="#1f3a2c" stroke-width="5"/><circle cx="19" cy="19" r="15" fill="none" stroke="${color}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.min(1,p))}" transform="rotate(-90 19 19)"/></svg>`}
 function vHome(){
   const tk=today();
   const tasks=S.tasks.items||[];
@@ -661,16 +685,17 @@ function vHome(){
     else if(it.end!=null&&nowM>=it.end)cls='past';
     else if(!nextMarked&&it.start!=null&&it.start>nowM){nextMarked=true;tag='<span class="tag next">Siguiente</span>'}
     if(it.opt)cls+=' opt';
-    return`<div class="tl-item ${cls}"><div class="tl-time num">${it.start!=null?hm(it.start):'Todo el día'}</div><div class="tl-bar" style="background:${cat(it.cat).c}"></div><div class="tl-body"><div><b>${esc(it.title)}</b><small>${it.end!=null&&it.kind==='routine'?hm(it.start)+'–'+hm(it.end):''}${it.place?' · '+esc(it.place):''}${it.kind==='event'?' · Evento':''}${it.opt?' · Opcional':''}</small></div>${tag}</div></div>`;
+    return`<div class="tl-item ${cls}"><div class="tl-time num">${it.start!=null?hm(it.start):'Sin hora'}</div><div class="tl-bar" style="background:${cat(it.cat).c}"></div><div class="tl-body"><div><b>${esc(it.title)}</b><small>${it.end!=null&&it.kind==='routine'?hm(it.start)+'–'+hm(it.end):''}${it.place?' · '+esc(it.place):''}${it.kind==='event'?' · Evento':''}${it.opt?' · Opcional':''}</small></div>${tag}</div></div>`;
   }).join('');
   const weekDays=[...Array(7)].map((_,i)=>addDays(new Date(),i-dow(new Date())));
   return`${hero()}
   <section class="stats">
-    <div class="card stat"><div class="stat-top"><span class="ic" style="background:var(--accent)">${ic('tareas')}</span>${ringSvg(nowT.length+doneToday?doneToday/(nowT.length+doneToday):0,'#9d6bff')}</div><span class="lab">Pendientes para hoy</span><span class="big num">${nowT.length}</span><span class="foot"><b>${doneToday}</b> completadas hoy</span></div>
-    <div class="card stat"><div class="stat-top"><span class="ic" style="background:#21a872">${ic('habitos')}</span>${ringSvg(habs.length?hDone/habs.length:0,'#3fd99a')}</div><span class="lab">Hábitos de hoy</span><span class="big num">${hDone}/${habs.length}</span><span class="foot">${habs.length&&hDone===habs.length?'<b>Día perfecto</b>':habs.length?`Te faltan ${habs.length-hDone}`:'Aún no hay hábitos'}</span></div>
+    <div class="card stat"><div class="stat-top"><span class="ic" style="background:var(--accent)">${ic('tareas')}</span>${ringSvg(nowT.length+doneToday?doneToday/(nowT.length+doneToday):0,'#3ecf8e')}</div><span class="lab">Pendientes para hoy</span><span class="big num">${nowT.length}</span><span class="foot"><b>${doneToday}</b> completadas hoy</span></div>
+    <div class="card stat"><div class="stat-top"><span class="ic" style="background:#178f63">${ic('habitos')}</span>${ringSvg(habs.length?hDone/habs.length:0,'#3fd99a')}</div><span class="lab">Hábitos de hoy</span><span class="big num">${hDone}/${habs.length}</span><span class="foot">${habs.length&&hDone===habs.length?'<b>Día perfecto</b>':habs.length?`Te faltan ${habs.length-hDone}`:'Aún no hay hábitos'}</span></div>
     <div class="card stat"><div class="stat-top"><span class="ic" style="background:#3577d6">${ic('metas')}</span>${ringSvg(gAvg/100,'#5aa7ff')}</div><span class="lab">Avance de metas</span><span class="big num">${gAvg}%</span><span class="foot">${goals.length} meta${goals.length===1?'':'s'} activa${goals.length===1?'':'s'}</span></div>
-    <div class="card stat"><div class="stat-top"><span class="ic" style="background:#e06a3a">${ic('foco')}</span>${ringSvg(fm/fg,'#ff8a5c')}</div><span class="lab">Foco hoy</span><span class="big num">${fmtMin(fm)}</span><span class="foot">Meta diaria: ${fmtMin(fg)}</span></div>
+    <div class="card stat"><div class="stat-top"><span class="ic" style="background:#c9a227">${ic('foco')}</span>${ringSvg(fm/fg,'#e9c46a')}</div><span class="lab">Foco hoy</span><span class="big num">${fmtMin(fm)}</span><span class="foot">Meta diaria: ${fmtMin(fg)}</span></div>
   </section>
+  ${skillCard(true)}
   <section class="grid g3">
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Hoy en tu horario</h2><a class="sub" href="#horario" style="text-decoration:none">Ver semana →</a></div>
       <div class="tl">${tl||`<div class="empty">Nada agendado para hoy. <a href="#horario">Agrega tus clases y rutina</a>.</div>`}</div></div>
@@ -679,13 +704,13 @@ function vHome(){
       ${nowT.length>7?`<div class="sub" style="margin-top:8px;color:var(--muted);font-size:12.5px">+${nowT.length-7} más en Tareas</div>`:''}
       <form class="quick" data-form="quickTask"><input class="in" name="title" id="quickTitle" placeholder="Agregar tarea para hoy…" autocomplete="off" aria-label="Nueva tarea"><button class="btn" type="submit" aria-label="Agregar">${ic('plus')}</button></form></div>
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('foco')}</span>Bloque de foco</h2><span class="sub" id="fMode">Foco</span></div>
-      <div class="focus-wrap"><div class="focus-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#2b2244" stroke-width="9"/><circle id="fRing" cx="60" cy="60" r="52" fill="none" stroke="url(#fg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#9d6bff"/><stop offset="1" stop-color="#ff8a5c"/></linearGradient></defs></svg><div class="t"><div><b id="fTime" class="num">25:00</b><small id="fLabel">Concentración</small></div></div></div>
+      <div class="focus-wrap"><div class="focus-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#1f3a2c" stroke-width="9"/><circle id="fRing" cx="60" cy="60" r="52" fill="none" stroke="url(#fg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/><defs><linearGradient id="fg" x1="0" x2="1"><stop offset="0" stop-color="#3ecf8e"/><stop offset="1" stop-color="#e9c46a"/></linearGradient></defs></svg><div class="t"><div><b id="fTime" class="num">25:00</b><small id="fLabel">Concentración</small></div></div></div>
       <div class="focus-btns"><button class="btn" type="button" data-act="fStart" id="fBtn">Iniciar</button><button class="btn sec" type="button" data-act="fReset">Reiniciar</button></div>
       <div class="seg" role="group" aria-label="Duración"><button type="button" data-act="fPreset" data-v="25-5" id="fp25">25 / 5</button><button type="button" data-act="fPreset" data-v="50-10" id="fp50">50 / 10</button></div></div></div>
   </section>
   <section class="grid g3">
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('habitos')}</span>Hábitos de hoy</h2><a class="sub" href="#habitos" style="text-decoration:none">Tracker →</a></div>
-      <div class="hab-list">${habs.map(h=>`<div class="hab"><span class="hab-ic" style="background:${h.color||'#9d6bff'}">${esc((h.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="hab-name">${esc(h.name)}<small>${weekDays.filter(d=>(h.log||{})[dkey(d)]).length}/7 esta semana · <span class="streak">Racha ${streak(h)} d</span></small></span><button type="button" class="hcheck${(h.log||{})[tk]?' on':''}" data-act="toggleHabit" data-id="${h.id}" data-d="${tk}" aria-label="Marcar ${esc(h.name)} hoy"></button></div>`).join('')||`<div class="empty">Sin hábitos todavía. <a href="#habitos">Crea el primero</a>.</div>`}</div></div>
+      <div class="hab-list">${habs.map(h=>`<div class="hab"><span class="hab-ic" style="background:${h.color||'#3ecf8e'}">${esc((h.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="hab-name">${esc(h.name)}<small>${weekDays.filter(d=>(h.log||{})[dkey(d)]).length}/7 esta semana · <span class="streak">Racha ${streak(h)} d</span></small></span><button type="button" class="hcheck${(h.log||{})[tk]?' on':''}" data-act="toggleHabit" data-id="${h.id}" data-d="${tk}" aria-label="Marcar ${esc(h.name)} hoy"></button></div>`).join('')||`<div class="empty">Sin hábitos todavía. <a href="#habitos">Crea el primero</a>.</div>`}</div></div>
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('metas')}</span>Metas rápidas</h2><a class="sub" href="#metas" style="text-decoration:none">Detalle →</a></div>
       <div style="display:flex;flex-direction:column;gap:14px">${goals.map(g=>`<div class="mini-goal"><div class="row"><span>${esc(g.title)}</span><span class="num">${+g.progress||0}%</span></div><div style="display:flex;align-items:center;gap:6px"><div class="bar" style="flex:1"><i style="width:${+g.progress||0}%;background:${cat(g.cat).c}"></i></div><button class="icon-btn" type="button" data-act="goalStep" data-id="${g.id}" data-v="-10" aria-label="Restar 10% a ${esc(g.title)}">−</button><button class="icon-btn" type="button" data-act="goalStep" data-id="${g.id}" data-v="10" aria-label="Sumar 10% a ${esc(g.title)}">+</button></div></div>`).join('')||`<div class="empty">Escribe una meta abajo para empezar.</div>`}</div>
       <form class="quick" data-form="quickGoal"><input class="in" name="title" placeholder="Nueva meta…" autocomplete="off" aria-label="Nueva meta"><button class="btn" type="submit" aria-label="Agregar meta">${ic('plus')}</button></form></div>
@@ -721,26 +746,29 @@ function vSchedule(){
 function vRoutine(){
   const R=S.agenda.routine||[];
   let lo=7*60,hi=22*60;
-  for(const b of R){const s=mins(b.start),e=mins(b.end);if(s!=null)lo=Math.min(lo,Math.floor(s/60)*60);if(e!=null)hi=Math.max(hi,Math.ceil(e/60)*60)}
+  for(const b of R.filter(b=>b.start&&b.end)){const s=mins(b.start),e=mins(b.end);if(s!=null)lo=Math.min(lo,Math.floor(s/60)*60);if(e!=null)hi=Math.max(hi,Math.ceil(e/60)*60)}
   const PX=0.95,H=(hi-lo)*PX,hour=60*PX,td=dow(new Date());
   const axis=[];for(let m=lo;m<=hi;m+=60)axis.push(`<span style="top:${(m-lo)*PX}px">${pad(m/60)}:00</span>`);
   const cols=DAYS.map((d,i)=>{
-    const dayB=R.filter(b=>(b.days||[]).includes(i)).map(b=>({b,s:mins(b.start),e:mins(b.end)})).sort((x,y)=>x.s-y.s||y.e-x.e);
+    const dayB=R.filter(b=>b.start&&b.end&&(b.days||[]).includes(i)).map(b=>({b,s:mins(b.start),e:mins(b.end)})).sort((x,y)=>x.s-y.s||y.e-x.e);
     const laneEnd=[];for(const x of dayB){let l=laneEnd.findIndex(t=>t<=x.s);if(l<0){l=laneEnd.length;laneEnd.push(0)}laneEnd[l]=x.e;x.l=l}
     for(const x of dayB){let n=1;for(const y of dayB)if(y!==x&&y.s<x.e&&x.s<y.e)n=Math.max(n,Math.max(x.l,y.l)+1);x.n=n}
     const bl=dayB.map(({b,s,e,l,n})=>`<button type="button" class="blk${b.opt?' opt':''}" data-act="blockInfo" data-id="${b.id}" style="top:${(s-lo)*PX}px;height:${Math.max(22,(e-s)*PX-2)}px;left:calc(${l*100/n}% + 3px);width:calc(${100/n}% - 6px);right:auto;background-color:${cat(b.cat).c}"><b>${esc(b.title)}</b>${b.start}–${b.end}${b.opt?'<span class="opt-tag">Opc.</span>':''}${b.place?'<br>'+esc(b.place):''}</button>`).join('');
     return`<div class="wk-col${i===td?' today':''}" style="height:${H}px;--hour:${hour}px">${bl}</div>`;
   }).join('');
-  const dayList=R.filter(b=>(b.days||[]).includes(mobileDay)).sort((a,b)=>mins(a.start)-mins(b.start));
-  return`<div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Semana tipo</h2><div class="legend">${Object.values(CATS).map(c=>`<span><i style="background:${c.c}"></i>${c.n}</span>`).join('')}<span><i style="background:repeating-linear-gradient(135deg,#9d6bff 0 3px,#3a2e5c 3px 6px)"></i>Opcional</span></div></div>
-  ${R.length?'':'<div class="empty" style="margin-bottom:12px">Tu semana está vacía. Agrega tus ramos y actividades arriba, o pídele a Claude que la cargue por ti.</div>'}
-  <div class="week-scroll"><div class="week"><div></div>${DS.map((d,i)=>`<div class="wk-h${i===td?' today':''}">${d}</div>`).join('')}<div class="wk-axis" style="height:${H}px">${axis.join('')}</div>${cols}</div></div>
+  const dayList=R.filter(b=>(b.days||[]).includes(mobileDay)).sort((a,b)=>(mins(a.start)??-1)-(mins(b.start)??-1));
+  const allDay=i=>R.filter(b=>!b.start&&(b.days||[]).includes(i)).map(b=>`<button type="button" class="wk-ad-chip" data-act="blockInfo" data-id="${b.id}" style="background:${cat(b.cat).c}">${esc(b.title)}</button>`).join('');
+  const hasAD=R.some(b=>!b.start);
+  return`<div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Semana tipo</h2><div class="legend">${Object.values(CATS).map(c=>`<span><i style="background:${c.c}"></i>${c.n}</span>`).join('')}<span><i style="background:repeating-linear-gradient(135deg,#3ecf8e 0 3px,#2a4d3b 3px 6px)"></i>Opcional</span></div></div>
+  ${R.length?'':'<div class="empty" style="margin-bottom:12px">Tu semana está vacía. Agrega tus actividades abajo.</div>'}
+  <div class="week-scroll"><div class="week"><div></div>${DS.map((d,i)=>`<div class="wk-h${i===td?' today':''}">${d}</div>`).join('')}${hasAD?`<div class="wk-axis" style="font-size:10.5px;color:var(--muted);text-align:right;padding-top:4px">Sin hora</div>${DS.map((d,i)=>`<div class="wk-ad">${allDay(i)}</div>`).join('')}`:''}<div class="wk-axis" style="height:${H}px">${axis.join('')}</div>${cols}</div></div>
   <div class="mday"><div class="daytabs" role="group" aria-label="Día">${DS.map((d,i)=>`<button type="button" data-act="mDay" data-v="${i}" aria-pressed="${i===mobileDay}">${d}</button>`).join('')}</div>
-  <div class="tl" style="margin-top:12px">${dayList.map(b=>`<div class="tl-item${b.opt?' opt':''}"><div class="tl-time num">${b.start}</div><div class="tl-bar" style="background:${cat(b.cat).c}"></div><div class="tl-body"><div><b>${esc(b.title)}</b><small>${b.start}–${b.end}${b.opt?' · Opcional':''}${b.place?' · '+esc(b.place):''}</small></div><button type="button" class="icon-btn" data-act="del" data-doc="agenda" data-list="routine" data-id="${b.id}" aria-label="Eliminar bloque">${ic('x')}</button></div></div>`).join('')||'<div class="empty">Nada este día.</div>'}</div></div></div>
+  <div class="tl" style="margin-top:12px">${dayList.map(b=>`<div class="tl-item${b.opt?' opt':''}"><div class="tl-time num">${b.start||'Sin hora'}</div><div class="tl-bar" style="background:${cat(b.cat).c}"></div><div class="tl-body"><div><b>${esc(b.title)}</b><small>${b.start?b.start+'–'+b.end:'Sin hora fija'}${b.opt?' · Opcional':''}${b.place?' · '+esc(b.place):''}</small></div><button type="button" class="icon-btn" data-act="del" data-doc="agenda" data-list="routine" data-id="${b.id}" aria-label="Eliminar bloque">${ic('x')}</button></div></div>`).join('')||'<div class="empty">Nada este día.</div>'}</div></div></div>
   <details class="card add-card"${R.length?'':' open'}><summary><span class="ic">${ic('plus')}</span>Agregar a la rutina <span class="sub">clases, trabajo, gym…</span></summary><form data-form="addBlock" style="margin-top:14px">
-  <div class="form-row"><div class="field wide"><label for="bTitle">Actividad</label><input class="in" id="bTitle" name="title" required placeholder="Ej: Investigación de Operaciones" autocomplete="off"></div>
-  <div class="field"><label for="bStart">Inicio</label><input class="in" type="time" id="bStart" name="start" required value="08:30"></div>
-  <div class="field"><label for="bEnd">Término</label><input class="in" type="time" id="bEnd" name="end" required value="10:00"></div>
+  <div class="form-row"><div class="field wide"><label for="bTitle">Actividad</label><input class="in" id="bTitle" name="title" required placeholder="Ej: Gym, francés, trabajo…" autocomplete="off"></div>
+  <div class="field"><label for="bStart">Inicio</label><input class="in" type="time" id="bStart" name="start" value="08:30"></div>
+  <div class="field"><label for="bEnd">Término</label><input class="in" type="time" id="bEnd" name="end" value="10:00"></div>
+  <div class="field" style="flex:0 0 auto"><span class="lbl">&nbsp;</span><div class="pickers"><label><input type="checkbox" name="notime" value="1"><span>Sin hora fija</span></label></div></div>
   <div class="field"><label for="bCat">Categoría</label><select class="in" id="bCat" name="cat">${catOptions('uni')}</select></div>
   <div class="field"><label for="bOpt">Asistencia</label><select class="in" id="bOpt" name="opt"><option value="">Obligatoria</option><option value="1">Opcional</option></select></div>
   <div class="field"><label for="bPlace">Lugar (opcional)</label><input class="in" id="bPlace" name="place" placeholder="Sala, campus…" autocomplete="off"></div></div>
@@ -755,7 +783,7 @@ function vCalendar(){
   for(let i=0;i<42;i++){
     const d=addDays(start,i),k=dkey(d);
     if(i>=35&&d.getMonth()!==m)break;
-    const items=evs.filter(e=>e.date===k).map(e=>({t:(e.time?e.time+' ':'')+e.title,c:cat(e.cat).c})).concat(tasks.filter(t=>t.due===k).map(t=>({t:t.title,c:'#3a2e5c'})));
+    const items=evs.filter(e=>e.date===k).map(e=>({t:(e.time?e.time+' ':'')+e.title,c:cat(e.cat).c})).concat(tasks.filter(t=>t.due===k).map(t=>({t:t.title,c:'#2a4d3b'})));
     cells+=`<button type="button" class="cal-d${d.getMonth()!==m?' out':''}${k===tk?' today':''}${k===calSel?' sel':''}" data-act="calDay" data-v="${k}" aria-label="${d.getDate()} de ${MONTHS[d.getMonth()]}, ${items.length} elementos"><span class="n num">${d.getDate()}</span>${items.slice(0,3).map(x=>`<span class="cal-ev" style="background:${x.c}">${esc(x.t)}</span>`).join('')}${items.length>3?`<span class="cal-more">+${items.length-3}</span>`:''}</button>`;
   }
   const sd=parseKey(calSel);
@@ -764,10 +792,10 @@ function vCalendar(){
   return`<div class="grid" style="grid-template-columns:minmax(0,2fr) minmax(280px,1fr)" id="calGrid">
   <div class="card"><div class="card-h"><h2 style="text-transform:capitalize">${MONTHS[m]} ${y}</h2><div style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="calNav" data-v="-1" aria-label="Mes anterior">${ic('left')}</button><button class="btn sec" type="button" data-act="calToday" style="padding:6px 12px">Hoy</button><button class="icon-btn" type="button" data-act="calNav" data-v="1" aria-label="Mes siguiente">${ic('right')}</button></div></div>
   <div class="cal">${DS.map(d=>`<div class="cal-h">${d}</div>`).join('')}${cells}</div>
-  <div class="legend" style="margin-top:12px"><span><i style="background:#9d6bff"></i>Eventos (color por categoría)</span><span><i style="background:#3a2e5c"></i>Tareas con fecha</span></div></div>
+  <div class="legend" style="margin-top:12px"><span><i style="background:#3ecf8e"></i>Eventos (color por categoría)</span><span><i style="background:#2a4d3b"></i>Tareas con fecha</span></div></div>
   <div class="card"><div class="card-h"><h2>${DAYS[dow(sd)]} ${sd.getDate()} de ${MONTHS[sd.getMonth()]}</h2></div>
   <div class="tl">${list.map(it=>`<div class="tl-item"><div class="tl-time num">${it.start!=null?hm(it.start):'—'}</div><div class="tl-bar" style="background:${cat(it.cat).c}"></div><div class="tl-body"><div><b>${esc(it.title)}</b><small>${it.kind==='routine'?(it.opt?'Rutina · Opcional':'Rutina'):'Evento'}${it.place?' · '+esc(it.place):''}</small></div>${it.kind==='event'?`<button type="button" class="icon-btn" data-act="del" data-doc="agenda" data-list="events" data-id="${it.id}" aria-label="Eliminar evento">${ic('x')}</button>`:''}</div></div>`).join('')}
-  ${dueT.map(t=>`<div class="tl-item"><div class="tl-time">Vence</div><div class="tl-bar" style="background:#3a2e5c"></div><div class="tl-body"><div><b>${esc(t.title)}</b><small>Tarea</small></div></div></div>`).join('')}
+  ${dueT.map(t=>`<div class="tl-item"><div class="tl-time">Vence</div><div class="tl-bar" style="background:#2a4d3b"></div><div class="tl-body"><div><b>${esc(t.title)}</b><small>Tarea</small></div></div></div>`).join('')}
   ${!list.length&&!dueT.length?'<div class="empty">Día libre.</div>':''}</div>
   <form data-form="addEvent" style="margin-top:16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px"><span class="lbl">Nuevo evento este día</span>
   <input class="in" name="title" id="eTitle" required placeholder="Ej: Prueba de Cálculo, cumpleaños…" autocomplete="off" aria-label="Evento">
@@ -786,7 +814,7 @@ function vHabits(){
   return`<div class="page-h"><div><h1>Hábitos</h1><p>Marca cada día. La racha se corta si te saltas uno.</p></div></div>
   <div class="card"><div class="card-h"><h2><span class="ic">${ic('habitos')}</span>Semana del ${monday.getDate()} de ${MONTHS[monday.getMonth()]}</h2><div style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="habWeek" data-v="-1" aria-label="Semana anterior">${ic('left')}</button><button class="icon-btn" type="button" data-act="habWeek" data-v="1" aria-label="Semana siguiente"${habWeek>=0?' disabled':''}>${ic('right')}</button></div></div>
   ${habs.length?`<div style="overflow-x:auto"><table class="hgrid"><thead><tr><th>Hábito</th>${days.map(d=>`<th class="${dkey(d)===tk?'today':''}">${DS[dow(d)].slice(0,1)}<br><span class="num">${d.getDate()}</span></th>`).join('')}<th>Mes</th><th></th></tr></thead><tbody>
-  ${habs.map(h=>`<tr><td><div style="display:flex;align-items:center;gap:10px;min-width:150px"><span class="hab-ic" style="background:${h.color||'#9d6bff'}">${esc((h.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="hab-name">${esc(h.name)}<small><span class="streak">Racha ${streak(h)} d</span></small></span></div></td>
+  ${habs.map(h=>`<tr><td><div style="display:flex;align-items:center;gap:10px;min-width:150px"><span class="hab-ic" style="background:${h.color||'#3ecf8e'}">${esc((h.name||'?').trim()[0]||'?').toUpperCase()}</span><span class="hab-name">${esc(h.name)}<small><span class="streak">Racha ${streak(h)} d</span></small></span></div></td>
   ${days.map(d=>{const k=dkey(d);return`<td><button type="button" class="hcheck sm${(h.log||{})[k]?' on':''}" data-act="toggleHabit" data-id="${h.id}" data-d="${k}" aria-label="${esc(h.name)} ${d.getDate()}"${k>tk?' disabled':''}></button></td>`}).join('')}
   <td class="num" style="font-weight:700;font-size:13px;color:var(--muted)">${monthPct(h)}%</td><td><button type="button" class="icon-btn" data-act="del" data-doc="habits" data-list="items" data-id="${h.id}" aria-label="Eliminar hábito">${ic('x')}</button></td></tr>`).join('')}
   </tbody></table></div>`:'<div class="empty">Agrega hábitos chicos y concretos: "Tomar 2 L de agua", "Leer 20 min", "Dormir antes de las 00:00".</div>'}</div>
@@ -800,7 +828,7 @@ function vGoals(){
   const goals=S.goals.items||[];
   return`<div class="page-h"><div><h1>Metas</h1><p><a href="#inicio" style="color:var(--accent);text-decoration:none;font-weight:700">← Inicio</a> · Lo grande que quieres lograr. Actualiza el avance cuando des un paso.</p></div></div>
   <div class="grid g2">${goals.map(g=>{const p=+g.progress||0;const left=g.deadline?diffDays(g.deadline):null;return`<div class="card goal"><div class="goal-top"><span class="hab-ic" style="background:${cat(g.cat).c}">${ic('metas')}</span><div style="flex:1;min-width:0"><h3>${esc(g.title)}</h3>${g.desc?`<p>${esc(g.desc)}</p>`:''}</div><span class="goal-pct num">${p}%</span><button type="button" class="icon-btn" data-act="del" data-doc="goals" data-list="items" data-id="${g.id}" aria-label="Eliminar meta">${ic('x')}</button></div>
-  <div class="bar" style="height:9px"><i style="width:${p}%;background:linear-gradient(90deg,${cat(g.cat).c},#ff8a5c)"></i></div>
+  <div class="bar" style="height:9px"><i style="width:${p}%;background:linear-gradient(90deg,${cat(g.cat).c},#e9c46a)"></i></div>
   <div class="goal-meta"><span>${catChip(g.cat)}</span><span>${left==null?'Sin fecha límite':left<0?`<span style="color:var(--bad)">Venció hace ${-left} d</span>`:left===0?'Vence hoy':`Quedan ${left} días`}</span></div>
   <div class="goal-ctrl"><button class="btn sec" type="button" data-act="goalStep" data-id="${g.id}" data-v="-10" aria-label="Restar 10%">−10</button><input type="range" min="0" max="100" step="5" value="${p}" data-goal-range="${g.id}" aria-label="Avance de ${esc(g.title)}"><button class="btn sec" type="button" data-act="goalStep" data-id="${g.id}" data-v="10" aria-label="Sumar 10%">+10</button></div></div>`}).join('')||'<div class="empty">Aún no hay metas. Piensa en el semestre: notas, plata, salud, trabajo.</div>'}</div>
   <form class="card" data-form="addGoal"><div class="card-h"><h2><span class="ic">${ic('plus')}</span>Nueva meta</h2></div><div class="form-row">
@@ -988,6 +1016,37 @@ function checkAnswer(p,raw){
 function ansText(p){if(p.kind==='mc')return p.opts[p.ans];if(p.kind==='num')return frcN(p.ans);if(p.kind==='pair')return frcN(p.ans[0])+'; '+frcN(p.ans[1]);return [...new Set(p.ans)].sort((a,b)=>a-b).map(frcN).join('; ')}
 function frcN(v){if(Number.isInteger(v))return nm(v);for(let q=2;q<=12;q++){const p=Math.round(v*q);if(near(p/q,v))return frc(p,q)}return nm(+v.toFixed(3))}
 
+/* ================= skills por ciclos ================= */
+const SK=()=>{S.skills=S.skills||clone(DEFAULTS.skills);S.skills.items=S.skills.items||[];return S.skills};
+const curSkill=()=>SK().items.find(x=>!x.finished)||null;
+const skDay=sk=>sk&&sk.started?(-diffDays(sk.started)+1):0;
+const skLen=()=>+SK().cycleDays||14;
+function skillDots(sk){const n=skLen(),d0=parseKey(sk.started);let s='';for(let i=0;i<n;i++){const k=dkey(addDays(d0,i));const done=(sk.log||{})[k];const isT=k===today();const fut=k>today();s+=`<i class="sk-dot${done?' on':''}${isT?' now':''}${fut?' fut':''}" title="Día ${i+1}"></i>`}return s}
+function skillCard(compact){
+  const st=SK(),cur=curSkill(),n=skLen();const items=st.items;const tk=today();
+  const seg=`<div class="seg" role="group" aria-label="Duración del ciclo"><button type="button" data-act="skLen" data-v="14" aria-pressed="${n===14}">2 semanas</button><button type="button" data-act="skLen" data-v="30" aria-pressed="${n===30}">1 mes</button></div>`;
+  if(compact){
+    if(!cur)return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('skill')}</span>Skill del ciclo</h2><a class="sub" href="#mente" style="text-decoration:none">${items.length?'¡Ruta completa! →':'Armar ruta →'}</a></div></div>`;
+    if(!cur.started)return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('skill')}</span>Próxima skill: ${esc(cur.name)}</h2><button class="btn" type="button" data-act="skStart">Empezar hoy</button></div></div>`;
+    const d=skDay(cur),done=!!(cur.log||{})[tk];
+    return`<div class="card sk-mini"><div class="card-h" style="margin:0 0 10px"><h2><span class="ic">${ic('skill')}</span><span><span class="a-hint" style="display:block;font-weight:600;font-size:11.5px">Skill del ciclo</span>${esc(cur.name)}</span></h2><span class="sub">Día ${Math.min(d,n)} de ${n}</span></div><div class="bar"><i style="width:${Math.min(100,d/n*100)}%"></i></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn${done?' sec':''}" type="button" data-act="skLog">${done?'✓ Practicaste hoy':'Marcar práctica de hoy'}</button><a class="btn sec" href="#mente" style="text-decoration:none">Ver plan</a></div></div>`;
+  }
+  let main;
+  if(!items.length)main=`<div class="empty">Agrega abajo las skills que quieres aprender, en el orden en que las quieres hacer. Cada una dura un ciclo de ${n===14?'2 semanas':'1 mes'}.</div>`;
+  else if(!cur)main=`<div class="empty">Terminaste toda tu ruta. Agrega la siguiente skill abajo.</div>`;
+  else if(!cur.started)main=`<div class="sk-name">${esc(cur.name)}</div><p class="a-hint" style="margin:6px 0 14px">Es la siguiente de tu ruta. El ciclo dura ${n} días desde que lo empiezas.</p>${cur.plan?`<div class="sk-plan">${esc(cur.plan)}</div>`:''}<button class="btn" type="button" data-act="skStart" style="margin-top:14px">Empezar hoy</button>`;
+  else{const d=skDay(cur),done=!!(cur.log||{})[tk],cnt=Object.keys(cur.log||{}).length,over=d>n;
+    main=`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><div class="a-hint">Ciclo ${items.indexOf(cur)+1} de ${items.length} · desde el ${fmtD(cur.started)}</div><div class="sk-name">${esc(cur.name)}</div></div><div class="sk-day"><b class="num">${Math.min(d,n)}</b>/${n}<small>días</small></div></div>
+    <div class="sk-dots" style="--n:${n<=14?7:10}">${skillDots(cur)}</div>
+    <div class="a-hint" style="margin:8px 0 14px">Practicaste ${cnt} de ${Math.min(d,n)} días${over?' · <b style="color:var(--sunset)">el ciclo ya terminó</b>':''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn${done?' sec':''}" type="button" data-act="skLog">${done?'✓ Practicaste hoy':'Marcar práctica de hoy'}</button><button class="btn ${over?'':'sec'}" type="button" data-act="skNext">Terminar y pasar a la siguiente</button></div>
+    <div class="field" style="margin-top:16px"><label for="skPlan">Mi plan para este ciclo</label><textarea class="in" id="skPlan" data-skill-plan="${cur.id}" rows="4" placeholder="Qué vas a practicar, con qué recurso, y qué quieres poder hacer al final del ciclo.">${esc(cur.plan||'')}</textarea></div>`}
+  const list=items.map((x,i)=>`<li class="sk-li${x.finished?' fin':''}${x===cur?' cur':''}"><span class="num sk-i">${x.finished?'✓':i+1}</span><span class="sk-t">${esc(x.name)}${x.finished?`<small>Terminada el ${fmtD(x.finished)}</small>`:x===cur&&x.started?'<small>En curso</small>':''}</span>${x.finished?'':`<button class="icon-btn" type="button" data-act="skMove" data-id="${x.id}" data-v="-1" aria-label="Subir">${ic('up')}</button><button class="icon-btn" type="button" data-act="skMove" data-id="${x.id}" data-v="1" aria-label="Bajar">${ic('down')}</button>`}<button class="icon-btn" type="button" data-act="del" data-doc="skills" data-list="items" data-id="${x.id}" aria-label="Quitar ${esc(x.name)}">${ic('x')}</button></li>`).join('');
+  return`<div class="card sk-card"><div class="card-h"><h2><span class="ic">${ic('skill')}</span>Skill del ciclo</h2>${seg}</div>${main}
+  <details class="done-list" style="margin-top:16px"${items.length?'':' open'}><summary>Mi ruta de skills (${items.length})</summary><ol class="sk-list">${list}</ol>
+  <form class="quick" data-form="addSkill"><input class="in" name="name" placeholder="Agregar skill (ej: cocinar, oratoria…)" autocomplete="off" aria-label="Nueva skill"><button class="btn" type="submit" aria-label="Agregar skill">${ic('plus')}</button></form></details></div>`;
+}
+
 /* ================= vista Mente ================= */
 const MS={p:null,mode:'daily',given:'',done:false,ok:null,flipped:false,topic:'',level:''};
 function ensureProblem(){
@@ -1024,8 +1083,9 @@ function mathCard(){
 }
 function vMente(){
   const m=S.meta.math||{};const tot=m.total||0,ok=m.ok||0;
-  return`<div class="page-h"><div><h1>Mente</h1><p>Una frase para darle vueltas y un problema de funciones para despertar la cabeza.</p></div>
+  return`<div class="page-h"><div><h1>Mente</h1><p>Una skill por ciclo, una frase para darle vueltas y un problema para despertar la cabeza.</p></div>
   <div class="chips" style="gap:8px"><span class="chip" style="font-size:12.5px;padding:5px 11px"><span class="streak">Racha ${mStreak()} d</span></span><span class="chip" style="font-size:12.5px;padding:5px 11px">Aciertos ${ok}/${tot}${tot?' · '+Math.round(ok/tot*100)+'%':''}</span></div></div>
+  ${skillCard(false)}
   <div class="grid" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start" id="mGrid">${mathCard()}${quotesCard()}</div>
   <style>@media(max-width:860px){#mGrid{grid-template-columns:1fr !important}}</style>`;
 }
@@ -1037,19 +1097,26 @@ function drawHero(){
   const dpr=Math.min(2,window.devicePixelRatio||1);
   cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);
   const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
-  const W=r.width,H=r.height;let seed=11;const rnd=()=>{seed=seed*16807%2147483647;return(seed-1)/2147483646};
-  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#110a28');sky.addColorStop(.42,'#36206b');sky.addColorStop(.75,'#8f4590');sky.addColorStop(1,'#ff9466');
+  const W=r.width,H=r.height;let seed=23;const rnd=()=>{seed=seed*16807%2147483647;return(seed-1)/2147483646};
+  const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#04100b');sky.addColorStop(.45,'#0c2f22');sky.addColorStop(.78,'#2c6247');sky.addColorStop(1,'#d9c27a');
   g.fillStyle=sky;g.fillRect(0,0,W,H);
-  for(let i=0;i<W/5;i++){const s=rnd()<.08?2:1;g.fillStyle=`rgba(255,255,255,${.25+rnd()*.6})`;g.fillRect(rnd()*W,rnd()*H*.55,s,s)}
-  const mx=W*(W<600?.86:.62),my=H*.26,mr=Math.max(14,Math.min(26,H*.11));
-  const gl=g.createRadialGradient(mx,my,mr*.6,mx,my,mr*5);gl.addColorStop(0,'rgba(255,214,245,.35)');gl.addColorStop(1,'rgba(255,214,245,0)');g.fillStyle=gl;g.fillRect(mx-mr*5,my-mr*5,mr*10,mr*10);
-  g.fillStyle='#ffeaf7';g.beginPath();g.arc(mx,my,mr,0,Math.PI*2);g.fill();
-  const layer=(minH,maxH,col,winP,wMin,wMax)=>{let x=-8;while(x<W+8){const w=wMin+rnd()*(wMax-wMin),h=minH+rnd()*(maxH-minH);g.fillStyle=col;g.fillRect(x,H-h,w,h);if(rnd()<.22)g.fillRect(x+w*.45,H-h-12,2,12);
-    for(let wy=H-h+6;wy<H-4;wy+=7)for(let wx=x+4;wx<x+w-4;wx+=6)if(rnd()<winP){g.fillStyle=rnd()<.7?'rgba(255,198,120,.9)':'rgba(255,140,220,.85)';g.fillRect(wx,wy,2.4,3.4)}
-    x+=w+1+rnd()*3}};
-  layer(H*.28,H*.62,'#2b1752',.07,16,38);
-  layer(H*.14,H*.44,'#160b2e',.17,22,54);
-  const f=g.createLinearGradient(0,H*.72,0,H);f.addColorStop(0,'rgba(12,9,22,0)');f.addColorStop(1,'rgba(12,9,22,.85)');g.fillStyle=f;g.fillRect(0,0,W,H);
+  for(let i=0;i<W/6;i++){const s=rnd()<.08?2:1;g.fillStyle=`rgba(230,255,240,${.2+rnd()*.55})`;g.fillRect(rnd()*W,rnd()*H*.5,s,s)}
+  const mx=W*(W<600?.86:.64),my=H*.27,mr=Math.max(14,Math.min(26,H*.11));
+  const gl=g.createRadialGradient(mx,my,mr*.6,mx,my,mr*5);gl.addColorStop(0,'rgba(240,250,220,.32)');gl.addColorStop(1,'rgba(240,250,220,0)');g.fillStyle=gl;g.fillRect(mx-mr*5,my-mr*5,mr*10,mr*10);
+  g.fillStyle='#f3f7e4';g.beginPath();g.arc(mx,my,mr,0,Math.PI*2);g.fill();
+  // montañas
+  const ridge=(base,amp,col,step)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,H);let y=base;for(let x=0;x<=W+step;x+=step){y=Math.max(H*.25,Math.min(H*.95,y+(rnd()-.5)*amp));g.lineTo(x,y)}g.lineTo(W,H);g.closePath();g.fill()};
+  ridge(H*.55,H*.22,'#1d4a36',W/14);
+  ridge(H*.66,H*.18,'#143826',W/18);
+  // niebla
+  const fog=g.createLinearGradient(0,H*.55,0,H*.8);fog.addColorStop(0,'rgba(200,240,215,0)');fog.addColorStop(.5,'rgba(200,240,215,.10)');fog.addColorStop(1,'rgba(200,240,215,0)');g.fillStyle=fog;g.fillRect(0,H*.55,W,H*.25);
+  // pinos
+  const pine=(x,base,h,col)=>{g.fillStyle=col;const w=h*.32;g.beginPath();g.moveTo(x,base-h);for(let k=1;k<=4;k++){const yy=base-h+h*k/4.2;g.lineTo(x+w*k/4,yy);g.lineTo(x+w*k/9,yy)}g.lineTo(x+w*.08,base);g.lineTo(x-w*.08,base);for(let k=4;k>=1;k--){const yy=base-h+h*k/4.2;g.lineTo(x-w*k/9,yy);g.lineTo(x-w*k/4,yy)}g.closePath();g.fill()};
+  let x=-10;while(x<W+10){pine(x,H*.86+rnd()*H*.05,H*(.22+rnd()*.18),'#0d2a1d');x+=8+rnd()*16}
+  x=-10;while(x<W+10){pine(x,H+2,H*(.28+rnd()*.24),'#071a11');x+=10+rnd()*22}
+  // luciérnagas
+  for(let i=0;i<W/40;i++){const fx=rnd()*W,fy=H*(.6+rnd()*.35);const fg=g.createRadialGradient(fx,fy,0,fx,fy,6);fg.addColorStop(0,'rgba(233,215,120,.9)');fg.addColorStop(1,'rgba(233,215,120,0)');g.fillStyle=fg;g.fillRect(fx-6,fy-6,12,12)}
+  const f=g.createLinearGradient(0,H*.72,0,H);f.addColorStop(0,'rgba(7,18,13,0)');f.addColorStop(1,'rgba(7,18,13,.85)');g.fillStyle=f;g.fillRect(0,0,W,H);
 }
 function clockTick(){
   const h=$('#clkH');if(!h)return;const d=new Date();
@@ -1150,7 +1217,7 @@ async function geminiJSON(prompt,signal){
 const micSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>';
 function drawMic(){const m=$('#aMic');if(!m)return;m.classList.toggle('on',A.listening);m.setAttribute('aria-label',A.listening?'Detener':'Hablar');const l=$('#aMicLbl');if(l)l.textContent=A.listening?'Escuchando… toca para parar':'Toca y habla'}
 function openAssistant(){A.open=true;A.items=null;A.err='';A.summary='';openModal('');renderA()}
-const KIND={task:['Tarea','#9d6bff'],event:['Evento','#ff8a5c'],routine:['Rutina','#5aa7ff'],habit:['Hábito nuevo','#2fbf85'],done:['Completar','#21a872'],hdone:['Hábito hecho','#21a872']};
+const KIND={task:['Tarea','#3ecf8e'],event:['Evento','#e9c46a'],routine:['Rutina','#5aa7ff'],habit:['Hábito nuevo','#9bd94a'],done:['Completar','#178f63'],hdone:['Hábito hecho','#178f63']};
 function renderA(){
   const box=$('#modalBox');if(!box||!A.open)return;
   if(A.busy){box.innerHTML=`<h2>Ordenando lo que dijiste…</h2><p>${esc(A.text.slice(0,240))}${A.text.length>240?'…':''}</p><div class="thinking"><i></i>Pensando</div><button class="btn sec" type="button" data-act="aCancel">Cancelar</button>`;return}
@@ -1270,7 +1337,7 @@ document.addEventListener('click',e=>{
   else if(a==='calNav'){calMonth=new Date(calMonth.getFullYear(),calMonth.getMonth()+Number(v),1);render()}
   else if(a==='calToday'){const d=new Date();calMonth=new Date(d.getFullYear(),d.getMonth(),1);calSel=today();render()}
   else if(a==='calDay'){calSel=v;const d=parseKey(v);if(d.getMonth()!==calMonth.getMonth())calMonth=new Date(d.getFullYear(),d.getMonth(),1);render()}
-  else if(a==='blockInfo'){const bl=list('agenda','routine').find(x=>x.id===id);if(!bl)return;openModal(`<h2>${esc(bl.title)}</h2><p>${(bl.days||[]).sort().map(i=>DAYS[i]).join(', ')} · ${bl.start}–${bl.end}${bl.place?' · '+esc(bl.place):''}</p><p>${catChip(bl.cat)} ${bl.opt?'<span class="chip opt">Opcional</span>':'<span class="chip">Obligatoria</span>'}</p><button class="btn sec" type="button" data-act="toggleOpt" data-id="${bl.id}">Marcar como ${bl.opt?'obligatoria':'opcional'}</button><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn danger" type="button" data-act="del" data-doc="agenda" data-list="routine" data-id="${bl.id}">Eliminar bloque</button><button class="btn sec" type="button" data-act="closeModal">Cerrar</button></div>`)}
+  else if(a==='blockInfo'){const bl=list('agenda','routine').find(x=>x.id===id);if(!bl)return;openModal(`<h2>${esc(bl.title)}</h2><p>${(bl.days||[]).sort().map(i=>DAYS[i]).join(', ')} · ${bl.start?bl.start+'–'+bl.end:'Sin hora fija'}${bl.place?' · '+esc(bl.place):''}</p><p>${catChip(bl.cat)} ${bl.opt?'<span class="chip opt">Opcional</span>':'<span class="chip">Obligatoria</span>'}</p><button class="btn sec" type="button" data-act="toggleOpt" data-id="${bl.id}">Marcar como ${bl.opt?'obligatoria':'opcional'}</button><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn danger" type="button" data-act="del" data-doc="agenda" data-list="routine" data-id="${bl.id}">Eliminar bloque</button><button class="btn sec" type="button" data-act="closeModal">Cerrar</button></div>`)}
   else if(a==='toggleOpt'){const bl=list('agenda','routine').find(x=>x.id===id);if(!bl)return;bl.opt=!bl.opt;save('agenda');closeModal();render()}
   else if(a==='fStart'){try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(err){}if(F.running){F.running=false;F.left=Math.max(0,Math.round((F.end-Date.now())/1000))}else{F.running=true;F.end=Date.now()+F.left*1000}fUI()}
   else if(a==='fReset'){F.running=false;F.mode='focus';F.left=F.preset[0]*60;fUI()}
@@ -1285,6 +1352,11 @@ document.addEventListener('click',e=>{
   else if(a==='mFlip'){MS.flipped=!MS.flipped;const el=$('#mFlip');if(el)el.classList.toggle('flipped',MS.flipped)}
   else if(a==='mNew'){MS.p=null;render()}
   else if(a==='mMode'){if(MS.mode!==v){MS.mode=v;MS.p=null;render()}}
+  else if(a==='skLen'){SK().cycleDays=Number(v);save('skills');render()}
+  else if(a==='skStart'){const c=curSkill();if(c){c.started=today();c.log=c.log||{};save('skills');render();toast('¡Partió el ciclo de '+c.name+'!')}}
+  else if(a==='skLog'){const c=curSkill();if(!c)return;if(!c.started)c.started=today();c.log=c.log||{};const k=today();if(c.log[k])delete c.log[k];else c.log[k]=true;save('skills');render()}
+  else if(a==='skNext'){const c=curSkill();if(!c)return;c.finished=today();const nx=curSkill();save('skills');render();toast(nx?'Terminaste '+c.name+'. Siguiente: '+nx.name:'Terminaste '+c.name+'. ¡Ruta completa!',()=>{c.finished=null;save('skills');render()})}
+  else if(a==='skMove'){const arr=SK().items;const i=arr.findIndex(x=>x.id===id);const j=i+Number(v);if(i<0||j<0||j>=arr.length||arr[j].finished)return;[arr[i],arr[j]]=[arr[j],arr[i]];save('skills');render()}
   else if(a==='openAssistant')openAssistant();
   else if(a==='aMic'){if(!SR)return;if(micActive())micStop();else{const t=$('#aText');if(t)A.text=t.value;micStart()}}
   else if(a==='aGo')aGo();
@@ -1301,7 +1373,7 @@ document.addEventListener('change',e=>{
   const r=e.target.closest('[data-goal-range]');
   if(r){const g=list('goals','items').find(x=>x.id===r.dataset.goalRange);if(g){g.progress=Number(r.value);save('goals');render()}}
 });
-document.addEventListener('input',e=>{if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-skill-plan]')){const s=SK().items.find(x=>x.id===e.target.dataset.skillPlan);if(s){s.plan=e.target.value;save('skills')}return}if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
 document.addEventListener('change',e=>{const f=e.target.closest('[data-m-filter]');if(f){MS[f.dataset.mFilter]=f.value;MS.p=null;render();return}const c=e.target.closest('[data-a-item]');if(c&&A.items){A.items[+c.dataset.aItem].on=c.checked}});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
@@ -1309,9 +1381,10 @@ document.addEventListener('submit',e=>{
   if(kind==='login'){doLogin(fd);return}
   if(kind==='mAnswer'){const raw=g('ans');if(!raw||MS.done)return;mRecord(checkAnswer(MS.p,raw),raw);return}
   if(kind==='quickGoal'){const t=g('title');if(!t)return;list('goals','items').push({id:newId(),title:t,desc:'',cat:'personal',deadline:null,progress:0});save('goals');render();return}
+  if(kind==='addSkill'){const t=g('name');if(!t)return;SK().items.push({id:newId(),name:t,plan:'',started:null,finished:null,log:{}});save('skills');render();const q=document.querySelector('[data-form=addSkill] input');if(q)q.focus();return}
   if(kind==='quickTask'){const t=g('title');if(!t)return;list('tasks','items').push({id:newId(),title:t,bucket:'now',prio:'media',cat:'personal',due:null,done:false,created:today()});save('tasks');render();const q=$('#quickTitle');if(q)q.focus()}
   else if(kind==='addTask'){list('tasks','items').push({id:newId(),title:g('title'),bucket:g('bucket')||'now',prio:g('prio')||'media',cat:g('cat'),due:g('due')||null,done:false,created:today()});save('tasks');render();toast('Tarea agregada');$('#tTitle')&&$('#tTitle').focus()}
-  else if(kind==='addBlock'){const days=fd.getAll('day').map(Number);if(!days.length){toast('Elige al menos un día');return}if(mins(g('end'))<=mins(g('start'))){toast('La hora de término debe ser después del inicio');return}list('agenda','routine').push({id:newId(),title:g('title'),days,start:g('start'),end:g('end'),cat:g('cat'),place:g('place'),opt:g('opt')==='1'});save('agenda');render();toast('Bloque agregado a tu semana')}
+  else if(kind==='addBlock'){const days=fd.getAll('day').map(Number);if(!days.length){toast('Elige al menos un día');return}const nt=g('notime')==='1'||!g('start')||!g('end');if(!nt&&mins(g('end'))<=mins(g('start'))){toast('La hora de término debe ser después del inicio');return}list('agenda','routine').push({id:newId(),title:g('title'),days,start:nt?null:g('start'),end:nt?null:g('end'),cat:g('cat'),place:g('place'),opt:g('opt')==='1'});save('agenda');render();toast('Bloque agregado a tu semana')}
   else if(kind==='addEvent'){list('agenda','events').push({id:newId(),title:g('title'),date:calSel,time:g('time')||null,cat:g('cat')});save('agenda');render();toast('Evento agregado')}
   else if(kind==='addHabit'){list('habits','items').push({id:newId(),name:g('name'),color:g('color')||HAB_COLORS[0],log:{}});save('habits');render();toast('Hábito creado. A darle.')}
   else if(kind==='addGoal'){list('goals','items').push({id:newId(),title:g('title'),desc:g('desc'),cat:g('cat'),deadline:g('deadline')||null,progress:0});save('goals');render();toast('Meta agregada')}
