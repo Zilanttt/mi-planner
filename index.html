@@ -64,6 +64,7 @@ h1,h2,h3{margin:0;text-wrap:balance}
 .sync[data-s="local"] i{background:var(--muted)}
 .sync[data-s="err"] i{background:var(--bad)}
 .ghost-btn{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px;font-weight:600;display:flex;align-items:center;gap:8px}
+.ghost-btn svg{width:14px;height:14px}
 .ghost-btn:hover{color:var(--ink);border-color:#2d5a43}
 .main{min-width:0;padding:24px 28px 60px;display:flex;flex-direction:column;gap:20px}
 .tabbar{display:none}
@@ -392,6 +393,42 @@ textarea.in{resize:vertical;min-height:84px}
 .sk-t{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .sk-t small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
 .sk-mini .card-h h2{font-size:15px}
+.g-list{display:flex;flex-direction:column;gap:12px}
+.g-ex{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px}
+.g-ex-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
+.g-sets{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.g-row{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 32px;gap:8px;align-items:center}
+.g-row .in{padding:8px 10px;text-align:center}
+.g-row .in::placeholder{color:#4f6e5d}
+.g-head{font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.g-head span{text-align:center}.g-row>span:first-child{text-align:center;font-weight:700;color:var(--muted)}
+.g-hist{border-bottom:1px solid var(--line);padding:8px 0}
+.g-hist summary{cursor:pointer;display:flex;gap:6px;align-items:center;font-size:14px}
+.g-recs{display:flex;flex-direction:column;gap:8px}
+.g-rec{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:8px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;font-size:14px}
+.g-rec small{grid-column:1/-1;color:var(--muted);font-size:11.5px}
+.g-mini-b{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;font-size:14px}
+.f-top{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.f-quick{display:flex;flex-wrap:wrap;gap:6px}
+.f-chip{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;font-weight:700;text-align:left}
+.f-chip small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.f-chip:hover{border-color:var(--accent)}
+.f-week{position:relative;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:120px;align-items:end}
+.f-bar{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.f-bar i{width:100%;border-radius:6px 6px 2px 2px;min-height:3px}
+.f-bar span{font-size:11px;color:var(--muted);font-weight:700}
+.f-goal{position:absolute;left:0;right:0;border-top:1px dashed var(--sunset);margin-bottom:18px;pointer-events:none}
+.wk-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ws-d{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px;min-height:92px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ws-d.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.ws-d.past{opacity:.55}
+.ws-h{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted)}
+.ws-h b{color:var(--ink)}
+.ws-tag{font-size:11px;font-weight:700;padding:2px 6px;border-radius:6px;background:var(--surface-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-d small{font-size:10.5px;color:var(--muted);margin-top:auto}
+.sk-goal{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.35);font-size:14px}
+.sk-drill{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+@media(max-width:860px){#gGrid,#fGrid,#hRow,#skGrid{grid-template-columns:1fr !important}.wk-strip{grid-template-columns:repeat(7,minmax(64px,1fr));overflow-x:auto}.ws-d{min-height:80px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -465,12 +502,13 @@ const ICONS={
   notas:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/>',
   mente:'<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>',
   skill:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  gym:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',cuerpo:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M16 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/>',
   up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   left:'<path d="M15 6l-6 6 6 6"/>', right:'<path d="M9 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>'
 };
 const ic=(k,sw=2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${ICONS[k]}</svg>`;
-const NAV=[['inicio','Inicio'],['tareas','Tareas'],['horario','Horario'],['habitos','Hábitos'],['diario','Diario'],['mente','Mente']];
+const NAV=[['inicio','Inicio'],['tareas','Tareas'],['horario','Horario'],['habitos','Hábitos'],['cuerpo','Cuerpo'],['diario','Diario'],['mente','Mente']];
 
 /* ================= state & storage (Supabase + caché local) ================= */
 const DEFAULTS={
@@ -480,7 +518,17 @@ const DEFAULTS={
   goals:{items:[]},
   journal:{items:[]},
   meta:{name:'',notes:'',focus:{},focusGoal:120},
-  skills:{cycleDays:14,items:[]}
+  skills:{order:[],learned:{},custom:[],log:{},started:null,startedFor:null},
+  gym:{
+  plan:{0:'pecho',1:'espalda',3:'pierna',4:'espalda',5:'pecho'},
+  tpl:{
+    pecho:{name:'Pecho · hombro · tríceps',ex:['Press banca plano','Press inclinado con mancuernas','Cruce de poleas','Press militar','Elevaciones laterales','Extensión de tríceps en polea','Press francés']},
+    espalda:{name:'Espalda · bíceps',ex:['Jalón al pecho','Remo con barra','Remo en polea baja','Pullover en polea','Face pull','Curl de bíceps con barra','Curl martillo']},
+    pierna:{name:'Pierna',ex:['Sentadilla','Prensa','Peso muerto rumano','Extensión de cuádriceps','Curl femoral','Pantorrillas de pie']}
+  },
+  sessions:[]
+},
+  food:{goal:{kcal:2400,p:130},days:{}}
 };
 const DOCS=Object.keys(DEFAULTS);
 const ALL=DOCS.concat(['secret']);
@@ -607,7 +655,7 @@ window.addEventListener('online',()=>{if(ST.mode==='cloud'){retryDirty();pull()}
 
 /* ================= render infra ================= */
 let view=location.hash.slice(1);
-const VIEWS={inicio:vHome,tareas:vTasks,horario:vSchedule,habitos:vHabits,metas:vGoals,diario:vJournal,mente:vMente};
+const VIEWS={inicio:vHome,tareas:vTasks,horario:vSchedule,habitos:vHabits,metas:vGoals,diario:vJournal,mente:vMente,cuerpo:vCuerpo};
 if(!VIEWS[view])view='inicio';
 let needRender=false;
 function isTyping(){const a=document.activeElement;return a&&$('#view').contains(a)&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!['checkbox','radio','range','button','submit'].includes(a.type))||a.tagName==='SELECT')}
@@ -692,13 +740,14 @@ function vHome(){
   <section class="stats">
     <div class="card stat"><div class="stat-top"><span class="ic" style="background:var(--accent)">${ic('tareas')}</span>${ringSvg(nowT.length+doneToday?doneToday/(nowT.length+doneToday):0,'#3ecf8e')}</div><span class="lab">Pendientes para hoy</span><span class="big num">${nowT.length}</span><span class="foot"><b>${doneToday}</b> completadas hoy</span></div>
     <div class="card stat"><div class="stat-top"><span class="ic" style="background:#178f63">${ic('habitos')}</span>${ringSvg(habs.length?hDone/habs.length:0,'#3fd99a')}</div><span class="lab">Hábitos de hoy</span><span class="big num">${hDone}/${habs.length}</span><span class="foot">${habs.length&&hDone===habs.length?'<b>Día perfecto</b>':habs.length?`Te faltan ${habs.length-hDone}`:'Aún no hay hábitos'}</span></div>
-    <div class="card stat"><div class="stat-top"><span class="ic" style="background:#3577d6">${ic('metas')}</span>${ringSvg(gAvg/100,'#5aa7ff')}</div><span class="lab">Avance de metas</span><span class="big num">${gAvg}%</span><span class="foot">${goals.length} meta${goals.length===1?'':'s'} activa${goals.length===1?'':'s'}</span></div>
+    <a class="card stat" href="#cuerpo" data-act="cTab" data-v="food" style="text-decoration:none;color:inherit"><div class="stat-top"><span class="ic" style="background:#3577d6">${ic('food')}</span>${ringSvg(dayTot(today()).k/(FD().goal.kcal||1),'#5aa7ff')}</div><span class="lab">Calorías hoy</span><span class="big num">${Math.round(dayTot(today()).k)}</span><span class="foot">de ${FD().goal.kcal} kcal · ${Math.round(dayTot(today()).p)} g proteína</span></a>
     <div class="card stat"><div class="stat-top"><span class="ic" style="background:#c9a227">${ic('foco')}</span>${ringSvg(fm/fg,'#e9c46a')}</div><span class="lab">Foco hoy</span><span class="big num">${fmtMin(fm)}</span><span class="foot">Meta diaria: ${fmtMin(fg)}</span></div>
   </section>
-  ${skillCard(true)}
+  <div class="grid g2" id="hRow"><div class="card g-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('gym')}</span>Gym</h2></div><div class="g-mini-b">${gymMini()}</div></div>${skillCard(true)||'<div></div>'}</div>
+  ${weekStrip()}
   <section class="grid g3">
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Hoy en tu horario</h2><a class="sub" href="#horario" style="text-decoration:none">Ver semana →</a></div>
-      <div class="tl">${tl||`<div class="empty">Nada agendado para hoy. <a href="#horario">Agrega tus clases y rutina</a>.</div>`}</div></div>
+      <div class="tl">${tl||`<div class="empty">Nada agendado para hoy. <a href="#horario">Agrega tu rutina</a>.</div>`}</div></div>
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('tareas')}</span>Foco de hoy</h2><a class="sub" href="#tareas" style="text-decoration:none">Todas →</a></div>
       <ul class="tasks">${nowT.slice(0,7).map(taskRow).join('')||'<div class="empty">Sin pendientes para hoy. Bien ahí.</div>'}</ul>
       ${nowT.length>7?`<div class="sub" style="margin-top:8px;color:var(--muted);font-size:12.5px">+${nowT.length-7} más en Tareas</div>`:''}
@@ -1016,35 +1065,211 @@ function checkAnswer(p,raw){
 function ansText(p){if(p.kind==='mc')return p.opts[p.ans];if(p.kind==='num')return frcN(p.ans);if(p.kind==='pair')return frcN(p.ans[0])+'; '+frcN(p.ans[1]);return [...new Set(p.ans)].sort((a,b)=>a-b).map(frcN).join('; ')}
 function frcN(v){if(Number.isInteger(v))return nm(v);for(let q=2;q<=12;q++){const p=Math.round(v*q);if(near(p/q,v))return frc(p,q)}return nm(+v.toFixed(3))}
 
-/* ================= skills por ciclos ================= */
-const SK=()=>{S.skills=S.skills||clone(DEFAULTS.skills);S.skills.items=S.skills.items||[];return S.skills};
-const curSkill=()=>SK().items.find(x=>!x.finished)||null;
-const skDay=sk=>sk&&sk.started?(-diffDays(sk.started)+1):0;
-const skLen=()=>+SK().cycleDays||14;
-function skillDots(sk){const n=skLen(),d0=parseKey(sk.started);let s='';for(let i=0;i<n;i++){const k=dkey(addDays(d0,i));const done=(sk.log||{})[k];const isT=k===today();const fut=k>today();s+=`<i class="sk-dot${done?' on':''}${isT?' now':''}${fut?' fut':''}" title="Día ${i+1}"></i>`}return s}
+/* ================= skills cortas ================= */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pickR=a=>a[Math.floor(Math.random()*a.length)];
+const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+function toRoman(n){const m=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [v,r] of m)while(n>=v){s+=r;n-=v}return s}
+const DRILLS={
+  sq2:()=>{let n;do{n=ri(11,99)}while(n%10===0);const u=n%10,d=u>=5?10-u:-u,a=n+d,b=n-d;return{q:`¿Cuánto es <b>${n}²</b>?`,kind:'num',ans:n*n,ex:`Redondea a ${a} (${d>0?'+':MN}${Math.abs(d)}) y compensa al otro lado: ${b}. Multiplica ${a} × ${b} = ${a*b} y súmale ${Math.abs(d)}² = ${d*d}. Total: <b>${n*n}</b>.`}},
+  sq5:()=>{const k=ri(1,9),n=k*10+5;return{q:`¿Cuánto es <b>${n}²</b>?`,kind:'num',ans:n*n,ex:`${k} × ${k+1} = ${k*(k+1)} y le pegas 25 al final: <b>${n*n}</b>.`}},
+  x11:()=>{const n=ri(12,98),a=Math.floor(n/10),b=n%10,s=a+b;return{q:`¿Cuánto es <b>${n} × 11</b>?`,kind:'num',ans:n*11,ex:s<10?`Separa ${a} y ${b} y pon su suma al medio: ${a} | ${s} | ${b} = <b>${n*11}</b>.`:`La suma ${a}+${b} = ${s} pasa de 9: dejas el ${s%10} al medio y sumas 1 al primero: ${a+1} | ${s%10} | ${b} = <b>${n*11}</b>.`}},
+  x5:()=>{const n=ri(12,198);return{q:`¿Cuánto es <b>${n} × 5</b>?`,kind:'num',ans:n*5,ex:`Divide por 2 y multiplica por 10: ${n} / 2 = ${n/2} → <b>${n*5}</b>.`}},
+  pct:()=>{const p=pickR([4,5,8,10,12,15,20,25,50]);const g=(a,b)=>b?g(b,a%b):a;const step=100/g(p,100);const y=step*ri(1,Math.max(2,Math.floor(400/step)));const ans=p*y/100;return{q:`¿Cuánto es el <b>${p}% de ${y}</b>?`,kind:'num',ans,ex:p===15?`15% = 10% + la mitad de eso: ${y/10} + ${y/20} = <b>${ans}</b>.`:p===10?`Corre la coma un lugar: <b>${ans}</b>.`:`Truco: ${p}% de ${y} es lo mismo que ${y}% de ${p}. Calcula el que sea más fácil: <b>${ans}</b>.`}},
+  bin:()=>{const n=ri(1,255),b=n.toString(2).padStart(8,'0');const parts=[...b].map((c,i)=>c==='1'?2**(7-i):0).filter(Boolean);return{q:`¿Qué número es <b>${b}</b> en binario?`,kind:'num',ans:n,ex:`Los lugares valen 128, 64, 32, 16, 8, 4, 2, 1. Suma donde hay un 1: ${parts.join(' + ')} = <b>${n}</b>.`}},
+  dec2bin:()=>{const n=ri(1,63),b=n.toString(2);const ps=[32,16,8,4,2,1].filter(v=>n&v);return{q:`Escribe <b>${n}</b> en binario`,kind:'str',ans:b,ex:`${n} = ${ps.join(' + ')}. Pon 1 en esas posiciones (32·16·8·4·2·1): <b>${b}</b>.`}},
+  hex:()=>{const n=ri(16,255),h=n.toString(16).toUpperCase().padStart(2,'0');const d=v=>parseInt(v,16);return{q:`¿Qué número es <b>${h}</b> en hexadecimal?`,kind:'num',ans:n,ex:`El primer dígito vale ×16 y el segundo ×1 (A=10 … F=15): ${d(h[0])}×16 + ${d(h[1])} = <b>${n}</b>.`}},
+  wday:()=>{const y=ri(2024,2028),m=ri(0,11),dd=ri(1,new Date(y,m+1,0).getDate());const dt=new Date(y,m,dd),w=dt.getDay();const leap=(y%4===0&&y%100!==0)||y%400===0;const anchors=[leap?4:3,leap?29:28,14,4,9,6,11,8,5,10,7,12];const doom=new Date(y,m,anchors[m]).getDay();const opts=[1,2,3,4,5,6,0].map(i=>WD[i][0].toUpperCase()+WD[i].slice(1));return{q:`¿Qué día de la semana fue o será el <b>${dd} de ${MONTHS[m]} de ${y}</b>?`,kind:'mc',opts,ans:(w+6)%7,ex:`El "doomsday" de ${y} es ${WD[doom]}. En ${MONTHS[m]} el día ancla es el ${anchors[m]}, que también cae ${WD[doom]}. ${dd>=anchors[m]?`Del ${anchors[m]} al ${dd} hay ${dd-anchors[m]} días`:`Del ${dd} al ${anchors[m]} hay ${anchors[m]-dd} días hacia atrás`} (${Math.abs(dd-anchors[m])%7} sobrando después de quitar semanas) → <b>${WD[w]}</b>.`}},
+  roman:()=>{const n=ri(4,2026),r=toRoman(n);return{q:`¿Qué número es <b>${r}</b>?`,kind:'num',ans:n,ex:`Lee de izquierda a derecha sumando; si un símbolo menor va antes de uno mayor (IV, IX, XL, XC, CD, CM), se resta: <b>${n}</b>.`}},
+  div:()=>{const k=pickR([3,4,6,8,9,11]);let N=ri(100,9999);if(Math.random()<.5)N=N-(N%k);const yes=N%k===0;const rules={3:'la suma de sus dígitos es múltiplo de 3',4:'sus dos últimos dígitos forman un múltiplo de 4',6:'es par y múltiplo de 3',8:'sus tres últimos dígitos forman un múltiplo de 8',9:'la suma de sus dígitos es múltiplo de 9',11:'la suma alternada de sus dígitos (+ − + −) es múltiplo de 11'};return{q:`¿<b>${N}</b> es divisible por <b>${k}</b>?`,kind:'mc',opts:['Sí','No'],ans:yes?0:1,ex:`Regla del ${k}: un número es divisible si ${rules[k]}. Aquí: <b>${yes?'sí':'no'}</b> (${N} ÷ ${k} = ${(N/k).toFixed(yes?0:2).replace('.',',')}).`}},
+  c1000:()=>{const n=ri(101,999);return{q:`¿Cuánto es <b>1000 ${MN} ${n}</b>?`,kind:'num',ans:1000-n,ex:`Resta cada dígito de 9 y el último de 10: ${[...String(n)].map((c,i,a)=>i<a.length-1?`9−${c}`:`10−${c}`).join(', ')} → <b>${1000-n}</b>.`}},
+  near100:()=>{const a=ri(88,99),b=ri(88,99),da=100-a,db=100-b;return{q:`¿Cuánto es <b>${a} × ${b}</b>?`,kind:'num',ans:a*b,ex:`Faltan ${da} y ${db} para 100. Primera parte: ${a} − ${db} = ${a-db}. Segunda parte: ${da} × ${db} = ${String(da*db).padStart(2,'0')}. Junta: <b>${a*b}</b>.`}},
+  cf:()=>{const c=pickR([-10,-5,0,5,10,15,20,25,30,35,40]);const f=c*9/5+32;return{q:`¿Cuántos °F son <b>${nm(c)} °C</b>?`,kind:'num',ans:f,ex:`Exacto: ×1,8 y +32 → ${nm(c)} × 1,8 = ${nm(c*1.8)}; + 32 = <b>${nm(f)}</b>. Rápido y aproximado: ×2 + 30 = ${nm(c*2+30)}.`}},
+};
+const SKILL_LIB=[
+ {id:'x11',name:'Multiplicar por 11 de cabeza',cat:'Cálculo mental',mins:3,days:1,drill:'x11',yt:'multiplicar por 11 truco mental',
+  steps:['Separa los dos dígitos del número: 43 → 4 _ 3.','Pon al medio la suma de ambos: 4+3 = 7 → <b>473</b>.','Si la suma da 10 o más, deja la unidad al medio y súmale 1 al primer dígito: 87 → 8+7 = 15 → (8+1) 5 7 = <b>957</b>.'],
+  goal:'Resolver 10 seguidos sin papel.'},
+ {id:'x5',name:'Multiplicar por 5 al tiro',cat:'Cálculo mental',mins:2,days:1,drill:'x5',yt:'multiplicar por 5 truco mental',
+  steps:['Multiplicar por 5 es lo mismo que dividir por 2 y multiplicar por 10.','68 × 5 → 68/2 = 34 → <b>340</b>.','Si el número es impar, te queda ,5: 47/2 = 23,5 → <b>235</b>.'],goal:'10 seguidos en menos de 3 segundos cada uno.'},
+ {id:'sq5',name:'Cuadrado de números terminados en 5',cat:'Cálculo mental',mins:3,days:1,drill:'sq5',yt:'cuadrado de numeros terminados en 5 truco',
+  steps:['Toma lo que va antes del 5 (en 65 es 6).','Multiplícalo por el siguiente: 6 × 7 = 42.','Pégale 25 al final: 65² = <b>4225</b>.'],goal:'Todos del 15² al 95² sin dudar.'},
+ {id:'sq2',name:'Elevar al cuadrado cualquier número de 2 dígitos',cat:'Cálculo mental',mins:4,days:2,drill:'sq2',yt:'square any 2 digit number in 3 seconds',
+  steps:['Lleva el número a la decena más cercana y mueve la misma cantidad al otro lado: 96 → 100 y 92 (±4).','Multiplica esos dos: 100 × 92 = 9200.','Súmale el cuadrado de lo que moviste: 4² = 16 → <b>9216</b>.','Otro: 47 → 50 × 44 = 2200, + 3² = 9 → <b>2209</b>.'],goal:'Prueba 96², 47², 83² y 58² sin papel.'},
+ {id:'near100',name:'Multiplicar números cercanos a 100',cat:'Cálculo mental',mins:4,days:1,drill:'near100',yt:'multiplicar numeros cercanos a 100 truco vedico',
+  steps:['Cuánto le falta a cada uno para 100: 97 × 96 → faltan 3 y 4.','Primera parte: a uno de los números réstale lo que le falta al otro: 97 − 4 = 93.','Segunda parte: multiplica lo que faltaba: 3 × 4 = 12 (siempre con 2 cifras).','Junta: <b>9312</b>.'],goal:'Diez multiplicaciones entre 88 y 99.'},
+ {id:'pct',name:'Porcentajes rápidos (descuentos y propinas)',cat:'Cálculo mental',mins:5,days:1,drill:'pct',yt:'porcentajes rapidos mentalmente truco',
+  steps:['10% = correr la coma un lugar (10% de 34.990 ≈ 3.499).','5% = la mitad del 10%. 15% = 10% + 5%.','Truco: x% de y = y% de x. 8% de 25 = 25% de 8 = <b>2</b>.','20% de descuento = pagas el 80%.'],goal:'Calcular la propina del 10% y un descuento del 30% sin calculadora.'},
+ {id:'c1000',name:'Restar de 1000 al instante (dar vuelto)',cat:'Cálculo mental',mins:2,days:1,drill:'c1000',yt:'restar de 1000 truco complemento',
+  steps:['Resta cada dígito de 9, menos el último, que lo restas de 10.','1000 − 368 → 9−3, 9−6, 10−8 → <b>632</b>.','Sirve igual para 10.000: 10.000 − 4.275 = <b>5.725</b>.'],goal:'Calcular vueltos sin pensar.'},
+ {id:'div',name:'Reglas de divisibilidad',cat:'Cálculo mental',mins:6,days:2,drill:'div',yt:'reglas de divisibilidad explicadas',
+  steps:['<b>3 y 9:</b> suma los dígitos; si la suma es múltiplo de 3 (o 9), el número también.','<b>4:</b> mira los dos últimos dígitos. <b>8:</b> los tres últimos.','<b>6:</b> par y divisible por 3.','<b>11:</b> suma alternando + − + −; si da 0 o múltiplo de 11, es divisible (1.331 → 1−3+3−1 = 0 ✓).'],goal:'Decidir en 5 segundos si un número de 4 cifras se divide por 3, 4, 9 u 11.'},
+ {id:'bin',name:'Leer números binarios',cat:'Lógica',mins:5,days:2,drill:'bin',yt:'binary numbers explained fast',
+  steps:['Cada posición vale el doble de la anterior, de derecha a izquierda: 1, 2, 4, 8, 16, 32, 64, 128.','Suma solo las posiciones donde hay un 1.','10011011 → 128 + 16 + 8 + 2 + 1 = <b>155</b>.','Practica contando: 0, 1, 10, 11, 100, 101, 110, 111 (0 a 7).'],goal:'Contar del 0 al 15 en binario con los dedos.'},
+ {id:'dec2bin',name:'Pasar de decimal a binario',cat:'Lógica',mins:5,days:1,drill:'dec2bin',yt:'convertir decimal a binario facil',
+  steps:['Busca la potencia de 2 más grande que quepa: 45 → 32.','Resta y repite con lo que sobra: 45 − 32 = 13 → 8 → 5 → 4 → 1 → 1.','Marca 1 en las que usaste (32, 8, 4, 1) y 0 en las otras: <b>101101</b>.'],goal:'Escribir tu edad y tu día de cumpleaños en binario.'},
+ {id:'hex',name:'Hexadecimal básico',cat:'Lógica',mins:6,days:2,drill:'hex',yt:'hexadecimal explained simply',
+  steps:['Hay 16 símbolos: 0–9 y A=10, B=11, C=12, D=13, E=14, F=15.','Con dos dígitos: el primero vale ×16. 2F = 2×16 + 15 = <b>47</b>.','FF = 255: el máximo de un byte. Por eso los colores web van de 00 a FF (#3ECF8E es mucho verde).'],goal:'Leer el color #FF8800 y decir cuánto rojo, verde y azul tiene.'},
+ {id:'roman',name:'Números romanos',cat:'Lógica',mins:4,days:1,drill:'roman',yt:'numeros romanos explicacion rapida',
+  steps:['I=1, V=5, X=10, L=50, C=100, D=500, M=1000.','Se suman de izquierda a derecha: MMXXVI = 1000+1000+10+10+5+1 = 2026.','Si uno menor va antes de uno mayor, se resta: IV=4, IX=9, XL=40, XC=90, CD=400, CM=900.'],goal:'Leer los capítulos de un libro o el año de una película en romano.'},
+ {id:'wday',name:'Calcular el día de la semana de cualquier fecha',cat:'Memoria',mins:8,days:3,drill:'wday',yt:'how to figure out the day of the week for any date doomsday',
+  steps:['Cada año tiene un día "doomsday": en 2025 es viernes, en 2026 sábado y en 2027 domingo.','Estas fechas siempre caen ese día: 4/4, 6/6, 8/8, 10/10, 12/12, 9/5, 5/9, 11/7, 7/11, el 14 de marzo y el último día de febrero. En enero, el 3 (el 4 en año bisiesto).','Busca la fecha ancla más cercana del mes y cuenta: el 18 de septiembre de 2026 → 5/9 es sábado, +13 días = 2 semanas menos 1 → <b>viernes</b>.','Avanzado (otros años): 1900 = miércoles y 2000 = martes como base; se puede aprender después.'],goal:'Decir el día de tu cumpleaños de este año y del próximo.'},
+ {id:'chunk',name:'Recordar números largos en bloques',cat:'Memoria',mins:3,days:1,yt:'chunking memory technique',
+  steps:['La memoria de corto plazo aguanta unos 7 elementos; los bloques la engañan.','Agrupa en 2 o 3: 984512376 → 984 · 512 · 376.','Dale sentido a cada bloque (años, edades, cosas conocidas: 1984, 512 = 2⁹).'],goal:'Aprender el teléfono de alguien leyéndolo una sola vez.'},
+ {id:'palace',name:'Palacio de la memoria',cat:'Memoria',mins:10,days:2,yt:'palacio de la memoria tecnica loci',
+  steps:['Elige un recorrido que conozcas de memoria (tu casa: puerta, living, cocina…).','Pon cada cosa que quieres recordar en un lugar del recorrido, con una imagen exagerada y absurda.','Para recordar, recorre el camino en tu cabeza y "mira" cada lugar.'],goal:'Memorizar una lista de 10 compras y decirla al día siguiente.'},
+ {id:'rubik1',name:'Cubo Rubik 1: la cruz blanca',cat:'Destreza',mins:9,days:2,yt:'solve the rubiks cube first layer white cross',
+  steps:['Los centros no se mueven: definen el color de cada cara.','Lleva las 4 aristas blancas alrededor del centro blanco (forma una "margarita" en la cara amarilla).','Gira cada arista hasta que su otro color calce con el centro de al lado y bájala a la cara blanca.'],goal:'Hacer la cruz blanca con los colores laterales calzados, 3 veces seguidas.'},
+ {id:'rubik2',name:'Cubo Rubik 2: primera capa completa',cat:'Destreza',mins:10,days:2,yt:'rubiks cube first layer corners beginner',
+  steps:['Con la cruz hecha, busca una esquina con blanco en la capa de arriba.','Ponla sobre su lugar y repite <b>R U R\' U\'</b> hasta que quede bien.','Haz las 4 esquinas.'],goal:'Primera capa completa en menos de 3 minutos.'},
+ {id:'rubik3',name:'Cubo Rubik 3: segunda capa',cat:'Destreza',mins:12,days:3,yt:'rubiks cube second layer beginner method',
+  steps:['Da vuelta el cubo: blanco abajo.','Busca una arista sin amarillo arriba y alinéala con su centro.','A la derecha: <b>U R U\' R\' U\' F\' U F</b>. A la izquierda: <b>U\' L\' U L U F U\' F\'</b>.'],goal:'Dos capas completas sin mirar el video.'},
+ {id:'cf',name:'Celsius a Fahrenheit de cabeza',cat:'Útil',mins:2,days:1,drill:'cf',yt:'celsius to fahrenheit mental trick',
+  steps:['Rápido: ×2 y +30. 20 °C ≈ 70 °F.','Exacto: ×1,8 y +32. 20 °C = <b>68 °F</b>.','Al revés (aprox): −30 y ÷2.'],goal:'Entender el clima en series y videos gringos.'},
+ {id:'rayo',name:'Distancia de un rayo',cat:'Útil',mins:1,days:1,yt:'calcular distancia de un rayo trueno',
+  steps:['Cuenta los segundos entre el rayo y el trueno.','Divide por 3: son los kilómetros (el sonido recorre ~340 m por segundo).','9 segundos ≈ <b>3 km</b>.'],goal:'Usarlo en la próxima tormenta.'},
+ {id:'nudo',name:'Nudo as de guía',cat:'Destreza',mins:5,days:1,yt:'as de guia nudo como hacer',
+  steps:['Haz un ojal pequeño en la cuerda (el "pozo").','La punta sale del pozo, da la vuelta por detrás del "árbol" (la parte larga) y vuelve a entrar al pozo.','Aprieta: queda un lazo fijo que no se corre y se suelta fácil.'],goal:'Hacerlo con los ojos cerrados.'},
+ {id:'morse',name:'SOS y Morse básico',cat:'Memoria',mins:6,days:2,yt:'codigo morse aprender rapido',
+  steps:['SOS = ··· ––– ··· (3 cortos, 3 largos, 3 cortos).','Las letras más comunes son las más cortas: E = ·, T = –, A = ·–, N = –·, I = ··, M = ––.','Aprende primero E T A I N M S O y forma palabras.'],goal:'Escribir tu nombre en Morse.'},
+ {id:'malabares',name:'Malabares con 3 pelotas',cat:'Destreza',mins:15,days:3,yt:'como hacer malabares con 3 pelotas principiante',
+  steps:['Día 1: una pelota de mano a mano, en arco a la altura de los ojos.','Día 2: dos pelotas: lanza la segunda cuando la primera está en su punto más alto.','Día 3: tres pelotas: siempre lanzas cuando la que viene está arriba.'],goal:'10 lanzamientos seguidos con 3 pelotas.'},
+ {id:'teclear',name:'Escribir sin mirar el teclado (base)',cat:'Útil',mins:15,days:3,yt:'mecanografia posicion de las manos asdf jklñ',
+  steps:['Índices sobre F y J (tienen relieve). Los demás dedos en A S D y K L Ñ.','Cada dedo cuida su columna; vuelve siempre a la posición base.','15 minutos diarios en un sitio de mecanografía, sin mirar las manos aunque vayas lento.'],goal:'Escribir una frase completa sin mirar el teclado.'},
+];
+const SKL=()=>{S.skills=S.skills||clone(DEFAULTS.skills);const s=S.skills;s.order=s.order||[];s.learned=s.learned||{};s.custom=s.custom||[];s.log=s.log||{};return s};
+function skillById(id){return SKILL_LIB.find(x=>x.id===id)||SKL().custom.find(x=>x.id===id)||null}
+function skillPath(){const s=SKL();const all=SKILL_LIB.map(x=>x.id).concat(s.custom.map(x=>x.id));const ord=s.order.filter(id=>all.includes(id));for(const id of all)if(!ord.includes(id))ord.push(id);return ord.map(skillById)}
+function curSkill(){const s=SKL();return skillPath().find(x=>!s.learned[x.id])||null}
+let DR={id:null,p:null,given:'',done:false,ok:null,score:0,tries:0};
+function newDrill(id){const f=DRILLS[id];DR={id,p:f?f():null,given:'',done:false,ok:null,score:DR.id===id?DR.score:0,tries:DR.id===id?DR.tries:0}}
+function checkDrill(raw){const p=DR.p;let ok;if(p.kind==='str')ok=String(raw).replace(/\s/g,'').replace(/^0+(?=.)/,'')===p.ans;else ok=checkAnswer(p,raw);DR.done=true;DR.ok=ok;DR.given=String(raw);DR.tries++;if(ok)DR.score++;const s=SKL();s.log[today()]=(s.log[today()]||0)+1;save('skills');render()}
+function drillBox(sk){
+  if(!sk.drill)return'';if(DR.id!==sk.id||!DR.p)newDrill(sk.id);const p=DR.p;
+  const ans=p.kind==='mc'?`<div class="m-opts" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))">${p.opts.map((o,i)=>{let c='';if(DR.done){if(i===p.ans)c=' right';else if(String(i)===DR.given)c=' wrong'}return`<button type="button" class="m-opt${c}" data-act="drPick" data-v="${i}"${DR.done?' disabled':''}>${o}</button>`}).join('')}</div>`
+    :`<form class="quick" data-form="drAnswer" style="margin-top:0"><input class="in" name="ans" id="drIn" inputmode="${p.kind==='str'?'numeric':'decimal'}" autocomplete="off" placeholder="Tu respuesta" value="${esc(DR.given)}"${DR.done?' disabled':''} aria-label="Tu respuesta"><button class="btn" type="submit"${DR.done?' disabled':''}>Revisar</button></form>`;
+  const fb=DR.done?`<div class="m-fb ${DR.ok?'ok':'no'}"><b>${DR.ok?'¡Bien!':'No era.'}</b> ${p.ex}</div>`:'';
+  return`<div class="sk-drill"><div class="card-h" style="margin:0 0 10px"><h3 style="font-size:15px">Practica</h3><span class="sub">${DR.score}/${DR.tries} correctas</span></div><div class="m-q" style="margin-bottom:12px">${p.q}</div>${ans}${fb}${DR.done?`<button class="btn" type="button" data-act="drNext" style="margin-top:12px">Otro ejercicio</button>`:''}</div>`;
+}
 function skillCard(compact){
-  const st=SK(),cur=curSkill(),n=skLen();const items=st.items;const tk=today();
-  const seg=`<div class="seg" role="group" aria-label="Duración del ciclo"><button type="button" data-act="skLen" data-v="14" aria-pressed="${n===14}">2 semanas</button><button type="button" data-act="skLen" data-v="30" aria-pressed="${n===30}">1 mes</button></div>`;
+  const s=SKL(),cur=curSkill(),path=skillPath(),nLearn=Object.keys(s.learned).length;
   if(compact){
-    if(!cur)return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('skill')}</span>Skill del ciclo</h2><a class="sub" href="#mente" style="text-decoration:none">${items.length?'¡Ruta completa! →':'Armar ruta →'}</a></div></div>`;
-    if(!cur.started)return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('skill')}</span>Próxima skill: ${esc(cur.name)}</h2><button class="btn" type="button" data-act="skStart">Empezar hoy</button></div></div>`;
-    const d=skDay(cur),done=!!(cur.log||{})[tk];
-    return`<div class="card sk-mini"><div class="card-h" style="margin:0 0 10px"><h2><span class="ic">${ic('skill')}</span><span><span class="a-hint" style="display:block;font-weight:600;font-size:11.5px">Skill del ciclo</span>${esc(cur.name)}</span></h2><span class="sub">Día ${Math.min(d,n)} de ${n}</span></div><div class="bar"><i style="width:${Math.min(100,d/n*100)}%"></i></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn${done?' sec':''}" type="button" data-act="skLog">${done?'✓ Practicaste hoy':'Marcar práctica de hoy'}</button><a class="btn sec" href="#mente" style="text-decoration:none">Ver plan</a></div></div>`;
+    if(!cur)return'';
+    const st=s.started&&s.startedFor===cur.id?(-diffDays(s.started)+1):0;
+    return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('skill')}</span><span><span class="a-hint" style="display:block;font-weight:600;font-size:11.5px">Skill corta · ${cur.mins} min${st?` · día ${Math.min(st,cur.days)} de ${cur.days}`:` · ${cur.days} ${cur.days===1?'día':'días'}`}</span>${esc(cur.name)}</span></h2><a class="btn sec" href="#mente" style="text-decoration:none">${st?'Practicar':'Aprender'} →</a></div></div>`;
   }
-  let main;
-  if(!items.length)main=`<div class="empty">Agrega abajo las skills que quieres aprender, en el orden en que las quieres hacer. Cada una dura un ciclo de ${n===14?'2 semanas':'1 mes'}.</div>`;
-  else if(!cur)main=`<div class="empty">Terminaste toda tu ruta. Agrega la siguiente skill abajo.</div>`;
-  else if(!cur.started)main=`<div class="sk-name">${esc(cur.name)}</div><p class="a-hint" style="margin:6px 0 14px">Es la siguiente de tu ruta. El ciclo dura ${n} días desde que lo empiezas.</p>${cur.plan?`<div class="sk-plan">${esc(cur.plan)}</div>`:''}<button class="btn" type="button" data-act="skStart" style="margin-top:14px">Empezar hoy</button>`;
-  else{const d=skDay(cur),done=!!(cur.log||{})[tk],cnt=Object.keys(cur.log||{}).length,over=d>n;
-    main=`<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><div class="a-hint">Ciclo ${items.indexOf(cur)+1} de ${items.length} · desde el ${fmtD(cur.started)}</div><div class="sk-name">${esc(cur.name)}</div></div><div class="sk-day"><b class="num">${Math.min(d,n)}</b>/${n}<small>días</small></div></div>
-    <div class="sk-dots" style="--n:${n<=14?7:10}">${skillDots(cur)}</div>
-    <div class="a-hint" style="margin:8px 0 14px">Practicaste ${cnt} de ${Math.min(d,n)} días${over?' · <b style="color:var(--sunset)">el ciclo ya terminó</b>':''}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn${done?' sec':''}" type="button" data-act="skLog">${done?'✓ Practicaste hoy':'Marcar práctica de hoy'}</button><button class="btn ${over?'':'sec'}" type="button" data-act="skNext">Terminar y pasar a la siguiente</button></div>
-    <div class="field" style="margin-top:16px"><label for="skPlan">Mi plan para este ciclo</label><textarea class="in" id="skPlan" data-skill-plan="${cur.id}" rows="4" placeholder="Qué vas a practicar, con qué recurso, y qué quieres poder hacer al final del ciclo.">${esc(cur.plan||'')}</textarea></div>`}
-  const list=items.map((x,i)=>`<li class="sk-li${x.finished?' fin':''}${x===cur?' cur':''}"><span class="num sk-i">${x.finished?'✓':i+1}</span><span class="sk-t">${esc(x.name)}${x.finished?`<small>Terminada el ${fmtD(x.finished)}</small>`:x===cur&&x.started?'<small>En curso</small>':''}</span>${x.finished?'':`<button class="icon-btn" type="button" data-act="skMove" data-id="${x.id}" data-v="-1" aria-label="Subir">${ic('up')}</button><button class="icon-btn" type="button" data-act="skMove" data-id="${x.id}" data-v="1" aria-label="Bajar">${ic('down')}</button>`}<button class="icon-btn" type="button" data-act="del" data-doc="skills" data-list="items" data-id="${x.id}" aria-label="Quitar ${esc(x.name)}">${ic('x')}</button></li>`).join('');
-  return`<div class="card sk-card"><div class="card-h"><h2><span class="ic">${ic('skill')}</span>Skill del ciclo</h2>${seg}</div>${main}
-  <details class="done-list" style="margin-top:16px"${items.length?'':' open'}><summary>Mi ruta de skills (${items.length})</summary><ol class="sk-list">${list}</ol>
-  <form class="quick" data-form="addSkill"><input class="in" name="name" placeholder="Agregar skill (ej: cocinar, oratoria…)" autocomplete="off" aria-label="Nueva skill"><button class="btn" type="submit" aria-label="Agregar skill">${ic('plus')}</button></form></details></div>`;
+  let main='';
+  if(!cur)main=`<div class="empty">¡Aprendiste todas las skills de la lista! Agrega una tuya abajo.</div>`;
+  else{
+    const st=s.started&&s.startedFor===cur.id?(-diffDays(s.started)+1):0;
+    main=`<div class="chips" style="margin-bottom:8px"><span class="chip today">${esc(cur.cat||'Mía')}</span><span class="chip">${cur.mins||'?'} min de video o lectura</span><span class="chip">${cur.days} ${cur.days===1?'día':'días'} para dominarla</span></div>
+    <div class="sk-name">${esc(cur.name)}</div>
+    ${st?`<div class="a-hint" style="margin-top:4px">Día ${Math.min(st,cur.days)} de ${cur.days}${st>cur.days?' · ya pasó el plazo: si la dominas, márcala como aprendida':''}</div>`:''}
+    <div class="grid g2" style="margin-top:16px;align-items:start" id="skGrid">
+     <div><h3 style="font-size:15px;margin-bottom:8px">Cómo se hace</h3><ol class="m-steps">${(cur.steps||[]).map(x=>`<li>${x}</li>`).join('')||`<li>${esc(cur.notes||'Escribe tus apuntes al agregarla.')}</li>`}</ol>
+      ${cur.goal?`<div class="sk-goal"><b>Reto:</b> ${cur.goal}</div>`:''}
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${st?'':`<button class="btn" type="button" data-act="skStart">Empezar hoy</button>`}<a class="btn sec" href="https://www.youtube.com/results?search_query=${encodeURIComponent(cur.yt||cur.name)}" target="_blank" rel="noopener" style="text-decoration:none">Ver videos ↗</a><button class="btn sec" type="button" data-act="skLearned">✓ Ya la domino</button><button class="ghost-btn" type="button" data-act="skSkip">Saltar</button></div></div>
+     <div>${drillBox(cur)||`<div class="sk-drill"><h3 style="font-size:15px;margin-bottom:8px">Practica</h3><p class="a-hint" style="margin:0">Esta skill se practica con las manos o en la vida real: sigue el reto de la izquierda y márcala cuando te salga.</p></div>`}</div>
+    </div>`;
+  }
+  const list=path.map(x=>{const L=s.learned[x.id];return`<li class="sk-li${L?' fin':''}${x===cur?' cur':''}"><span class="num sk-i">${L?'✓':''}</span><span class="sk-t">${esc(x.name)}<small>${L?'Aprendida el '+fmtD(L):`${x.cat||'Mía'} · ${x.days} ${x.days===1?'día':'días'}`}</small></span>${L?`<button class="icon-btn" type="button" data-act="skUnlearn" data-id="${x.id}" aria-label="Volver a practicar">↺</button>`:x===cur?'':`<button class="ghost-btn" type="button" data-act="skPick" data-id="${x.id}" style="padding:5px 10px">Hacer ahora</button>`}${x.custom?`<button class="icon-btn" type="button" data-act="del" data-doc="skills" data-list="custom" data-id="${x.id}" aria-label="Quitar">${ic('x')}</button>`:''}</li>`}).join('');
+  return`<div class="card sk-card"><div class="card-h"><h2><span class="ic">${ic('skill')}</span>Skill corta del momento</h2><span class="sub">${nLearn} de ${path.length} aprendidas</span></div>${main}
+  <details class="done-list" style="margin-top:16px"><summary>Todas las skills (${path.length})</summary><ol class="sk-list">${list}</ol>
+  <form class="form-row" data-form="addSkill" style="margin-top:10px"><div class="field wide"><label for="skN">Agregar una skill tuya</label><input class="in" id="skN" name="name" placeholder="Ej: hacer un nudo de corbata" autocomplete="off" required></div><div class="field" style="flex:0 1 110px"><label for="skD">Días</label><input class="in" id="skD" name="days" type="number" min="1" max="30" value="2"></div><div class="field wide"><label for="skNo">Cómo se hace (opcional)</label><input class="in" id="skNo" name="notes" autocomplete="off"></div><button class="btn" type="submit">${ic('plus')}Agregar</button></form></details></div>`;
+}
+
+/* ================= cuerpo: gym ================= */
+const GYM_DEFAULT=DEFAULTS.gym;
+const GY=()=>{S.gym=S.gym||clone(GYM_DEFAULT);const g=S.gym;g.plan=g.plan||{};g.tpl=g.tpl||clone(GYM_DEFAULT.tpl);g.sessions=g.sessions||[];return g};
+let cuerpoTab='gym',gymPick=null;
+const todaySession=()=>GY().sessions.find(x=>x.date===today());
+const tplName=k=>(GY().tpl[k]||{}).name||k;
+function lastFor(name,beforeDate){const ss=GY().sessions.filter(s=>s.date<beforeDate).sort((a,b)=>b.date.localeCompare(a.date));for(const s of ss){const e=s.ex.find(x=>x.n.toLowerCase()===name.toLowerCase());if(e&&e.sets.some(t=>t.r||t.kg))return{date:s.date,sets:e.sets.filter(t=>t.r||t.kg)}}return null}
+const setsTxt=sets=>sets.map(t=>`${t.r||0}×${String(t.kg||0).replace('.',',')}`).join(' · ');
+const vol=s=>s.ex.reduce((a,e)=>a+e.sets.reduce((b,t)=>b+(+t.r||0)*(+t.kg||0),0),0);
+function gymRecords(){const best={};for(const s of GY().sessions)for(const e of s.ex)for(const t of e.sets){const kg=+t.kg||0,r=+t.r||0;if(!kg||!r)continue;const e1=kg*(1+r/30);const k=e.n;if(!best[k]||e1>best[k].e1)best[k]={kg,r,e1,date:s.date}}return Object.entries(best).sort((a,b)=>b[1].e1-a[1].e1)}
+function allExNames(){const set=new Set();for(const t of Object.values(GY().tpl))t.ex.forEach(x=>set.add(x));for(const s of GY().sessions)s.ex.forEach(e=>set.add(e.n));return[...set]}
+function gymMini(){
+  const g=GY(),k=g.plan[dow(new Date())],ses=todaySession();
+  if(!k&&!ses)return`<span>Hoy: <b>descanso</b> del gym</span>`;
+  const sets=ses?ses.ex.reduce((a,e)=>a+e.sets.filter(t=>t.r).length,0):0;
+  return`<span>Hoy: <b>${esc(tplName(ses?ses.tpl:k))}</b>${ses?` · ${sets} series registradas`:''}</span><a class="btn ${ses?'sec':''}" href="#cuerpo" style="text-decoration:none">${ses?'Seguir':'Registrar'} →</a>`;
+}
+function vGym(){
+  const g=GY(),td=dow(new Date()),planned=g.plan[td],ses=todaySession();const tk=today();
+  let today_;
+  if(!ses){const pick=gymPick||planned||Object.keys(g.tpl)[0];
+    today_=`<div class="card"><div class="card-h"><h2><span class="ic">${ic('gym')}</span>Hoy, ${DAYS[td].toLowerCase()}</h2><span class="sub">${planned?'Toca: '+esc(tplName(planned)):'Día de descanso'}</span></div>
+    <div class="pickers" role="group" aria-label="Rutina">${Object.entries(g.tpl).map(([k,t])=>`<label><input type="radio" name="gpick" data-act="gPick" data-v="${k}"${k===pick?' checked':''}><span>${esc(t.name)}</span></label>`).join('')}</div>
+    <div class="a-hint" style="margin:12px 0">${(g.tpl[pick]||{ex:[]}).ex.map(esc).join(' · ')}</div>
+    <button class="btn" type="button" data-act="gStart" data-v="${pick}">${ic('plus')}Empezar entrenamiento</button></div>`;}
+  else{
+    const exHtml=ses.ex.map((e,ei)=>{const last=lastFor(e.n,tk);return`<div class="g-ex"><div class="g-ex-h"><b>${esc(e.n)}</b><button class="icon-btn" type="button" data-act="gDelEx" data-v="${ei}" aria-label="Quitar ejercicio">${ic('x')}</button></div>
+      <div class="a-hint">${last?`Última vez (${fmtD(last.date)}): <b>${setsTxt(last.sets)}</b>`:'Primera vez que lo registras'}</div>
+      <div class="g-sets"><div class="g-row g-head"><span>Serie</span><span>Reps</span><span>Kg</span><span></span></div>${e.sets.map((t,si)=>`<div class="g-row"><span class="num">${si+1}</span><input class="in" inputmode="numeric" data-gs="${ei}|${si}|r" value="${t.r??''}" placeholder="${last&&last.sets[si]?last.sets[si].r:''}" aria-label="Repeticiones serie ${si+1}"><input class="in" inputmode="decimal" data-gs="${ei}|${si}|kg" value="${t.kg??''}" placeholder="${last&&last.sets[si]?last.sets[si].kg:''}" aria-label="Kilos serie ${si+1}"><button class="icon-btn" type="button" data-act="gDelSet" data-v="${ei}|${si}" aria-label="Quitar serie">${ic('x')}</button></div>`).join('')}</div>
+      <button class="ghost-btn" type="button" data-act="gAddSet" data-v="${ei}" style="margin-top:8px">${ic('plus')}Serie</button></div>`}).join('');
+    today_=`<div class="card"><div class="card-h"><h2><span class="ic">${ic('gym')}</span>${esc(tplName(ses.tpl))}</h2><span class="sub">${ses.ex.reduce((a,e)=>a+e.sets.filter(t=>t.r).length,0)} series · ${Math.round(vol(ses)).toLocaleString('es-CL')} kg de volumen</span></div>
+    <p class="a-hint" style="margin:0 0 12px">Se guarda solo mientras escribes. El número gris en cada casilla es lo que hiciste la última vez.</p>
+    <div class="g-list">${exHtml}</div>
+    <form class="quick" data-form="gAddEx"><input class="in" name="n" list="gExList" placeholder="Agregar ejercicio…" autocomplete="off" aria-label="Agregar ejercicio"><datalist id="gExList">${allExNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist><button class="btn" type="submit" aria-label="Agregar">${ic('plus')}</button></form>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn" type="button" data-act="gDone">Terminar entrenamiento</button><button class="ghost-btn" type="button" data-act="gDelSes">Borrar sesión de hoy</button></div></div>`;}
+  const hist=g.sessions.filter(s=>s.date!==tk||ses!==s).slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12);
+  const recs=gymRecords().slice(0,10);
+  return`${today_}
+  <div class="grid g2" id="gGrid" style="align-items:start">
+   <div class="card"><div class="card-h"><h2>Historial</h2><span class="sub">${g.sessions.length} entrenamientos</span></div>${hist.length?hist.map(s=>`<details class="g-hist"><summary><b>${fmtD(s.date)}</b> · ${esc(tplName(s.tpl))}<span class="sub" style="margin-left:auto">${Math.round(vol(s)).toLocaleString('es-CL')} kg</span></summary><div class="a-hint" style="padding:6px 0 4px">${s.ex.filter(e=>e.sets.some(t=>t.r)).map(e=>`<div><b>${esc(e.n)}:</b> ${setsTxt(e.sets.filter(t=>t.r||t.kg))}</div>`).join('')||'Sin series registradas'}</div></details>`).join(''):'<div class="empty">Tus entrenamientos aparecerán aquí.</div>'}</div>
+   <div class="card"><div class="card-h"><h2>Récords</h2><span class="sub">mejor serie por ejercicio</span></div>${recs.length?`<div class="g-recs">${recs.map(([n,b])=>`<div class="g-rec"><span>${esc(n)}</span><b class="num">${String(b.kg).replace('.',',')} kg × ${b.r}</b><small>1RM estimado ≈ ${Math.round(b.e1)} kg</small></div>`).join('')}</div>`:'<div class="empty">Cuando registres series, aquí verás tus mejores marcas.</div>'}</div>
+  </div>
+  <details class="card add-card"><summary><span class="ic">${ic('horario')}</span>Mi rutina semanal</summary>
+   <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">${DAYS.map((d,i)=>`<div class="form-row" style="align-items:center"><span style="width:90px;font-weight:700">${d}</span><select class="in" data-gplan="${i}" style="flex:1" aria-label="Rutina del ${d}"><option value="">Descanso</option>${Object.entries(g.tpl).map(([k,t])=>`<option value="${k}"${g.plan[i]===k?' selected':''}>${esc(t.name)}</option>`).join('')}</select></div>`).join('')}</div>
+   ${Object.entries(g.tpl).map(([k,t])=>`<div style="margin-top:16px"><span class="lbl">${esc(t.name)}</span><div class="chips" style="margin-top:6px">${t.ex.map((x,i)=>`<span class="chip" style="font-size:12px;padding:4px 6px 4px 10px">${esc(x)}<button class="icon-btn" type="button" data-act="gTplDel" data-v="${k}|${i}" style="width:20px;height:20px" aria-label="Quitar ${esc(x)}">${ic('x')}</button></span>`).join('')}</div><form class="quick" data-form="gTplAdd" data-k="${k}"><input class="in" name="n" placeholder="Agregar ejercicio a ${esc(t.name)}" autocomplete="off" aria-label="Agregar ejercicio a la rutina"><button class="btn sec" type="submit" aria-label="Agregar">${ic('plus')}</button></form></div>`).join('')}
+  </details>`;
+}
+/* ================= cuerpo: calorías ================= */
+const FOOD_QUICK=[['Marraqueta (1)',270,9],['Hallulla (1)',250,8],['Huevo (1)',75,6],['Palta (½)',160,2],['Pechuga de pollo 150 g',250,45],['Carne molida 150 g',330,30],['Atún en lata',140,30],['Arroz 1 taza',200,4],['Fideos 1 taza',220,8],['Avena 50 g',190,7],['Leche 1 vaso',120,6],['Yogur (1)',110,5],['Proteína en polvo (1 scoop)',120,24],['Plátano',105,1],['Manzana',95,0],['Queso 2 láminas',120,8],['Jamón 2 láminas',60,8],['Completo italiano',550,15],['Empanada de pino',450,18],['Pizza 2 trozos',550,22],['Papas fritas porción',400,5],['Cazuela (plato)',400,30],['Porotos (plato)',500,20],['Bebida 350 ml',140,0]];
+const FD=()=>{S.food=S.food||clone(DEFAULTS.food);const f=S.food;f.goal=f.goal||{kcal:2400,p:130};f.days=f.days||{};return f};
+let foodDay=null,foodAI={busy:false,items:null,err:''};
+const fday=()=>foodDay||today();
+const dayTot=k=>(FD().days[k]||[]).reduce((a,x)=>({k:a.k+(+x.k||0),p:a.p+(+x.p||0)}),{k:0,p:0});
+function vFood(){
+  const f=FD(),k=fday(),list=f.days[k]||[],t=dayTot(k),G=f.goal;const pct=Math.min(1,t.k/(G.kcal||1));const C=2*Math.PI*52;
+  const last7=[...Array(7)].map((_,i)=>dkey(addDays(parseKey(k),i-6)));const mx=Math.max(G.kcal*1.2,...last7.map(d=>dayTot(d).k))||1;
+  return`<div class="grid g2" id="fGrid" style="align-items:start">
+  <div class="card"><div class="card-h"><h2><span class="ic">${ic('food')}</span>${k===today()?'Hoy':fmtD(k)}</h2><div style="display:flex;gap:4px"><button class="icon-btn" type="button" data-act="fDay" data-v="-1" aria-label="Día anterior">${ic('left')}</button><button class="icon-btn" type="button" data-act="fDay" data-v="1" aria-label="Día siguiente"${k>=today()?' disabled':''}>${ic('right')}</button></div></div>
+   <div class="f-top"><div class="focus-ring" style="width:150px;height:150px"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="9"/><circle cx="60" cy="60" r="52" fill="none" stroke="${t.k>G.kcal?'var(--warn)':'var(--accent)'}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}"/></svg><div class="t"><div><b class="num" style="font-size:40px">${Math.round(t.k)}</b><small>de ${G.kcal} kcal</small></div></div></div>
+    <div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:10px"><div class="mini-goal"><div class="row"><span>Proteína</span><span class="num">${Math.round(t.p)} / ${G.p} g</span></div><div class="bar"><i style="width:${Math.min(100,t.p/(G.p||1)*100)}%;background:var(--sunset)"></i></div></div>
+    <div class="a-hint">${t.k<=G.kcal?`Te quedan <b>${Math.round(G.kcal-t.k)} kcal</b>`:`Te pasaste por <b>${Math.round(t.k-G.kcal)} kcal</b>`}. Son valores aproximados.</div></div></div>
+   <ul class="tasks" style="margin-top:14px">${list.map(x=>`<li class="task"><div class="task-main"><span class="task-title">${esc(x.n)}</span><div class="chips"><span class="chip">${Math.round(x.k)} kcal</span>${x.p?`<span class="chip">${Math.round(x.p)} g proteína</span>`:''}</div></div><button type="button" class="icon-btn" data-act="fDel" data-id="${x.id}" aria-label="Quitar">${ic('x')}</button></li>`).join('')||'<div class="empty">Nada anotado este día.</div>'}</ul>
+   <form class="form-row" data-form="fAdd" style="margin-top:12px"><div class="field wide"><label for="fN">Comida</label><input class="in" id="fN" name="n" required autocomplete="off" placeholder="Ej: lomo a lo pobre"></div><div class="field" style="flex:0 1 90px"><label for="fK">kcal</label><input class="in" id="fK" name="k" type="number" min="0" required></div><div class="field" style="flex:0 1 90px"><label for="fP">Prot. g</label><input class="in" id="fP" name="p" type="number" min="0"></div><button class="btn" type="submit">${ic('plus')}</button></form>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:18px">
+   <div class="card"><div class="card-h"><h2>Agregar rápido</h2><span class="sub">porciones aprox.</span></div><div class="f-quick">${FOOD_QUICK.map((q,i)=>`<button type="button" class="f-chip" data-act="fQuick" data-v="${i}">${esc(q[0])}<small>${q[1]} kcal${q[2]?` · ${q[2]} g`:''}</small></button>`).join('')}</div></div>
+   <div class="card"><div class="card-h"><h2>Escribe lo que comiste</h2><span class="sub">la IA estima</span></div>
+    ${foodAI.items?`<div class="a-list">${foodAI.items.map((x,i)=>`<label class="a-item"><input type="checkbox" data-fai="${i}"${x.on?' checked':''}><div style="flex:1"><b>${esc(x.n)}</b><small>${Math.round(x.k)} kcal · ${Math.round(x.p)} g proteína</small></div></label>`).join('')}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn" type="button" data-act="fAiAdd">Agregar</button><button class="btn sec" type="button" data-act="fAiCancel">Cancelar</button></div>`
+    :`<textarea class="in" id="fAiTxt" rows="3" placeholder="Ej: almorcé cazuela con pan y una bebida, en la tarde un yogur" aria-label="Lo que comiste"></textarea>${foodAI.err?`<div class="a-hint" style="color:var(--bad);margin-top:6px">${esc(foodAI.err)}</div>`:''}<button class="btn" type="button" data-act="fAi" style="margin-top:10px"${foodAI.busy?' disabled':''}>${foodAI.busy?'Calculando…':'Estimar calorías'}</button>${ST.secret&&ST.secret.geminiKey?'':'<div class="a-hint" style="margin-top:6px">Necesita tu clave de Gemini en Ajustes.</div>'}`}</div>
+   <div class="card"><div class="card-h"><h2>Últimos 7 días</h2><span class="sub">meta ${G.kcal} kcal</span></div><div class="f-week">${last7.map(d=>{const v=dayTot(d).k;return`<div class="f-bar" title="${fmtD(d)}: ${Math.round(v)} kcal"><i style="height:${v/mx*100}%;background:${v>G.kcal?'var(--warn)':'var(--accent)'}"></i><span>${DS[dow(parseKey(d))].slice(0,1)}</span></div>`}).join('')}<div class="f-goal" style="bottom:${G.kcal/mx*100}%"></div></div>
+    <details class="done-list" style="margin-top:12px"><summary>Cambiar mi meta</summary><form class="form-row" data-form="fGoal" style="margin-top:8px"><div class="field"><label for="fGk">kcal al día</label><input class="in" id="fGk" name="kcal" type="number" min="800" max="6000" value="${G.kcal}"></div><div class="field"><label for="fGp">Proteína (g)</label><input class="in" id="fGp" name="p" type="number" min="0" max="400" value="${G.p}"></div><button class="btn" type="submit">Guardar</button></form></details></div>
+  </div></div>`;
+}
+async function foodEstimate(){
+  const t=($('#fAiTxt')||{}).value||'';if(!t.trim()){foodAI.err='Escribe qué comiste.';render();return}
+  if(!(ST.secret&&ST.secret.geminiKey)){foodAI.err='Falta tu clave de Gemini (Ajustes).';render();return}
+  foodAI.busy=true;foodAI.err='';render();
+  try{const r=await geminiJSON(`Eres un nutricionista que estima calorías de forma aproximada para comida chilena típica. El usuario escribió lo que comió:\n<<<\n${t.slice(0,2000)}\n>>>\nSepara cada alimento o plato con una porción normal (a menos que diga otra cantidad) y estima kcal y gramos de proteína. Responde SOLO con JSON: {"items":[{"n":"nombre corto con porción","k":numero,"p":numero}]}`);
+    foodAI.items=(Array.isArray(r&&r.items)?r.items:[]).filter(x=>x&&x.n).map(x=>({n:String(x.n).slice(0,80),k:Math.max(0,+x.k||0),p:Math.max(0,+x.p||0),on:true}));if(!foodAI.items.length){foodAI.items=null;foodAI.err='No pude identificar comidas. Prueba de otra forma.'}}
+  catch(e){foodAI.err=aErr(e)}
+  foodAI.busy=false;render();
+}
+function vCuerpo(){
+  return`<div class="page-h"><div><h1>Cuerpo</h1><p>Tu entrenamiento y lo que comes, sin otra app.</p></div>
+  <div class="seg" role="group" aria-label="Sección"><button type="button" data-act="cTab" data-v="gym" aria-pressed="${cuerpoTab==='gym'}">Gym</button><button type="button" data-act="cTab" data-v="food" aria-pressed="${cuerpoTab==='food'}">Calorías</button></div></div>
+  ${cuerpoTab==='gym'?vGym():vFood()}`;
+}
+/* ================= semana (micro → macro) ================= */
+function weekStrip(){
+  const g=GY(),start=addDays(new Date(),-dow(new Date()));const tk=today();
+  return`<div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Tu semana</h2><a class="sub" href="#horario" style="text-decoration:none">Mes →</a></div><div class="wk-strip">${[...Array(7)].map((_,i)=>{const d=addDays(start,i),k=dkey(d);const ev=(S.agenda.events||[]).filter(e=>e.date===k);const tasks=(S.tasks.items||[]).filter(t=>!t.done&&t.due===k);const gp=g.plan[i];const ses=g.sessions.find(s=>s.date===k);const kc=dayTot(k).k;
+    return`<div class="ws-d${k===tk?' today':''}${k<tk?' past':''}"><div class="ws-h"><b>${DS[i]}</b><span class="num">${d.getDate()}</span></div>${gp||ses?`<span class="ws-tag" style="background:${ses?'var(--accent)':'var(--surface-2)'};color:${ses?'#04130b':'var(--ink)'}">${ses?'✓ ':''}${esc(tplName(ses?ses.tpl:gp).split(' ·')[0])}</span>`:''}${ev.map(e=>`<span class="ws-tag" style="background:${cat(e.cat).c};color:#04130b">${esc(e.title)}</span>`).join('')}${tasks.length?`<span class="ws-tag">${tasks.length} tarea${tasks.length>1?'s':''}</span>`:''}${kc?`<small class="num">${Math.round(kc)} kcal</small>`:''}</div>`}).join('')}</div></div>`;
 }
 
 /* ================= vista Mente ================= */
@@ -1083,7 +1308,7 @@ function mathCard(){
 }
 function vMente(){
   const m=S.meta.math||{};const tot=m.total||0,ok=m.ok||0;
-  return`<div class="page-h"><div><h1>Mente</h1><p>Una skill por ciclo, una frase para darle vueltas y un problema para despertar la cabeza.</p></div>
+  return`<div class="page-h"><div><h1>Mente</h1><p>Una skill corta para aprender, una frase para darle vueltas y un problema para despertar la cabeza.</p></div>
   <div class="chips" style="gap:8px"><span class="chip" style="font-size:12.5px;padding:5px 11px"><span class="streak">Racha ${mStreak()} d</span></span><span class="chip" style="font-size:12.5px;padding:5px 11px">Aciertos ${ok}/${tot}${tot?' · '+Math.round(ok/tot*100)+'%':''}</span></div></div>
   ${skillCard(false)}
   <div class="grid" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start" id="mGrid">${mathCard()}${quotesCard()}</div>
@@ -1352,11 +1577,28 @@ document.addEventListener('click',e=>{
   else if(a==='mFlip'){MS.flipped=!MS.flipped;const el=$('#mFlip');if(el)el.classList.toggle('flipped',MS.flipped)}
   else if(a==='mNew'){MS.p=null;render()}
   else if(a==='mMode'){if(MS.mode!==v){MS.mode=v;MS.p=null;render()}}
-  else if(a==='skLen'){SK().cycleDays=Number(v);save('skills');render()}
-  else if(a==='skStart'){const c=curSkill();if(c){c.started=today();c.log=c.log||{};save('skills');render();toast('¡Partió el ciclo de '+c.name+'!')}}
-  else if(a==='skLog'){const c=curSkill();if(!c)return;if(!c.started)c.started=today();c.log=c.log||{};const k=today();if(c.log[k])delete c.log[k];else c.log[k]=true;save('skills');render()}
-  else if(a==='skNext'){const c=curSkill();if(!c)return;c.finished=today();const nx=curSkill();save('skills');render();toast(nx?'Terminaste '+c.name+'. Siguiente: '+nx.name:'Terminaste '+c.name+'. ¡Ruta completa!',()=>{c.finished=null;save('skills');render()})}
-  else if(a==='skMove'){const arr=SK().items;const i=arr.findIndex(x=>x.id===id);const j=i+Number(v);if(i<0||j<0||j>=arr.length||arr[j].finished)return;[arr[i],arr[j]]=[arr[j],arr[i]];save('skills');render()}
+  else if(a==='skStart'){const c=curSkill();if(c){const s=SKL();s.started=today();s.startedFor=c.id;save('skills');render();toast('¡A aprender '+c.name+'!')}}
+  else if(a==='skLearned'){const c=curSkill();if(!c)return;const s=SKL();s.learned[c.id]=today();s.started=null;s.startedFor=null;DR={id:null};save('skills');const nx=curSkill();render();toast(nx?'¡Aprendida! Siguiente: '+nx.name:'¡Aprendiste toda la lista!',()=>{delete s.learned[c.id];save('skills');render()})}
+  else if(a==='skSkip'){const c=curSkill();if(!c)return;const s=SKL();const ord=skillPath().map(x=>x.id).filter(x=>x!==c.id);ord.push(c.id);s.order=ord;s.started=null;s.startedFor=null;save('skills');render()}
+  else if(a==='skPick'){const s=SKL();const ord=skillPath().map(x=>x.id).filter(x=>x!==id);const firstUn=ord.findIndex(x=>!s.learned[x]);ord.splice(firstUn<0?ord.length:firstUn,0,id);s.order=ord;s.started=null;s.startedFor=null;save('skills');render();window.scrollTo({top:0,behavior:'smooth'})}
+  else if(a==='skUnlearn'){const s=SKL();delete s.learned[id];save('skills');render()}
+  else if(a==='drPick'){if(DR.done)return;checkDrill(v)}
+  else if(a==='drNext'){newDrill(DR.id);render();const el=$('#drIn');if(el)el.focus()}
+  else if(a==='cTab'){cuerpoTab=v;if(view!=='cuerpo')location.hash='cuerpo';else render()}
+  else if(a==='gPick'){gymPick=v;render()}
+  else if(a==='gStart'){const g=GY();if(todaySession())return;const t=g.tpl[v]||{ex:[]};g.sessions.push({id:newId(),date:today(),tpl:v,ex:t.ex.map(n=>({n,sets:[{r:'',kg:''},{r:'',kg:''},{r:'',kg:''}]}))});save('gym');render()}
+  else if(a==='gAddSet'){const s=todaySession();if(!s)return;const e=s.ex[+v];const l=e.sets[e.sets.length-1]||{};e.sets.push({r:l.r||'',kg:l.kg||''});save('gym');render()}
+  else if(a==='gDelSet'){const s=todaySession();if(!s)return;const [ei,si]=v.split('|').map(Number);s.ex[ei].sets.splice(si,1);save('gym');render()}
+  else if(a==='gDelEx'){const s=todaySession();if(!s)return;const [it]=s.ex.splice(+v,1);save('gym');render();toast('Ejercicio quitado',()=>{s.ex.splice(+v,0,it);save('gym');render()})}
+  else if(a==='gDone'){const s=todaySession();if(!s)return;s.ex=s.ex.map(e=>({...e,sets:e.sets.filter(t=>t.r!==''||t.kg!=='')}));s.done=true;save('gym');render();toast('Entrenamiento guardado: '+Math.round(vol(s)).toLocaleString('es-CL')+' kg de volumen')}
+  else if(a==='gDelSes'){const g=GY();const i=g.sessions.findIndex(x=>x.date===today());if(i<0)return;const [it]=g.sessions.splice(i,1);save('gym');render();toast('Sesión borrada',()=>{g.sessions.push(it);save('gym');render()})}
+  else if(a==='gTplDel'){const [k,i]=v.split('|');const t=GY().tpl[k];if(t){t.ex.splice(+i,1);save('gym');render()}}
+  else if(a==='fDay'){const d=addDays(parseKey(fday()),Number(v));const k=dkey(d);foodDay=k>=today()?null:k;render()}
+  else if(a==='fDel'){const f=FD(),k=fday();f.days[k]=(f.days[k]||[]).filter(x=>x.id!==id);save('food');render()}
+  else if(a==='fQuick'){const q=FOOD_QUICK[+v];const f=FD(),k=fday();(f.days[k]=f.days[k]||[]).push({id:newId(),n:q[0],k:q[1],p:q[2]});save('food');render();toast(q[0]+' agregado')}
+  else if(a==='fAi'){foodEstimate()}
+  else if(a==='fAiAdd'){const f=FD(),k=fday();(f.days[k]=f.days[k]||[]);for(const x of foodAI.items||[])if(x.on)f.days[k].push({id:newId(),n:x.n,k:Math.round(x.k),p:Math.round(x.p)});foodAI.items=null;save('food');render()}
+  else if(a==='fAiCancel'){foodAI.items=null;render()}
   else if(a==='openAssistant')openAssistant();
   else if(a==='aMic'){if(!SR)return;if(micActive())micStop();else{const t=$('#aText');if(t)A.text=t.value;micStart()}}
   else if(a==='aGo')aGo();
@@ -1373,15 +1615,20 @@ document.addEventListener('change',e=>{
   const r=e.target.closest('[data-goal-range]');
   if(r){const g=list('goals','items').find(x=>x.id===r.dataset.goalRange);if(g){g.progress=Number(r.value);save('goals');render()}}
 });
-document.addEventListener('input',e=>{if(e.target.matches('[data-skill-plan]')){const s=SK().items.find(x=>x.id===e.target.dataset.skillPlan);if(s){s.plan=e.target.value;save('skills')}return}if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
-document.addEventListener('change',e=>{const f=e.target.closest('[data-m-filter]');if(f){MS[f.dataset.mFilter]=f.value;MS.p=null;render();return}const c=e.target.closest('[data-a-item]');if(c&&A.items){A.items[+c.dataset.aItem].on=c.checked}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-gs]')){const s=todaySession();if(!s)return;const [ei,si,fl]=e.target.dataset.gs.split('|');const val=e.target.value.replace(',','.').replace(/[^0-9.]/g,'');s.ex[+ei].sets[+si][fl]=val===''?'':Number(val);save('gym');return}if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
+document.addEventListener('change',e=>{const gp=e.target.closest('[data-gplan]');if(gp){const g=GY();if(gp.value)g.plan[gp.dataset.gplan]=gp.value;else delete g.plan[gp.dataset.gplan];save('gym');return}const fa=e.target.closest('[data-fai]');if(fa&&foodAI.items){foodAI.items[+fa.dataset.fai].on=fa.checked;return}const f=e.target.closest('[data-m-filter]');if(f){MS[f.dataset.mFilter]=f.value;MS.p=null;render();return}const c=e.target.closest('[data-a-item]');if(c&&A.items){A.items[+c.dataset.aItem].on=c.checked}});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
   const fd=new FormData(f),g=k=>(fd.get(k)||'').toString().trim(),kind=f.dataset.form;
   if(kind==='login'){doLogin(fd);return}
   if(kind==='mAnswer'){const raw=g('ans');if(!raw||MS.done)return;mRecord(checkAnswer(MS.p,raw),raw);return}
   if(kind==='quickGoal'){const t=g('title');if(!t)return;list('goals','items').push({id:newId(),title:t,desc:'',cat:'personal',deadline:null,progress:0});save('goals');render();return}
-  if(kind==='addSkill'){const t=g('name');if(!t)return;SK().items.push({id:newId(),name:t,plan:'',started:null,finished:null,log:{}});save('skills');render();const q=document.querySelector('[data-form=addSkill] input');if(q)q.focus();return}
+  if(kind==='addSkill'){const t=g('name');if(!t)return;SKL().custom.push({id:'c'+newId(),name:t,days:Math.max(1,Number(g('days'))||1),mins:'',cat:'Mía',notes:g('notes'),custom:true});save('skills');render();return}
+  if(kind==='drAnswer'){const raw=g('ans');if(!raw||DR.done)return;checkDrill(raw);setTimeout(()=>{const b=document.querySelector('[data-act=drNext]');if(b)b.focus()},30);return}
+  if(kind==='gAddEx'){const n=g('n');const s=todaySession();if(!n||!s)return;s.ex.push({n,sets:[{r:'',kg:''},{r:'',kg:''},{r:'',kg:''}]});save('gym');render();return}
+  if(kind==='gTplAdd'){const n=g('n');const t=GY().tpl[f.dataset.k];if(!n||!t)return;t.ex.push(n);save('gym');render();return}
+  if(kind==='fAdd'){const f2=FD(),k=fday();(f2.days[k]=f2.days[k]||[]).push({id:newId(),n:g('n'),k:Math.max(0,Number(g('k'))||0),p:Math.max(0,Number(g('p'))||0)});save('food');render();const el=$('#fN');if(el)el.focus();return}
+  if(kind==='fGoal'){const f2=FD();f2.goal={kcal:Math.max(800,Number(g('kcal'))||2400),p:Math.max(0,Number(g('p'))||0)};save('food');render();toast('Meta actualizada');return}
   if(kind==='quickTask'){const t=g('title');if(!t)return;list('tasks','items').push({id:newId(),title:t,bucket:'now',prio:'media',cat:'personal',due:null,done:false,created:today()});save('tasks');render();const q=$('#quickTitle');if(q)q.focus()}
   else if(kind==='addTask'){list('tasks','items').push({id:newId(),title:g('title'),bucket:g('bucket')||'now',prio:g('prio')||'media',cat:g('cat'),due:g('due')||null,done:false,created:today()});save('tasks');render();toast('Tarea agregada');$('#tTitle')&&$('#tTitle').focus()}
   else if(kind==='addBlock'){const days=fd.getAll('day').map(Number);if(!days.length){toast('Elige al menos un día');return}const nt=g('notime')==='1'||!g('start')||!g('end');if(!nt&&mins(g('end'))<=mins(g('start'))){toast('La hora de término debe ser después del inicio');return}list('agenda','routine').push({id:newId(),title:g('title'),days,start:nt?null:g('start'),end:nt?null:g('end'),cat:g('cat'),place:g('place'),opt:g('opt')==='1'});save('agenda');render();toast('Bloque agregado a tu semana')}
