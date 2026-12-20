@@ -1401,6 +1401,67 @@ function openModal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add
 function closeModal(){$('#modal').classList.remove('open');if(typeof A!=='undefined'&&A.open){A.open=false;micStop();if(A.ctl)A.ctl.abort()}}
 $('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+/* ================= Notificaciones (Web Push) ================= */
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const IS_STANDALONE=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const PUSH_OK=('serviceWorker' in navigator)&&('PushManager' in window)&&('Notification' in window);
+function notifPrefs(){return Object.assign({mHour:8,eHour:21,tasks:true,habits:true,mind:true},S.meta.notif||{})}
+function notifHtml(){
+  const p=notifPrefs();
+  const hr=(n,from,to,val)=>`<select class="in" name="${n}" data-notif="${n}">${Array.from({length:to-from+1},(_,i)=>from+i).map(h=>`<option value="${h}"${h===Number(val)?' selected':''}>${String(h).padStart(2,'0')}:00</option>`).join('')}</select>`;
+  const ck=(n,l)=>`<label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" data-notif="${n}"${p[n]!==false?' checked':''}> ${l}</label>`;
+  let warn='';
+  if(ST.mode!=='cloud')warn='Necesitas haber iniciado sesión para recibir avisos.';
+  else if(IS_IOS&&!IS_STANDALONE)warn='En iPhone los avisos solo funcionan si abres Mi Planner <b>desde el ícono de tu pantalla de inicio</b> (Compartir → Agregar a inicio). Ábrela desde ahí y vuelve a este botón.';
+  else if(!PUSH_OK)warn='Este navegador no permite avisos. En iPhone necesitas iOS 16.4 o más nuevo.';
+  return`<div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px"><span class="lbl">Avisos</span>
+  <p id="notifState" class="a-hint">${warn||'Revisando…'}</p>
+  ${warn?'':`<div style="display:flex;gap:8px;flex-wrap:wrap" id="notifBtns"><button class="btn" type="button" data-act="notifOn">Activar avisos en este dispositivo</button></div>`}
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <div class="field"><label>Resumen de la mañana</label>${hr('mHour',5,12,p.mHour)}</div>
+    <div class="field"><label>Repaso de la noche</label>${hr('eHour',17,23,p.eHour)}</div>
+  </div>
+  ${ck('tasks','Mañana: tareas que vencen y eventos de hoy y mañana')}
+  ${ck('mind','Mañana: skill y problema del día · Noche: si te falta el problema')}
+  ${ck('habits','Noche: hábitos que te faltan')}
+  </div>`;
+}
+document.addEventListener('change',e=>{const n=e.target&&e.target.dataset&&e.target.dataset.notif;if(!n)return;const p=notifPrefs();p[n]=e.target.type==='checkbox'?e.target.checked:Number(e.target.value);S.meta.notif=p;save('meta');toast('Avisos actualizados')});
+function b64u(s){const p='='.repeat((4-s.length%4)%4);const b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function notifRefresh(){
+  const el=$('#notifState'),btns=$('#notifBtns');if(!el||!btns)return;
+  try{
+    const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();
+    if(Notification.permission==='denied'){el.innerHTML='Bloqueaste los avisos para Mi Planner. Actívalos en '+(IS_IOS?'Ajustes del iPhone → Notificaciones → Mi Planner.':'la configuración del navegador (candado junto a la dirección).');return}
+    if(sub){el.innerHTML='✅ Avisos activos en este dispositivo.';btns.innerHTML='<button class="btn sec" type="button" data-act="notifTest">Mandar aviso de prueba</button><button class="btn sec" type="button" data-act="notifOff">Desactivar aquí</button>'}
+    else{el.innerHTML='Avisos apagados en este dispositivo.';btns.innerHTML='<button class="btn" type="button" data-act="notifOn">Activar avisos en este dispositivo</button>'}
+  }catch(e){el.textContent='No pude revisar los avisos.'}
+}
+async function notifOn(){
+  let perm;
+  try{perm=await Notification.requestPermission()}catch(e){perm='default'}
+  if(perm!=='granted'){toast('No diste permiso para avisos');notifRefresh();return}
+  const el=$('#notifState');if(el)el.textContent='Activando…';
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    const {data,error}=await sb.functions.invoke('notify',{body:{action:'publicKey'}});
+    if(error||!data||!data.publicKey)throw error||new Error('sin clave');
+    let sub=await reg.pushManager.getSubscription();
+    if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(data.publicKey)});
+    const j=sub.toJSON();
+    const r=await sb.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,ua:navigator.userAgent.slice(0,140)});
+    if(r.error)throw r.error;
+    await notifRefresh();await notifTest(true);
+  }catch(e){console.error(e);if(el)el.textContent='No se pudo activar. Revisa tu internet e intenta de nuevo.'}
+}
+async function notifTest(quiet){
+  try{const {data,error}=await sb.functions.invoke('notify',{body:{action:'test'}});if(error)throw error;if(!quiet)toast(data&&data.sent?'Aviso enviado: debería llegarte en segundos':'No encontré este dispositivo, actívalo de nuevo');else toast('¡Avisos activados!')}
+  catch(e){toast('No se pudo mandar la prueba')}
+}
+async function notifOff(){
+  try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();if(sub){await sb.from('push_subs').delete().eq('endpoint',sub.endpoint);await sub.unsubscribe()}toast('Avisos desactivados en este dispositivo')}catch(e){toast('No se pudo desactivar')}
+  notifRefresh();
+}
 function settingsHtml(){
   const acct=ST.mode==='cloud'?`<p>Sesión iniciada como <b>${esc(ST.email)}</b>. Tus datos se sincronizan entre tus dispositivos.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sec" type="button" data-act="changePw">Cambiar contraseña</button><button class="btn sec" type="button" data-act="signOut">Cerrar sesión</button></div>`
     :sb?`<p>Estás usando Mi Planner sin cuenta: todo queda solo en este dispositivo.</p><button class="btn sec" type="button" data-act="goLogin">Entrar o crear cuenta</button>`
@@ -1412,6 +1473,7 @@ function settingsHtml(){
   <div class="field"><label for="sKey">Clave de Gemini (para "Dile qué hacer")</label><input class="in" id="sKey" name="geminiKey" type="password" autocomplete="off" placeholder="Pega aquí tu API key" value="${esc(ST.secret.geminiKey)}"><span class="a-hint">Gratis en <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--accent)">aistudio.google.com/apikey</a>. Se guarda solo en tu cuenta.</span></div>
   <div class="field"><label for="sModel">Modelo de IA (opcional)</label><input class="in" id="sModel" name="model" autocomplete="off" placeholder="gemini-flash-latest" value="${esc(ST.secret.model)}"></div>
   <button class="btn" type="submit">Guardar</button></form>
+  ${notifHtml()}
   <div style="border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px"><span class="lbl">Respaldo</span><p>Copia todos tus datos como texto. Para restaurar (por ejemplo, desde la versión anterior), pégalo abajo.</p>
   <button class="btn sec" type="button" data-act="copyBackup">Copiar respaldo</button>
   <textarea class="in" id="restoreTxt" placeholder="Pega aquí un respaldo para restaurarlo" aria-label="Respaldo a restaurar"></textarea>
@@ -1583,6 +1645,9 @@ document.addEventListener('click',e=>{
   else if(a==='useLocal')startLocal();
   else if(a==='forgot')forgotPw();
   else if(a==='changePw')newPwModal(true);
+  else if(a==='notifOn')notifOn();
+  else if(a==='notifTest')notifTest();
+  else if(a==='notifOff')notifOff();
   else if(a==='signOut'){(async()=>{try{await sb.auth.signOut()}catch(e){}try{localStorage.removeItem('mp_mode')}catch(e){}location.reload()})()}
   else if(a==='goLogin'){try{localStorage.removeItem('mp_mode')}catch(e){}closeModal();showLogin()}
   else if(a==='qNext'){const L=allQuotes();let n;do{n=Math.floor(Math.random()*L.length)}while(L.length>1&&n===qIdx%L.length);qIdx=n;render()}
@@ -1621,7 +1686,7 @@ document.addEventListener('click',e=>{
   else if(a==='aBack'){A.items=null;renderA()}
   else if(a==='aClear'){A.text='';renderA()}
   else if(a==='aApply')aApply();
-  else if(a==='openSettings')openModal(settingsHtml());
+  else if(a==='openSettings'){openModal(settingsHtml());if($('#notifBtns'))notifRefresh()}
   else if(a==='closeModal')closeModal();
   else if(a==='copyBackup'){const txt=JSON.stringify(S);navigator.clipboard.writeText(txt).then(()=>toast('Respaldo copiado'),()=>{$('#restoreTxt').value=txt;$('#restoreTxt').select();toast('Selecciona y copia el texto del recuadro')})}
   else if(a==='restoreBackup'){try{const o=JSON.parse($('#restoreTxt').value);for(const n of DOCS)if(o[n]){S[n]=fill(n,o[n]);save(n)}closeModal();render();toast('Respaldo restaurado')}catch(err){toast('Ese texto no es un respaldo válido')}}
