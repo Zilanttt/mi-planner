@@ -394,6 +394,19 @@ textarea.in{resize:vertical;min-height:84px}
 .sk-t{flex:1;min-width:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
 .sk-t small{display:block;color:var(--muted);font-size:11.5px;font-weight:600}
 .sk-mini .card-h h2{font-size:15px}
+.fr-h{font-size:15px;margin-bottom:8px}
+.fr-h small{color:var(--muted);font-size:12px;font-weight:600;margin-left:4px}
+.fr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fr-list li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
+.fr-list li:last-child{border-bottom:0}
+.fr-list li>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.fr-list small{display:block;color:var(--muted);font-size:12.5px}
+.fr-list .ghost-btn{padding:6px 10px;font-size:12px}
+.fr-list .icon-btn svg,.sk-drill .btn svg{width:17px;height:17px;flex:none}
+.fr-dots{display:inline-flex;gap:5px}
+.fr-dots i{width:10px;height:10px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line)}
+.fr-dots i.on{background:var(--accent);border-color:var(--accent)}
+#frCard{scroll-margin-top:76px}
 .g-list{display:flex;flex-direction:column;gap:12px}
 .g-ex{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:12px}
 .g-ex-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}
@@ -502,6 +515,7 @@ const ICONS={
   foco:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/>',
   notas:'<path d="M4 4h16v12l-4 4H4z"/><path d="M16 20v-4h4M8 9h8M8 13h5"/>',
   mente:'<path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.6V17h6v-1.1c0-.6.3-1.2.8-1.6A6.5 6.5 0 0 0 12 2.5z"/>',
+  voz:'<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/>',
   skill:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
   gym:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',cuerpo:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',food:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 3v18M16 3c-1.7 0-3 2-3 5s1.3 4 3 4v9"/>',
   up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
@@ -520,6 +534,7 @@ const DEFAULTS={
   journal:{items:[]},
   meta:{name:'',notes:'',focus:{},focusGoal:120},
   skills:{order:[],learned:{},custom:[],log:{},started:null,startedFor:null},
+  french:{done:{},log:{},goal:3},
   gym:{
   plan:{0:'pecho',1:'espalda',3:'pierna',4:'espalda',5:'pecho'},
   tpl:{
@@ -757,6 +772,7 @@ function vHome(){
     <div class="card stat"><div class="stat-top"><span class="ic" style="background:#c9a227">${ic('foco')}</span>${ringSvg(fm/fg,'#e9c46a')}</div><span class="lab">Foco hoy</span><span class="big num">${fmtMin(fm)}</span><span class="foot">Meta diaria: ${fmtMin(fg)}</span></div>
   </section>
   <div class="grid g2" id="hRow"><div class="card g-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('gym')}</span>Gym</h2></div><div class="g-mini-b">${gymMini()}</div></div>${skillCard(true)||'<div></div>'}</div>
+  ${frenchMini()}
   ${weekStrip()}
   <section class="grid g3">
     <div class="card"><div class="card-h"><h2><span class="ic">${ic('horario')}</span>Hoy en tu horario</h2><a class="sub" href="#horario" style="text-decoration:none">Ver semana →</a></div>
@@ -1319,11 +1335,103 @@ function mathCard(){
     <button class="btn sec" type="button" data-act="mFlip" style="margin-top:14px">Volver al problema ↻</button></div>
   </div></div></div>`;
 }
+/* ================= francés: 12 sesiones de 30 min (4 semanas × 3) ================= */
+// p: frases para escuchar y repetir [francés, español] · e: ejercicios [español, respuestas válidas]
+const FR_PLAN=[
+ {t:'Saludar y presentarte',k:'<b>Je m’appelle…</b> = me llamo. Las consonantes finales casi nunca suenan: <i>salut</i> se dice “salú”.',yt:'french greetings introduce yourself beginner',
+  p:[['Bonjour, ça va ?','Hola, ¿cómo va?'],['Ça va bien, merci. Et toi ?','Bien, gracias. ¿Y tú?'],['Je m’appelle Camille.','Me llamo Camille.'],['Enchanté !','¡Encantado!'],['Au revoir, à demain !','Adiós, ¡hasta mañana!']],
+  e:[['Hola, me llamo Camille.',['bonjour je m’appelle camille','salut je m’appelle camille']],['Bien, gracias. ¿Y tú?',['ça va bien merci et toi','bien merci et toi','ça va bien merci et vous','bien merci et vous']],['Hasta mañana.',['à demain']]]},
+ {t:'Los sonidos difíciles',k:'<b>u</b>: pon la boca de “u” y di “i” (<i>tu</i>). <b>ou</b>: es la “u” española (<i>vous</i>). <b>an, on, in</b>: el aire sale por la nariz y la n no se pronuncia. <b>r</b>: suena en la garganta.',yt:'french pronunciation u ou nasal sounds beginner',
+  p:[['Tu es là ?','¿Estás ahí?'],['Vous êtes où ?','¿Dónde está usted?'],['Un bon vin blanc','Un buen vino blanco'],['Trois croissants, s’il vous plaît.','Tres cruasanes, por favor.'],['La rue est là.','La calle está ahí.']],
+  e:[['Por favor (formal)',['s’il vous plaît']],['Tres cruasanes',['trois croissants']],['Un buen vino blanco',['un bon vin blanc']]]},
+ {t:'Contar de ti: être',k:'<b>être</b> = ser o estar: je <b>suis</b>, tu <b>es</b>, il/elle <b>est</b>, nous <b>sommes</b>, vous <b>êtes</b>, ils/elles <b>sont</b>. La profesión va sin artículo: <i>je suis étudiant</i>.',yt:'french verb etre beginner pronunciation',
+  p:[['Je suis étudiant.','Soy estudiante.'],['Je suis chilien.','Soy chileno.'],['Tu es fatigué ?','¿Estás cansado?'],['Elle est à la maison.','Ella está en la casa.'],['Nous sommes amis.','Somos amigos.']],
+  e:[['Soy estudiante (hombre).',['je suis étudiant']],['Ella está en la casa.',['elle est à la maison']],['Somos amigos.',['nous sommes amis','on est amis']],['¿Estás cansado?',['tu es fatigué','es-tu fatigué','est-ce que tu es fatigué']]]},
+ {t:'Edad y cosas que tienes: avoir',k:'<b>avoir</b> = tener: j’<b>ai</b>, tu <b>as</b>, il/elle <b>a</b>, nous <b>avons</b>, vous <b>avez</b>, ils/elles <b>ont</b>. La edad se dice con avoir, como en español, y nunca se omite <i>ans</i>.',yt:'french verb avoir age beginner',
+  p:[['J’ai vingt ans.','Tengo veinte años.'],['Tu as quel âge ?','¿Qué edad tienes?'],['J’ai faim.','Tengo hambre.'],['Il a un frère.','Él tiene un hermano.'],['Vous avez une question ?','¿Tiene usted una pregunta?']],
+  e:[['Tengo veinte años.',['j’ai vingt ans','j’ai 20 ans']],['Tengo hambre.',['j’ai faim']],['Él tiene un hermano.',['il a un frère']]]},
+ {t:'Un, une, le, la, les',k:'<b>un / une</b> = un / una. <b>le / la / les</b> = el / la / los y las. Ante vocal, le y la pasan a <b>l’</b>: <i>l’eau</i>. Ojo: algunos géneros cambian respecto al español, como <i>la voiture</i> (el auto).',yt:'french articles un une le la les beginner',
+  p:[['C’est un livre.','Es un libro.'],['C’est une table.','Es una mesa.'],['Le café est chaud.','El café está caliente.'],['La voiture est rouge.','El auto es rojo.'],['J’aime l’eau fraîche.','Me gusta el agua fresca.']],
+  e:[['Es una mesa.',['c’est une table']],['El café está caliente.',['le café est chaud']],['El auto es rojo.',['la voiture est rouge']]]},
+ {t:'Dónde vives',k:'<b>à</b> + ciudad (<i>à Lyon</i>), <b>au</b> + país masculino (<i>au Chili</i>), <b>en</b> + país femenino (<i>en France</i>).',yt:'french where do you live j habite beginner',
+  p:[['Tu habites où ?','¿Dónde vives?'],['J’habite au Chili.','Vivo en Chile.'],['Elle habite à Paris.','Ella vive en París.'],['Je viens du Chili.','Vengo de Chile.'],['Ma famille est en France.','Mi familia está en Francia.']],
+  e:[['Vivo en Chile.',['j’habite au chili','je vis au chili']],['Ella vive en París.',['elle habite à paris','elle vit à paris']],['Vengo de Chile.',['je viens du chili']]]},
+ {t:'Pedir en un café',k:'<b>Je voudrais…</b> = quisiera. Es la forma amable de pedir casi cualquier cosa. “Té” es masculino: <i>un thé</i>.',yt:'order in a french cafe beginner je voudrais',
+  p:[['Je voudrais un thé, s’il vous plaît.','Quisiera un té, por favor.'],['Un café et un croissant.','Un café y un cruasán.'],['C’est tout, merci.','Es todo, gracias.'],['L’addition, s’il vous plaît.','La cuenta, por favor.'],['Bonne journée !','¡Que tenga buen día!']],
+  e:[['Quisiera un café, por favor.',['je voudrais un café s’il vous plaît','je voudrais un café s’il te plaît']],['La cuenta, por favor.',['l’addition s’il vous plaît']],['Es todo, gracias.',['c’est tout merci']]]},
+ {t:'Números y precios',k:'Del 1 al 10: <i>un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix</i>. Los raros: 70 = <i>soixante-dix</i> (60+10), 80 = <i>quatre-vingts</i> (4×20), 90 = <i>quatre-vingt-dix</i>.',yt:'french numbers 1 to 100 pronunciation',
+  p:[['Ça coûte combien ?','¿Cuánto cuesta?'],['Ça coûte dix euros.','Cuesta diez euros.'],['C’est trop cher.','Es muy caro.'],['Quinze, vingt, trente','Quince, veinte, treinta'],['Soixante-dix, quatre-vingts','Setenta, ochenta']],
+  e:[['¿Cuánto cuesta?',['ça coûte combien','combien ça coûte','c’est combien','combien est-ce que ça coûte']],['Cuesta diez euros.',['ça coûte dix euros','ça coûte 10 euros']],['80 (en palabras)',['quatre-vingts','quatre-vingt']]]},
+ {t:'Comprar ropa y colores',k:'El color va <b>después</b>, como en español, y concuerda: <i>un pantalon noir</i>, <i>une chemise noire</i>. Blanco: <i>blanc / blanche</i>.',yt:'french shopping clothes colors beginner',
+  p:[['Je cherche une chemise noire.','Busco una camisa negra.'],['Vous avez la taille M ?','¿Tiene la talla M?'],['Je peux essayer ?','¿Puedo probármela?'],['Un pantalon bleu','Un pantalón azul'],['Je la prends.','Me la llevo.']],
+  e:[['Busco una camisa blanca.',['je cherche une chemise blanche']],['Un pantalón negro',['un pantalon noir']],['¿Puedo probármela?',['je peux essayer','je peux l’essayer','est-ce que je peux essayer','est-ce que je peux l’essayer','puis-je essayer','puis-je l’essayer']]]},
+ {t:'Verbos en -er',k:'Quita -er y agrega: je parl<b>e</b>, tu parl<b>es</b>, il parl<b>e</b>, nous parl<b>ons</b>, vous parl<b>ez</b>, ils parl<b>ent</b>. Parle, parles y parlent <b>suenan igual</b>.',yt:'french er verbs present tense beginner',
+  p:[['Je parle un peu français.','Hablo un poco de francés.'],['Tu travailles demain ?','¿Trabajas mañana?'],['Nous mangeons à midi.','Comemos al mediodía.'],['Ils jouent au foot.','Ellos juegan fútbol.'],['J’écoute de la musique.','Escucho música.']],
+  e:[['Hablo un poco de francés.',['je parle un peu français','je parle un peu le français','je parle un peu de français']],['Ellos juegan fútbol.',['ils jouent au foot','ils jouent au football']],['Escucho música.',['j’écoute de la musique']]]},
+ {t:'Decir que no: ne… pas',k:'La negación abraza al verbo: je <b>ne</b> parle <b>pas</b>. Ante vocal, ne pasa a <b>n’</b>: <i>je n’ai pas</i>. Al hablar, el “ne” se suele comer: <i>je sais pas</i>.',yt:'french negation ne pas beginner',
+  p:[['Je ne parle pas bien français.','No hablo bien francés.'],['Je ne comprends pas.','No entiendo.'],['Je n’ai pas le temps.','No tengo tiempo.'],['Ce n’est pas grave.','No es grave.'],['Vous pouvez répéter ?','¿Puede repetir?']],
+  e:[['No entiendo.',['je ne comprends pas','je comprends pas']],['No hablo bien francés.',['je ne parle pas bien français','je ne parle pas bien le français','je parle pas bien français']],['¿Puede repetir? (formal)',['vous pouvez répéter','pouvez-vous répéter','est-ce que vous pouvez répéter']]]},
+ {t:'Hacer preguntas y conversar',k:'Tres formas de preguntar: solo la voz (<i>Tu viens ?</i>), con <b>est-ce que</b> (<i>Est-ce que tu viens ?</i>) o con una palabra: <i>où</i> (dónde), <i>quand</i> (cuándo), <i>pourquoi</i> (por qué).',yt:'french questions est-ce que beginner conversation',
+  p:[['Est-ce que tu parles espagnol ?','¿Hablas español?'],['Qu’est-ce que tu fais ?','¿Qué haces?'],['Où sont les toilettes ?','¿Dónde está el baño?'],['Pourquoi tu apprends le français ?','¿Por qué aprendes francés?'],['Parce que j’aime cette langue.','Porque me gusta este idioma.']],
+  e:[['¿Hablas español?',['est-ce que tu parles espagnol','tu parles espagnol','parles-tu espagnol']],['¿Qué haces?',['qu’est-ce que tu fais','tu fais quoi','que fais-tu']],['¿Dónde está el baño?',['où sont les toilettes','les toilettes sont où']]]}
+];
+const FR_WEEKS=['Sonidos y presentarte','Tener, artículos y lugares','Pedir y comprar','Verbos, negar y preguntar'];
+const FR_LINKS=[['Easy French','gente real en la calle','https://www.youtube.com/results?search_query=easy+french+super+easy'],['Learn French with Alexa','clases claras, en inglés','https://www.youtube.com/results?search_query=learn+french+with+alexa+beginners'],['Aprenda Francés con Pascal','explicado en español','https://www.youtube.com/results?search_query=aprenda+frances+con+pascal'],['italki','clases con profes por videollamada','https://www.italki.com']];
+const FRD=()=>{const f=S.french=S.french||clone(DEFAULTS.french);f.done=f.done||{};f.log=f.log||{};f.goal=f.goal||3;return f};
+const frNext=()=>{const f=FRD();const i=FR_PLAN.findIndex((_,n)=>!f.done[n]);return i<0?null:i};
+const frWeek=()=>{const f=FRD(),m=addDays(new Date(),-dow(new Date()));return [...Array(7)].filter((_,i)=>f.log[dkey(addDays(m,i))]).length};
+let FR={n:null,i:0,given:'',done:false,ok:null,near:false,score:0};
+function frOpen(n){FR={n,i:0,given:'',done:false,ok:null,near:false,score:0}}
+function frCur(){if(FR.n==null){const n=frNext();frOpen(n==null?0:n)}return FR.n}
+const frNorm=s=>String(s).toLowerCase().replace(/œ/g,'oe').replace(/[’‘`´]/g,"'").replace(/[.,;:!?¿¡…"«»]/g,' ').replace(/-/g,' ').replace(/\s*'\s*/g,"'").replace(/\s+/g,' ').trim();
+const frShow=a=>a.replace(/\b(camille|paris|chili)\b/g,m=>m[0].toUpperCase()+m.slice(1)).replace(/^./,m=>m.toUpperCase());
+const frBare=s=>frNorm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function frCheck(raw){
+  const as=FR_PLAN[FR.n].e[FR.i][1];
+  FR.given=raw;FR.done=true;FR.near=false;
+  FR.ok=as.some(a=>frNorm(a)===frNorm(raw));
+  if(!FR.ok&&as.some(a=>frBare(a)===frBare(raw))){FR.ok=true;FR.near=true}
+  if(FR.ok)FR.score++;
+  render();
+}
+function frSay(txt,slow){
+  const sy=window.speechSynthesis;if(!sy){toast('Este navegador no puede leer en voz alta');return}
+  const vs=sy.getVoices().filter(v=>/^fr/i.test(v.lang));
+  if(sy.getVoices().length&&!vs.length){toast('Falta una voz en francés: agrégala en los ajustes de voz de tu equipo');return}
+  sy.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/’/g,"'"));u.lang='fr-FR';
+  const v=vs.find(v=>/fr[-_]FR/i.test(v.lang))||vs[0];if(v)u.voice=v;u.rate=slow?.55:.9;sy.speak(u);
+}
+const frDots=()=>{const g=FRD().goal,w=frWeek();return`<span class="fr-dots" role="img" aria-label="${w} de ${g} sesiones esta semana">${[...Array(g)].map((_,i)=>`<i class="${i<w?'on':''}"></i>`).join('')}</span>`};
+function frenchMini(){
+  const n=frNext();
+  return`<div class="card sk-mini"><div class="card-h" style="margin:0"><h2><span class="ic">${ic('voz')}</span><span><span class="a-hint" style="display:block;font-weight:600;font-size:11.5px">Francés · 30 min · ${frWeek()} de ${FRD().goal} esta semana</span>${n==null?'Plan completo: repasa la que quieras':esc(FR_PLAN[n].t)}</span></h2><div style="display:flex;align-items:center;gap:14px">${frDots()}<button class="btn sec" type="button" data-act="frGo">Practicar →</button></div></div></div>`;
+}
+function frenchCard(){
+  const f=FRD(),n=frCur(),x=FR_PLAN[n],nd=Object.keys(f.done).length,end=FR.i>=x.e.length;
+  const ex=end?`<div class="m-fb ok" style="margin-top:0"><b>${FR.score} de ${x.e.length} correctas.</b> ${FR.score===x.e.length?'Ahora di las frases en voz alta sin leer.':'Escucha otra vez las frases y vuelve a intentarlo.'}</div><button class="btn sec" type="button" data-act="frRetry" style="margin-top:12px">Repetir ejercicios</button>`
+    :`<div class="m-q" style="margin-bottom:12px">${esc(x.e[FR.i][0])}</div><form class="quick" data-form="frAnswer" style="margin-top:0"><input class="in" name="ans" id="frIn" data-fr-in lang="fr" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Escríbelo en francés" value="${esc(FR.given)}"${FR.done?' disabled':''} aria-label="Tu traducción al francés"><button class="btn" type="submit"${FR.done?' disabled':''}>Revisar</button></form>
+    ${FR.done?`<div class="m-fb ${FR.ok?'ok':'no'}"><b>${FR.ok?(FR.near?'¡Bien! Ojo con los acentos:':'¡Bien!'):'Se dice así:'}</b> <span lang="fr">${esc(frShow(x.e[FR.i][1][0]))}</span></div><div style="display:flex;gap:8px;margin-top:12px"><button class="btn" type="button" data-act="frNextEx">Siguiente</button><button class="btn sec" type="button" data-act="frSay" data-v="${esc(frShow(x.e[FR.i][1][0]))}">${ic('voz')}Escuchar</button></div>`:''}`;
+  const list=FR_WEEKS.map((w,wi)=>`<li class="lbl" style="margin-top:8px">Semana ${wi+1} · ${w}</li>`+[0,1,2].map(j=>{const i=wi*3+j,d=f.done[i];return`<li class="sk-li${d?' fin':''}${i===n?' cur':''}"><span class="num sk-i">${d?'✓':i+1}</span><span class="sk-t">${esc(FR_PLAN[i].t)}${d?`<small>Hecha el ${fmtD(d)}</small>`:''}</span>${i===n?'':`<button class="ghost-btn" type="button" data-act="frPick" data-v="${i}" style="padding:5px 10px">Abrir</button>`}</li>`}).join('')).join('');
+  return`<div class="card sk-card" id="frCard"><div class="card-h"><h2><span class="ic">${ic('voz')}</span>Francés</h2><span class="sub" style="display:flex;align-items:center;gap:10px">${frDots()}${frWeek()} de ${f.goal} esta semana</span></div>
+  <div class="chips" style="margin-bottom:8px"><span class="chip today">Sesión ${n+1} de ${FR_PLAN.length}</span><span class="chip">30 min</span>${f.done[n]?'<span class="chip">Ya la hiciste: repaso</span>':''}</div>
+  <div class="sk-name">${esc(x.t)}</div>
+  <div class="sk-goal">${x.k}</div>
+  <div class="grid g2" style="margin-top:16px;align-items:start">
+   <div><h3 class="fr-h">1. Escucha y repite <small>10 min</small></h3><ul class="fr-list">${x.p.map(([fr,es])=>`<li><div><b lang="fr">${esc(fr)}</b><small>${esc(es)}</small></div><button class="icon-btn" type="button" data-act="frSay" data-v="${esc(fr)}" aria-label="Escuchar: ${esc(fr)}">${ic('voz')}</button><button class="ghost-btn" type="button" data-act="frSay" data-slow="1" data-v="${esc(fr)}" aria-label="Escuchar lento: ${esc(fr)}">Lento</button></li>`).join('')}</ul></div>
+   <div><h3 class="fr-h">2. Tradúcelo <small>10 min${end?'':` · ${FR.i+1} de ${x.e.length}`}</small></h3><div class="sk-drill">${ex}</div>
+    <h3 class="fr-h" style="margin-top:18px">3. Háblalo <small>10 min</small></h3><p class="a-hint" style="margin:0">Mira un video del tema, elige un minuto y repite cada frase imitando el ritmo. Grábate y compárate con el original.</p></div>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn" type="button" data-act="frDone">✓ Terminé la sesión</button><a class="btn sec" href="https://www.youtube.com/results?search_query=${encodeURIComponent(x.yt)}" target="_blank" rel="noopener" style="text-decoration:none">Ver videos ↗</a></div>
+  <details class="done-list" style="margin-top:16px"><summary>Plan de 4 semanas (${nd} de ${FR_PLAN.length})</summary><ol class="sk-list">${list}</ol></details>
+  <details class="done-list"><summary>Canales y clases</summary><ul class="fr-list">${FR_LINKS.map(([a,b,u])=>`<li><div><b>${a}</b><small>${b}</small></div><a class="ghost-btn" href="${u}" target="_blank" rel="noopener" style="text-decoration:none">Abrir ↗</a></li>`).join('')}</ul></details></div>`;
+}
+
 function vMente(){
   const m=S.meta.math||{};const tot=m.total||0,ok=m.ok||0;
-  return`<div class="page-h"><div><h1>Mente</h1><p>Una skill corta para aprender, una frase para darle vueltas y un problema para despertar la cabeza.</p></div>
+  return`<div class="page-h"><div><h1>Mente</h1><p>Una skill corta para aprender, tu francés, una frase para darle vueltas y un problema para despertar la cabeza.</p></div>
   <div class="chips" style="gap:8px"><span class="chip" style="font-size:12.5px;padding:5px 11px"><span class="streak">Racha ${mStreak()} d</span></span><span class="chip" style="font-size:12.5px;padding:5px 11px">Aciertos ${ok}/${tot}${tot?' · '+Math.round(ok/tot*100)+'%':''}</span></div></div>
   ${skillCard(false)}
+  ${frenchCard()}
   <div class="grid" style="grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start" id="mGrid">${mathCard()}${quotesCard()}</div>
   <style>@media(max-width:860px){#mGrid{grid-template-columns:1fr !important}}</style>`;
 }
@@ -1664,6 +1772,12 @@ document.addEventListener('click',e=>{
   else if(a==='skUnlearn'){const s=SKL();delete s.learned[id];save('skills');render()}
   else if(a==='drPick'){if(DR.done)return;checkDrill(v)}
   else if(a==='drNext'){newDrill(DR.id);render();const el=$('#drIn');if(el)el.focus()}
+  else if(a==='frGo'){const go=()=>{const c=$('#frCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})};if(view!=='mente')location.hash='mente';setTimeout(go,80)}
+  else if(a==='frSay')frSay(v,!!b.dataset.slow)
+  else if(a==='frNextEx'){FR.i++;FR.given='';FR.done=false;FR.ok=null;render();const el=$('#frIn');if(el)el.focus({preventScroll:true})}
+  else if(a==='frRetry'){frOpen(FR.n);render()}
+  else if(a==='frPick'){frOpen(+v);render();const c=$('#frCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})}
+  else if(a==='frDone'){const f=FRD(),n=frCur(),k=today(),pd=f.done[n],pl=f.log[k];f.done[n]=pd||k;f.log[k]=(pl||0)+1;save('french');FR.n=null;render();const c=$('#frCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'});toast(`Sesión guardada: ${frWeek()} de ${f.goal} esta semana`,()=>{const g=FRD();if(!pd)delete g.done[n];if(pl)g.log[k]=pl;else delete g.log[k];save('french');frOpen(n);render()})}
   else if(a==='cTab'){cuerpoTab=v;if(view!=='cuerpo')location.hash='cuerpo';else render()}
   else if(a==='gPick'){gymPick=v;render()}
   else if(a==='gStart'){const g=GY();if(todaySession())return;const t=g.tpl[v]||{ex:[]};g.sessions.push({id:newId(),date:today(),tpl:v,ex:t.ex.map(n=>({n,sets:[{r:'',kg:''},{r:'',kg:''},{r:'',kg:''}]}))});save('gym');render()}
@@ -1695,7 +1809,7 @@ document.addEventListener('change',e=>{
   const r=e.target.closest('[data-goal-range]');
   if(r){const g=list('goals','items').find(x=>x.id===r.dataset.goalRange);if(g){g.progress=Number(r.value);save('goals');render()}}
 });
-document.addEventListener('input',e=>{if(e.target.matches('[data-gs]')){const s=todaySession();if(!s)return;const [ei,si,fl]=e.target.dataset.gs.split('|');const val=e.target.value.replace(',','.').replace(/[^0-9.]/g,'');s.ex[+ei].sets[+si][fl]=val===''?'':Number(val);save('gym');return}if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
+document.addEventListener('input',e=>{if(e.target.matches('[data-gs]')){const s=todaySession();if(!s)return;const [ei,si,fl]=e.target.dataset.gs.split('|');const val=e.target.value.replace(',','.').replace(/[^0-9.]/g,'');s.ex[+ei].sets[+si][fl]=val===''?'':Number(val);save('gym');return}if(e.target.matches('[data-fr-in]')){FR.given=e.target.value}else if(e.target.matches('[data-notes]')){S.meta.notes=e.target.value;save('meta')}else if(e.target.matches('[data-a-text]')){A.text=e.target.value}});
 document.addEventListener('change',e=>{const gp=e.target.closest('[data-gplan]');if(gp){const g=GY();if(gp.value)g.plan[gp.dataset.gplan]=gp.value;else delete g.plan[gp.dataset.gplan];save('gym');return}const fa=e.target.closest('[data-fai]');if(fa&&foodAI.items){foodAI.items[+fa.dataset.fai].on=fa.checked;return}const f=e.target.closest('[data-m-filter]');if(f){MS[f.dataset.mFilter]=f.value;MS.p=null;render();return}const c=e.target.closest('[data-a-item]');if(c&&A.items){A.items[+c.dataset.aItem].on=c.checked}});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('[data-form]');if(!f)return;e.preventDefault();
@@ -1705,6 +1819,7 @@ document.addEventListener('submit',e=>{
   if(kind==='mAnswer'){const raw=g('ans');if(!raw||MS.done)return;mRecord(checkAnswer(MS.p,raw),raw);return}
   if(kind==='quickGoal'){const t=g('title');if(!t)return;list('goals','items').push({id:newId(),title:t,desc:'',cat:'personal',deadline:null,progress:0});save('goals');render();return}
   if(kind==='addSkill'){const t=g('name');if(!t)return;SKL().custom.push({id:'c'+newId(),name:t,days:Math.max(1,Number(g('days'))||1),mins:'',cat:'Mía',notes:g('notes'),custom:true});save('skills');render();return}
+  if(kind==='frAnswer'){const raw=g('ans');if(!raw||FR.done)return;frCheck(raw);setTimeout(()=>{const b=document.querySelector('[data-act=frNextEx]');if(b)b.focus({preventScroll:true})},30);return}
   if(kind==='drAnswer'){const raw=g('ans');if(!raw||DR.done)return;checkDrill(raw);setTimeout(()=>{const b=document.querySelector('[data-act=drNext]');if(b)b.focus()},30);return}
   if(kind==='gAddEx'){const n=g('n');const s=todaySession();if(!n||!s)return;s.ex.push({n,sets:[{r:'',kg:''},{r:'',kg:''},{r:'',kg:''}]});save('gym');render();return}
   if(kind==='gTplAdd'){const n=g('n');const t=GY().tpl[f.dataset.k];if(!n||!t)return;t.ex.push(n);save('gym');render();return}
